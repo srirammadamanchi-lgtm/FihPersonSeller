@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FPS – Fih Person Seller</title>
 <style>
+*,:before,:after{box-sizing:border-box}
 :root{--bg:#0b1d2a;--fg:#e8f4f8;--ac:#ff7a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1d2a;--fg:#e8f4f8}}
 :root[data-theme="dark"]{--bg:#0b1d2a;--fg:#e8f4f8}
@@ -95,30 +96,84 @@ canvas{display:block}
 #fprompt{position:fixed;left:50%;top:62%;transform:translateX(-50%);display:none;background:#000b;padding:7px 18px;border-radius:99px;font-weight:800;pointer-events:none;z-index:2;white-space:nowrap}
 #fprompt.bite{background:#ff7a45;color:#111;animation:pulse .3s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:translateX(-50%) scale(1.12)}}
+
+/* Menu redesign */
+#menu{z-index:8;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#1b4352f2,#08151ff5 74%);padding:clamp(12px,3vh,28px);}
+.setup-card{width:min(900px,calc(100vw - 48px));max-width:100%;box-sizing:border-box;max-height:94vh;overflow:auto;border:1px solid #ffffff25;border-radius:26px;padding:clamp(18px,4vw,38px);background:linear-gradient(145deg,#102a37f5,#091923f5);box-shadow:0 28px 90px #0009;text-align:left;}
+.setup-brand{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left}.setup-brand span{color:#74d7d7;font-size:.72rem;font-weight:900;letter-spacing:.2em}.setup-brand h1{font-size:clamp(1.8rem,4vw,2.5rem)!important;margin:2px 0!important}.brand-emblem{width:clamp(74px,10vw,118px);height:auto;flex:none;filter:drop-shadow(0 8px 18px #0008)}.brand-emblem.small{width:70px}
+.setup-summary{max-width:680px!important;text-align:center;margin:12px auto 20px!important;color:#c6d7dd}.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setup-section{border:1px solid #ffffff1c;border-radius:18px;padding:16px;background:#ffffff08}.setup-section h2{margin:0;font-size:1.05rem}.setup-section .section-note{margin:3px 0;color:#a6bdc6;font-size:.86rem}.mode-picks{margin:10px 0 0;gap:7px}.setup-section .skins:not(.mode-picks){gap:6px}.setup-section .skins:not(.mode-picks) button{padding:8px 10px;font-size:.92rem}.mode-picks button{background:#cfe6f0;color:#13232b;border:1px solid #9dbac5}.mode-picks button:hover{background:#e6f5fa}.mode-picks button.on{background:#ffffff;color:#101a20;border-color:#35aeb4;box-shadow:0 0 0 2px #63c9cf55}.setup-actions{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px}.quiet-button{font:inherit;border:1px solid #ffffff35;border-radius:12px;padding:11px 18px;background:#ffffff0d;color:#e8f4f8;cursor:pointer}.setup-foot{text-align:center!important;font-size:.76rem;opacity:.58;margin:14px 0 0!important}.setup-card #brp{margin:18px auto 0;max-width:540px}.setup-card #brstat{color:#d8edf1}.setup-card #lobby{max-height:160px;overflow:auto}.setup-card #go{margin-top:0;border:0;border-radius:12px;box-shadow:0 8px 22px #ff7a4533}
+#home{justify-content:flex-start;gap:0;padding:clamp(14px,3vh,30px);background:radial-gradient(ellipse at 50% 0%,#23536465,#08141feF 68%,#050b11 100%)}
+.home-brand{display:flex;align-items:center;gap:18px;margin:0 auto 18px;width:min(1040px,100%);text-align:left}.brand-type small{font-size:.72rem;letter-spacing:.32em;font-weight:900;color:#70d4d6}.brand-type h1{font-size:clamp(1.8rem,4vw,3rem);margin:1px 0;letter-spacing:-.04em}.brand-type p{margin:0;color:#b1c5cc;font-size:.95rem}
+.home-tabs{display:flex;gap:8px;justify-content:center;align-self:center;max-width:1040px;width:100%;padding:6px;margin:0 auto 14px;border:1px solid #ffffff1b;border-radius:16px;background:#07131da8;position:relative;z-index:2}.home-tabs button{font:inherit;font-weight:800;border:1px solid transparent;border-radius:11px;padding:10px 18px;background:transparent;color:#a9c0c9;cursor:pointer;transition:.18s}.home-tabs button:hover{color:#fff;background:#ffffff0c}.home-tabs button.active{background:#1d4652;color:#f4ffff;border-color:#5cc2c6;box-shadow:inset 0 0 0 1px #5cc2c633}
+.home-content{width:min(1040px,100%);margin:0 auto 12px;position:relative;z-index:1}.home-page{display:none;border:1px solid #ffffff20;border-radius:24px;padding:clamp(20px,4vw,38px);background:linear-gradient(145deg,#102735eF,#0a1924f2);box-shadow:0 22px 70px #0005;text-align:left;animation:page-in .22s ease-out}.home-page.active{display:block}@keyframes page-in{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.page-kicker{font-size:.68rem;font-weight:900;letter-spacing:.2em;color:#68d2d2}.home-page h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.035em;margin:5px 0}.page-lede{color:#afc5ce;margin:0 0 22px;font-size:1rem;line-height:1.5}.home-page .modes{max-width:none;gap:14px}.mc{display:flex;align-items:center;gap:16px;min-height:132px;border-color:#ffffff26;border-radius:18px;padding:20px;background:linear-gradient(145deg,#173745,#102632);color:#f3fbff}.mc:hover{border-color:#65d2d3;box-shadow:0 12px 28px #2fc5cb20}.mc.pri{background:linear-gradient(145deg,#d3764e,#9b482e);border-color:#ffc096;color:#fff8f0}.mode-mark{display:grid;place-items:center;width:58px;height:58px;border-radius:17px;flex:none;background:#66d0d126;color:#74dedc}.mc.pri .mode-mark{background:#fff2db30;color:#ffe6bd}.mode-mark svg{width:38px;height:38px}.mc span:nth-child(2){display:grid;gap:5px}.mc span small{font-size:.68rem;font-weight:900;letter-spacing:.13em;opacity:.72}.mc strong{font-size:1.32rem}.mc em{font-size:.9rem;font-style:normal;line-height:1.4;opacity:.84}.mode-arrow{margin-left:auto;font-size:1.6rem;opacity:.65}.play-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;padding:12px 15px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff08;color:#b9cbd2;font-size:.86rem}.play-summary b{color:#f4fafb}.summary-dot{width:9px;height:9px;border-radius:50%;background:#68d6d0;box-shadow:0 0 12px #68d6d088}.summary-sep{opacity:.4}.inline-link{font:inherit;border:0;background:none;color:#6fd5d6;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#hstats{width:min(1040px,100%);margin:7px auto 0;padding:10px 16px;border-top:1px solid #ffffff18;color:#b5c6cc}.foot{margin-top:4px;color:#8299a2;opacity:.9}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.guide-card{border:1px solid #ffffff1c;border-radius:16px;padding:18px;background:#ffffff08}.guide-card h3{font-size:1.2rem;margin:5px 0}.guide-card p,.guide-card li{color:#bacbd0;font-size:.9rem;line-height:1.52}.guide-card p{margin:0}.guide-card ul{margin:9px 0 0;padding-left:19px}.guide-card li{padding:2px 0}.guide-index{font-size:.66rem;font-weight:900;letter-spacing:.16em;color:#72d6d7}.controls-card{grid-column:1/-1}.control-grid{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:7px 12px;margin-top:12px}.control-grid span:nth-child(odd){font-weight:850;color:#f3d075}.control-grid span:nth-child(even){color:#c3d3d8}
+.world-section{margin-top:20px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.section-heading h3{margin:0;font-size:1.15rem}.section-heading p{margin:3px 0 0;color:#a9bec6;font-size:.87rem}.selection-note{flex:none;color:#7ed9d7;font-size:.61rem;font-weight:900;letter-spacing:.14em}.maps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.map-card{position:relative;display:grid;grid-template-columns:142px 1fr;min-height:112px;padding:0;overflow:hidden;border:1px solid #ffffff20;border-radius:15px;background:#ffffff08;color:#eff9fa;text-align:left;cursor:pointer;transition:.18s}.map-card:hover{transform:translateY(-2px);border-color:#ffffff60}.map-card.on{border-color:#7ae1dd;box-shadow:0 0 0 2px #63c9cf4a,0 12px 26px #0003;background:#17404b}.map-art{--sky:#92c7df;--land:#8cba70;--hill:#58885b;--tree:#386345;position:relative;overflow:hidden;min-height:112px;background:linear-gradient(180deg,var(--sky),var(--land));isolation:isolate}.map-art:before,.map-art:after{content:"";position:absolute;z-index:-1;bottom:-20px;width:140px;height:98px;border-radius:55% 55% 0 0;background:var(--hill);transform:rotate(-8deg)}.map-art:before{left:-34px}.map-art:after{right:-42px;bottom:-32px;width:168px;height:122px;opacity:.72;transform:rotate(12deg)}.map-art .map-sun{position:absolute;right:18px;top:13px;width:22px;height:22px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 22px #ffe9a366}.map-art .terrain-mark{position:absolute;left:51%;bottom:23px;width:5px;height:37px;background:#553b2c;border-radius:4px}.map-art .terrain-mark:before{content:"";position:absolute;left:-17px;top:-16px;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:29px solid var(--tree)}.map-art.canyon{--sky:#e9a768;--land:#bd8050;--hill:#8d533c}.map-art.canyon:before{border-radius:18px 18px 0 0;bottom:0;background:#9b5d3c;height:63px}.map-art.canyon:after{border-radius:16px 16px 0 0;bottom:0;background:#c17b4d;height:80px}.map-art.canyon .terrain-mark{height:0;width:0;background:none;border-left:27px solid transparent;border-right:27px solid transparent;border-bottom:50px solid #8b563a;left:50%;bottom:0;border-radius:0}.map-art.canyon .terrain-mark:before{display:none}.map-art.snow{--sky:#a8d4e7;--land:#e7f3ee;--hill:#aacbd1;--tree:#668f92}.map-art.snow:before{width:0;height:0;left:5px;bottom:0;border-radius:0;background:transparent;border-left:56px solid transparent;border-right:56px solid transparent;border-bottom:93px solid #d8ecea;transform:none}.map-art.snow:after{width:0;height:0;right:4px;bottom:0;border-radius:0;background:transparent;border-left:64px solid transparent;border-right:64px solid transparent;border-bottom:78px solid #badbdc;transform:none}.map-art.snow .terrain-mark{display:none}.map-art.night{--sky:#101d43;--land:#193b37;--hill:#102b29;--tree:#295347}.map-art.night .map-sun{background:#d8e7ff;box-shadow:0 0 20px #99baff99}.map-art.night .terrain-mark{height:39px;background:#402e25}.map-art.night .terrain-mark:before{border-bottom-color:#245044}.map-copy{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 14px}.map-copy strong{font-size:1.05rem}.map-copy small{color:#adc0c7;line-height:1.4}.map-eyebrow{font-size:.6rem;font-weight:900;letter-spacing:.15em;color:#75d6d6}.map-check{position:absolute;right:10px;top:10px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#65d2cb;color:#082029;font-size:.7rem;font-weight:950;opacity:0}.map-card.on .map-check{opacity:1}
+.quality-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quality-card{min-height:105px;display:flex;flex-direction:column;gap:7px;padding:14px;border:1px solid #ffffff20;border-radius:14px;text-align:left;color:#eaf7fa;background:#ffffff08;cursor:pointer}.quality-card:hover{border-color:#ffffff60}.quality-card.on{border-color:#79ded9;background:#17404b;box-shadow:0 0 0 2px #63c9cf35}.quality-card strong{font-size:1rem}.quality-card small{color:#b2c7ce;line-height:1.42}.quality-tag{font-size:.6rem;font-weight:900;letter-spacing:.12em;color:#71d8d6}
+.weapon-table-wrap{max-width:700px}.weapon-table-wrap table{width:100%;border-collapse:collapse}.weapon-table-wrap th,.weapon-table-wrap td{padding:11px 10px;border-bottom:1px solid #ffffff18;text-align:left}.weapon-table-wrap th{color:#78d7d7;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase}.weapon-table-wrap td:first-child{font-weight:800;color:#f5d273}.weapon-table-wrap td:last-child{color:#bacbd0}
+.shop-heading{margin:0 0 16px}.win-emblem{width:115px;margin-bottom:4px}
+@media(max-width:700px){#home{padding:12px;overflow:auto}.home-brand{margin:6px auto 14px}.brand-emblem{width:70px}.brand-type h1{font-size:1.7rem}.home-tabs{gap:3px;padding:4px}.home-tabs button{padding:9px 10px;font-size:.81rem}.home-page{padding:19px;border-radius:18px}.home-page .modes{display:grid}.mc{min-height:108px;padding:15px}.mc strong{font-size:1.13rem}.mc em{font-size:.82rem}.maps-grid{grid-template-columns:1fr}.map-card{grid-template-columns:110px 1fr;min-height:98px}.map-art{min-height:98px}.quality-grid{grid-template-columns:1fr}.quality-card{min-height:76px}.guide-grid{grid-template-columns:1fr}.controls-card{grid-column:auto}.control-grid{grid-template-columns:auto 1fr;gap:7px 10px}.section-heading{align-items:flex-start}.selection-note{max-width:105px;text-align:right}.setup-grid{grid-template-columns:1fr}.setup-brand{justify-content:flex-start}.setup-card{max-height:96vh}.mode-picks{justify-content:flex-start}.play-summary{font-size:.78rem}}
+@media(max-width:390px){.home-tabs button{font-size:.72rem;padding:8px 7px}.brand-type h1{font-size:1.45rem}.brand-type p{font-size:.82rem}.mode-mark{width:48px;height:48px}.mode-mark svg{width:32px;height:32px}}
+.home-brand{flex-wrap:wrap}.account-panel{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px;max-width:520px;padding:10px 12px;border:1px solid #ffffff20;border-radius:14px;background:#07131da8}.account-copy{display:grid;gap:3px;text-align:right}.account-copy strong{font-size:.84rem;color:#f2fbff}.account-copy small{font-size:.72rem;line-height:1.3;color:#a9c0c9}.account-widget{min-width:150px;min-height:38px;display:flex;justify-content:center;align-items:center}.account-widget .g_id_signin{max-width:210px}.account-logout{display:none;font:inherit;font-size:.76rem;font-weight:800;padding:8px 11px;border:1px solid #ffffff35;border-radius:9px;background:#ffffff12;color:#e8f4f8;cursor:pointer}.account-stats{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:11px;color:#afc5ce;font-size:.83rem}.account-stats b{color:#ffd37a}.account-note{margin:8px 0 0;color:#92abb5;font-size:.75rem}
+@media(max-width:700px){.home-brand{justify-content:flex-start}.account-panel{width:100%;max-width:none;margin:0 0 12px;justify-content:space-between}.account-copy{text-align:left}.account-widget{min-width:130px}.home-tabs{margin-top:0}}
+
 </style></head><body>
 <div id="hud"><div id="stat"></div><div id="bar"><div id="hp"></div></div><div id="bar2"><div id="ar" style="height:100%;width:0;background:#4db8ff"></div></div><button id="shopbtn">Shop (B)</button></div>
 <div id="cross"></div><div id="banner"></div>
 <div id="kill-banner" aria-hidden="true"><span class="kill-ring"></span><span class="kill-ring"></span><span class="kill-ring"></span><img src="assets/fish_killbanner.png" alt=""></div>
-<div id="menu"><h1>🐟 Fih Person Seller</h1>
-<p id="msg">Throw fish at the bots. Catch 10 shots per fish and find four ponds across the map. WASD to move, Space to jump, B for shop, mouse to aim, hold left click to attack (Frying Pan swings in melee), R to reload. Your fish are limited: walk to any glowing pond and press F to fish for more (each catch = 10 shots). Spray climbs the longer you hold, so tap in bursts.</p>
-<div>Mode</div><div class="skins" id="modes"></div><div>Pick your fish skin</div><div class="skins" id="skins"></div><div>Map</div><div class="skins" id="maps"></div><div>Shadows (applied on Play)</div><div class="skins" id="shq"></div>
-<div id="brp"><input id="pname" maxlength="14" placeholder="Your name">
-<div class="row" id="brbtns"><button id="hostb">Host a room</button><span>or</span><input id="jcode" maxlength="4" placeholder="CODE" style="width:90px;text-transform:uppercase"><button id="joinb">Join</button></div>
-<div id="brstat"></div><div id="lobby"></div><button id="startb" style="display:none">Start match</button><button id="leaveb" style="display:none">Leave lobby</button></div>
-<button id="go">Play</button><button id="homeb">🏠 Home</button></div>
-<div id="shop"><div class="box"><h1>🛒 Fish Shop</h1><div id="coins"></div><div id="items"></div><button id="back">Back to battle (B)</button></div></div>
-<div id="win"><div>🏆 YOU WIN 🏆</div><div style="font-size:2rem">🐟🐠🐡🐟🐠🐡</div></div>
+<div id="menu">
+<div class="setup-card">
+ <header class="setup-brand"><svg class="brand-emblem small" viewBox="0 0 128 128" role="img" aria-label="Fih Person Seller emblem"><path d="M64 5 111 23v35c0 29-18 50-47 65C35 108 17 87 17 58V23L64 5Z" fill="#102f3b" stroke="#f4c85a" stroke-width="5"/><path d="M28 55c12-8 23-8 35 0s23 8 36 0M27 69c13-8 24-8 37 0s23 8 36 0" fill="none" stroke="#63c9cf" stroke-width="5" stroke-linecap="round"/><path d="M38 43c10-12 28-13 40-2 5 4 8 9 10 14-5 10-15 17-27 17-10 0-18-4-24-12l-12 9 4-15-4-15 13 4Z" fill="#ff8758"/><circle cx="75" cy="48" r="3" fill="#102f3b"/></svg><div><span>FISHER · FIGHTER</span><h1>Match setup</h1></div></header>
+ <p id="msg" class="setup-summary">Choose a mode and get ready.</p>
+ <div class="setup-grid">
+  <section class="setup-section"><h2>Mode</h2><div class="skins mode-picks" id="modes"></div></section>
+  <section class="setup-section"><h2>Fish style</h2><p class="section-note">Pick the color you’ll play with.</p><div class="skins" id="skins"></div></section>
+ </div>
+ <div id="brp"><input id="pname" maxlength="14" placeholder="Your name" aria-label="Your name">
+  <div class="row" id="brbtns"><button id="hostb">Host a room</button><span>or</span><input id="jcode" maxlength="4" placeholder="CODE" style="width:90px;text-transform:uppercase" aria-label="Room code"><button id="joinb">Join</button></div>
+  <div id="brstat"></div><div id="lobby"></div><button id="startb" style="display:none">Start match</button><button id="leaveb" style="display:none">Leave lobby</button>
+ </div>
+ <div class="setup-actions"><button id="go">Start wave run</button><button id="homeb" class="quiet-button">Back to menu</button></div>
+ <p class="setup-foot">Arena and graphics are chosen in the Map &amp; Graphics tab.</p>
+</div></div>
+<div id="shop"><div class="box"><h1 class="shop-heading">Fish Shop</h1><div id="coins"></div><div id="items"></div><button id="back">Back to battle (B)</button></div></div>
+<div id="win"><svg class="brand-emblem win-emblem" viewBox="0 0 128 128" role="img" aria-label="Victory emblem"><path d="M64 5 111 23v35c0 29-18 50-47 65C35 108 17 87 17 58V23L64 5Z" fill="#102f3b" stroke="#f4c85a" stroke-width="5"/><path d="M28 55c12-8 23-8 35 0s23 8 36 0M27 69c13-8 24-8 37 0s23 8 36 0" fill="none" stroke="#63c9cf" stroke-width="5" stroke-linecap="round"/><path d="M38 43c10-12 28-13 40-2 5 4 8 9 10 14-5 10-15 17-27 17-10 0-18-4-24-12l-12 9 4-15-4-15 13 4Z" fill="#ff8758"/><circle cx="75" cy="48" r="3" fill="#102f3b"/></svg><div>YOU WIN</div></div>
 <div id="popup"><h2>Fih Champion!</h2><p id="ps"></p><button id="again">Play again</button></div>
-<div id="home"><span class="ff" style="left:8%;animation-delay:-2s">🐟</span><span class="ff" style="left:24%;animation-delay:-9s">🐠</span><span class="ff" style="left:47%;animation-delay:-5s">🐡</span><span class="ff" style="left:71%;animation-delay:-12s">🐟</span><span class="ff" style="left:90%;animation-delay:-7s">🐠</span>
-<div class="badge">New: online battle royale</div>
-<h1 class="logo"><small>F · P · S</small><b><i>🐟</i> Fih Person<br>Seller <i style="animation-delay:-1.2s">🐠</i></b></h1>
-<p class="sub">The fish-throwing shooter. Hold out for 50 waves solo, or fight your friends to be the last fish standing.</p>
-<div class="modes"><button class="mc pri" id="mwave"><div class="ic">🌊</div><h2>Solo waves</h2><p>Survive 50 waves, earn coins, and upgrade your fish.</p></button>
-<button class="mc" id="mbr"><div class="ic">👑</div><h2>Battle royale</h2><p>Online, 2 to 8 players. Loot up and outlast the zone.</p></button></div>
-<div class="chips" id="hnav"><button data-p="how">📖 How to play</button><button data-p="ctl">🎮 Controls</button><button data-p="wpn">🐟 Weapons</button><button data-p="about">ℹ️ About</button><button id="hfs">⛶ Fullscreen</button></div>
-<div id="hstats"></div>
-<div class="foot">Press Enter to jump in</div></div>
-<div id="hmodal"><div id="hcard"><button id="hx" aria-label="Close">✕</button><div id="hbody"></div></div></div>
+<div id="home">
+<header class="home-brand"><svg class="brand-emblem" viewBox="0 0 128 128" role="img" aria-label="Fih Person Seller emblem"><path d="M64 5 111 23v35c0 29-18 50-47 65C35 108 17 87 17 58V23L64 5Z" fill="#102f3b" stroke="#f4c85a" stroke-width="5"/><path d="M28 55c12-8 23-8 35 0s23 8 36 0M27 69c13-8 24-8 37 0s23 8 36 0" fill="none" stroke="#63c9cf" stroke-width="5" stroke-linecap="round"/><path d="M38 43c10-12 28-13 40-2 5 4 8 9 10 14-5 10-15 17-27 17-10 0-18-4-24-12l-12 9 4-15-4-15 13 4Z" fill="#ff8758"/><circle cx="75" cy="48" r="3" fill="#102f3b"/></svg><div class="brand-type"><small>F · P · S</small><h1>Fih Person Seller</h1><p>Cast fast. Fight smart. Stay in the game.</p></div><section class="account-panel" aria-label="Player account"><div class="account-copy"><strong id="account-status">Guest player</strong><small id="account-detail">Sign in to sync your solo coins and Battle Royale record.</small></div><div id="google-signin" class="account-widget"></div><button id="account-logout" class="account-logout" type="button">Sign out</button></section></header>
+<nav class="home-tabs" id="hnav" aria-label="Game menu">
+ <button class="active" data-page="play">Play</button><button data-page="instructions">Instructions</button><button data-page="world">Map &amp; Graphics</button><button data-page="fish">FIH</button>
+</nav>
+<main class="home-content">
+ <section class="home-page active" id="page-play">
+  <div class="page-kicker">CHOOSE YOUR MATCH</div><h2>How do you want to play?</h2>
+  <p class="page-lede">Take on the waves alone or challenge friends in Battle Royale.</p>
+  <div class="modes">
+   <button class="mc pri" id="mwave"><span class="mode-mark wave-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 19c7-8 13 8 20 0s13 8 18 0M5 29c7-8 13 8 20 0s13 8 18 0M5 39c7-8 13 8 20 0s13 8 18 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span><small>SOLO · 50 WAVES</small><strong>Solo waves</strong><em>Survive, earn coins, and upgrade your fish.</em></span><b class="mode-arrow">→</b></button>
+   <button class="mc" id="mbr"><span class="mode-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41 11v13c0 10-7 17-17 21C14 41 7 34 7 24V11L24 4Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 24c5-6 11-6 16 0s8 4 10 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="19" r="2" fill="currentColor"/></svg></span><span><small>ONLINE · 2–8 PLAYERS</small><strong>Battle Royale</strong><em>Find loot and be the last fish standing.</em></span><b class="mode-arrow">→</b></button>
+  </div>
+  <div class="play-summary"><span class="summary-dot"></span><span>Selected arena: <b id="selected-map-name">Meadow</b></span><span class="summary-sep">·</span><span>Graphics: <b id="selected-quality-name">High detail</b></span><button type="button" class="inline-link" data-open-page="world">Change</button></div>
+ </section>
+ <section class="home-page" id="page-instructions">
+  <div class="page-kicker">FIELD GUIDE</div><h2>Instructions</h2><p class="page-lede">Everything you need to fish, fight, and make it through.</p>
+  <div class="guide-grid">
+   <article class="guide-card"><span class="guide-index">01 / SOLO</span><h3>Wave survival</h3><p>Bots arrive in waves. Clear them to earn coins and collect drops, then upgrade your fish in the shop between waves.</p><ul><li>Survive all 50 waves to win.</li><li>Fish use magazines. Press R to reload.</li><li>Visit any glowing pond and press F to catch more fish. Each catch adds 10 throws.</li></ul></article>
+   <article class="guide-card"><span class="guide-index">02 / ONLINE</span><h3>Battle Royale</h3><p>Connect to the game server. Host a room and share its four-letter code, or join a friend’s room.</p><ul><li>Matches support 2–8 players.</li><li>Find rare fish, health, and armor around the map.</li><li>There is no closing zone. Explore freely and be the last player standing.</li><li>Fish at ponds to refill your bucket.</li></ul></article>
+   <article class="guide-card controls-card"><span class="guide-index">03 / CONTROLS</span><h3>Controls</h3><div class="control-grid"><span>W A S D</span><span>Move</span><span>Mouse</span><span>Aim</span><span>Left click</span><span>Throw fish or swing the pan</span><span>Space</span><span>Jump</span><span>R</span><span>Reload</span><span>F</span><span>Cast / reel at a pond</span><span>B</span><span>Open the solo shop</span><span>1–6</span><span>Switch Battle Royale fish</span><span>E / Q</span><span>Change spectator target</span><span>Esc</span><span>Release the mouse</span></div></article>
+  </div>
+ </section>
+ <section class="home-page" id="page-world">
+  <div class="page-kicker">TUNE YOUR ARENA</div><h2>Map &amp; Graphics</h2><p class="page-lede">Choose the landscape and visual quality for your next match.</p>
+  <section class="world-section"><div class="section-heading"><div><h3>Choose a map</h3><p>Each arena has its own terrain, lighting, and atmosphere.</p></div><span class="selection-note">APPLIES TO NEXT MATCH</span></div><div id="maps" class="maps-grid"></div></section>
+  <section class="world-section graphics-section"><div class="section-heading"><div><h3>Graphics quality</h3><p>Higher settings use more graphics power.</p></div><span class="selection-note">APPLIES TO NEXT MATCH</span></div><div id="shq" class="quality-grid"></div></section>
+ </section>
+ <section class="home-page" id="page-fish">
+  <div class="page-kicker">FISH LINEUP</div><h2>FIH</h2><p class="page-lede">Throw different fish at your rivals. Rarer fish hit harder; the frying pan is for close quarters.</p><div id="fish-content" class="weapon-table-wrap"></div>
+ </section>
+</main>
+<div id="hstats"></div><div class="foot">Choose a mode to continue</div>
+</div>
 <div id="ammo"></div><div id="fprompt"></div>
 <div id="flash"></div><div id="feed"></div>
 <div id="elim"><div id="elt" style="font-size:1.3rem"></div><div id="els" style="opacity:.85;font-weight:600;margin:4px 0 8px"></div><button id="elb">Leave match</button></div>
@@ -133,16 +188,32 @@ const Config={sens:0.0022,fov:75,speed:7,fireRate:0.11,fishSpeed:38,gravity:14,a
  spray:[[0,0],[.004,.012],[-.006,.02],[.01,.026],[-.012,.03],[.008,.034],[-.004,.036],[.014,.038]],
  skins:{Salmon:0xff8a6b,Tuna:0x4d7cff,Pufferfish:0xf2d64b,Clownfish:0xff6a00},
  shadow:2,mapIdx:0,maps:[
- {n:'🌲 Meadow',seed:7,sky:'#3b82c4',hor:'#cfe6f0',fn:40,ff:150,hs:0xdff1ff,hg:0x4a6b45,hi:.75,sun:0xfff2d6,si:.9,disc:0xfff6c8,stars:0,clouds:10,mh:.33,ms:.2,ml:.32,cap:0xf4f7fa,g:'#4f8f4a',h0:90,hr:40,gs:40,l0:25,lr:20,path:0x8b7355,water:0x3a8fc4,leaf:[0x2f6b3a,0x3a7d44,0x2a5e34],tree:'cone',trees:26,rocks:14,bushes:30},
- {n:'🏜️ Canyon',seed:21,sky:'#2f7fc8',hor:'#f3dcae',fn:50,ff:160,hs:0xffeed0,hg:0xb08a55,hi:.7,sun:0xffe2a8,si:1.05,disc:0xfff0b0,stars:0,clouds:4,mh:.06,ms:.5,ml:.38,cap:0xd08a55,g:'#d9b573',h0:32,hr:18,gs:45,l0:52,lr:16,path:0xb08a55,water:0x3fa7a0,leaf:[0x3f7d3c,0x4a8a45,0x35703a],tree:'cactus',trees:18,rocks:26,bushes:14},
- {n:'❄️ Snowfield',seed:33,sky:'#6f9fd0',hor:'#e8f1f8',fn:30,ff:120,hs:0xeaf4ff,hg:0xaab8c4,hi:.85,sun:0xffffff,si:.8,disc:0xffffff,stars:0,clouds:8,mh:.58,ms:.15,ml:.55,cap:0xffffff,g:'#eef3f7',h0:200,hr:15,gs:15,l0:82,lr:12,path:0xc9d6df,water:0x8fc1d9,leaf:[0x1f4d38,0x27593f,0x1b4433],tree:'cone',trees:30,rocks:12,bushes:6},
- {n:'🌙 Night Forest',seed:44,sky:'#050b1f',hor:'#0f1a33',fn:20,ff:100,hs:0x5468a0,hg:0x0d1a12,hi:.65,sun:0x8fa8ff,si:.55,disc:0xe8eeff,stars:1,clouds:0,mh:.6,ms:.3,ml:.1,cap:0x8898b8,g:'#1f3a2a',h0:120,hr:30,gs:30,l0:10,lr:12,path:0x3a3226,water:0x1c3f66,leaf:[0x14351f,0x1b4227,0x102a19],tree:'cone',trees:30,rocks:14,bushes:26}],
+ {n:'Meadow',seed:7,sky:'#3b82c4',hor:'#cfe6f0',fn:40,ff:150,hs:0xdff1ff,hg:0x4a6b45,hi:.75,sun:0xfff2d6,si:.9,disc:0xfff6c8,stars:0,clouds:10,mh:.33,ms:.2,ml:.32,cap:0xf4f7fa,g:'#4f8f4a',h0:90,hr:40,gs:40,l0:25,lr:20,path:0x8b7355,water:0x3a8fc4,leaf:[0x2f6b3a,0x3a7d44,0x2a5e34],tree:'cone',trees:26,rocks:14,bushes:30},
+ {n:'Canyon',seed:21,sky:'#2f7fc8',hor:'#f3dcae',fn:50,ff:160,hs:0xffeed0,hg:0xb08a55,hi:.7,sun:0xffe2a8,si:1.05,disc:0xfff0b0,stars:0,clouds:4,mh:.06,ms:.5,ml:.38,cap:0xd08a55,g:'#d9b573',h0:32,hr:18,gs:45,l0:52,lr:16,path:0xb08a55,water:0x3fa7a0,leaf:[0x3f7d3c,0x4a8a45,0x35703a],tree:'cactus',trees:18,rocks:26,bushes:14},
+ {n:'Snowfield',seed:33,sky:'#6f9fd0',hor:'#e8f1f8',fn:30,ff:120,hs:0xeaf4ff,hg:0xaab8c4,hi:.85,sun:0xffffff,si:.8,disc:0xffffff,stars:0,clouds:8,mh:.58,ms:.15,ml:.55,cap:0xffffff,g:'#eef3f7',h0:200,hr:15,gs:15,l0:82,lr:12,path:0xc9d6df,water:0x8fc1d9,leaf:[0x1f4d38,0x27593f,0x1b4433],tree:'cone',trees:30,rocks:12,bushes:6},
+ {n:'Night Forest',seed:44,sky:'#050b1f',hor:'#0f1a33',fn:20,ff:100,hs:0x5468a0,hg:0x0d1a12,hi:.65,sun:0x8fa8ff,si:.55,disc:0xe8eeff,stars:1,clouds:0,mh:.6,ms:.3,ml:.1,cap:0x8898b8,g:'#1f3a2a',h0:120,hr:30,gs:30,l0:10,lr:12,path:0x3a3226,water:0x1c3f66,leaf:[0x14351f,0x1b4227,0x102a19],tree:'cone',trees:30,rocks:14,bushes:26}],
  winWave:50,ammo:{start:30,max:150,perFish:10,bite:[1.5,3.5],window:1.1,easy:{bite:[.5,1.2],window:2.2,reach:3}},ponds:[{x:-24,z:-20,r:6},{x:24,z:-22,r:6},{x:-22,z:24,r:6},{x:24,z:24,r:6}],
- weapons:[{n:'Salmon Slinger',dmg:20,rate:.11,cost:0,size:1,mag:12,rl:1.1},{n:'Trout Tosser',dmg:32,rate:.11,cost:120,size:1.1,mag:10,rl:1.2},
-  {n:'Tuna Torpedo',dmg:55,rate:.13,cost:400,size:1.4,mag:8,rl:1.4},{n:'Swordfish Skewer',dmg:100,rate:.18,cost:1200,size:1.7,mag:5,rl:1.6},{n:'Mega Marlin',dmg:190,rate:.16,cost:3500,size:2.1,mag:3,rl:1.8},{n:'Frying Pan',dmg:55,rate:.65,cost:650,size:1,mag:0,rl:0,melee:true}]};
+ weapons:[{n:'Salmon',dmg:20,rate:.11,cost:0,size:1,mag:12,rl:1.1},{n:'Trout',dmg:32,rate:.11,cost:120,size:1.1,mag:10,rl:1.2},
+  {n:'Tuna',dmg:55,rate:.13,cost:400,size:1.4,mag:8,rl:1.4},{n:'Swordfish',dmg:100,rate:.18,cost:1200,size:1.7,mag:5,rl:1.6},{n:'Marlin',dmg:190,rate:.16,cost:3500,size:2.1,mag:3,rl:1.8},{n:'Frying Pan',dmg:55,rate:.65,cost:650,size:1,mag:0,rl:0,melee:true}]};
 const V=THREE.Vector3, dirOf=(y,p)=>new V(-Math.sin(y)*Math.cos(p),Math.sin(p),-Math.cos(y)*Math.cos(p));
 
-const Save={get(k){try{return +localStorage.getItem('fps_'+k)||0}catch(e){return 0}},max(k,v){try{if(v>Save.get(k))localStorage.setItem('fps_'+k,v)}catch(e){}},inc(k){try{localStorage.setItem('fps_'+k,Save.get(k)+1)}catch(e){}}};
+const Save={get(k){try{return +localStorage.getItem('fps_'+k)||0}catch(e){return 0}},max(k,v){try{if(v>Save.get(k))localStorage.setItem('fps_'+k,v)}catch(e){}const key={wave:'bestWave',score:'bestScore',brkills:'bestBrKills'}[k];if(key&&Account.profile)Account.action('record',{key,value:v})},inc(k){try{localStorage.setItem('fps_'+k,Save.get(k)+1)}catch(e){}}};
+const Account={profile:null,clientId:null,queue:Promise.resolve(),ready:null,
+ updateUI(){const status=$('account-status'),detail=$('account-detail'),button=$('google-signin'),logout=$('account-logout');if(!status)return;
+  if(this.profile){const p=this.profile;status.textContent='Google account connected';detail.textContent='BR K/D '+p.kdr+' · '+p.kills+' kills / '+p.deaths+' deaths · '+p.coins+' coins · '+p.totalCoinsEarned+' earned';button.style.display='none';logout.style.display='inline-block'}
+  else{status.textContent='Guest player';detail.textContent=this.clientId?'Sign in to sync coins, upgrades, and Battle Royale stats.':'Google sign-in needs a client ID; see README.md.';logout.style.display='none';button.style.display='flex'}
+  if(typeof refreshHome==='function')refreshHome();
+ },
+ async init(){try{const cfg=await fetch('/api/config',{cache:'no-store'}).then(r=>r.json());this.clientId=cfg.googleClientId;
+   if(this.clientId){const holder=$('google-signin'),onload=document.createElement('div');onload.id='g_id_onload';onload.dataset.client_id=this.clientId;onload.dataset.login_uri=location.origin+'/api/auth/google';onload.dataset.ux_mode='popup';onload.dataset.auto_prompt='false';
+    const signin=document.createElement('div');signin.className='g_id_signin';signin.dataset.type='standard';signin.dataset.theme='filled_blue';signin.dataset.size='medium';signin.dataset.text='signin_with';signin.dataset.shape='pill';signin.dataset.logo_alignment='left';holder.append(onload,signin);
+    const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.defer=true;script.onerror=()=>{const detail=$('account-detail');if(detail)detail.textContent='Google sign-in could not load. Check your connection.'};document.head.appendChild(script)}
+   const response=await fetch('/api/profile',{cache:'no-store'});if(response.ok){this.profile=await response.json();await this.action('sync-records',{records:{bestWave:Save.get('wave'),bestScore:Save.get('score'),bestBrKills:Save.get('brkills'),wins:Save.get('brwins')}})}
+  }catch(e){console.warn('Account service is not available:',e.message)}this.updateUI();},
+ async action(type,extra={}){if(!this.profile)return null;this.queue=this.queue.then(async()=>{const response=await fetch('/api/profile/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,...extra})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not save this account update.');this.profile=result;this.updateUI();return result}).catch(e=>{console.warn('Could not save player profile:',e.message);const detail=$('account-detail');if(detail)detail.textContent=e.message;return null});return this.queue},
+ applyToPlayer(p){if(!this.profile)return;p.coins=this.profile.coins;p.owned=new Set(this.profile.owned);p.lv=Config.weapons.map((_,i)=>this.profile.levels[i]||0);p.wi=this.profile.owned.includes(this.profile.equipped)?this.profile.equipped:0;},
+ async signOut(){try{await fetch('/api/auth/logout',{method:'POST'})}finally{location.reload()}},
+};
 // ---- Camera ----
 class GameCamera{
  constructor(){this.cam=new THREE.PerspectiveCamera(Config.fov,innerWidth/innerHeight,.1,200)}
@@ -153,7 +224,7 @@ class GameCamera{
 class Player{
  constructor(id,color){this.id=id;this.color=color;this.pos=new V(0,0,0);this.yaw=0;this.pitch=0;this.kick=0;
   this.shot=0;this.lastShot=0;this.cool=0;this.reset()}
- reset(){this.coins=0;this.wi=0;this.owned=new Set([0]);this.lv=Config.weapons.map(()=>0);this.hp=100;this.armor=0;this.score=0;this.res=Config.ammo.start;this.mag=Config.weapons.map(w=>w.mag);this.reload=0;this.rw=0;this.fishing={st:0,t:0,x:0,z:0,pond:null};this.vy=0;this.ground=true;this.pos.y=0}
+ reset(){this.coins=0;this.wi=0;this.owned=new Set([0]);this.lv=Config.weapons.map(()=>0);Account.applyToPlayer(this);this.hp=100;this.armor=0;this.score=0;this.res=Config.ammo.start;this.mag=Config.weapons.map(w=>w.mag);this.reload=0;this.rw=0;this.fishing={st:0,t:0,x:0,z:0,pond:null};this.vy=0;this.ground=true;this.pos.y=0}
  get w(){return Config.weapons[this.wi]}
  get dmg(){return Math.round(this.w.dmg*(1+.2*this.lv[this.wi]))}
  startReload(){const w=this.w;if(this.reload>0||this.mag[this.wi]>=w.mag||this.res<=0)return;this.reload=w.rl;this.rw=this.wi}
@@ -211,7 +282,7 @@ class Manager{
    const dx=p.pos.x-m.position.x,dz=p.pos.z-m.position.z,d=Math.hypot(dx,dz);
    if(d<5&&this.state==='PLAYING'){m.position.x+=dx/d*9*dt;m.position.z+=dz/d*9*dt}
    m.position.y=.6+Math.sin(l.age*4)*.15;m.rotation.set(0,l.age*3,l.type==='coin'?Math.PI/2:0);
-   if(d<1.2){if(l.type==='health')p.hp=Math.min(100,p.hp+l.val);else p.coins+=l.val;l.age=999}
+   if(d<1.2){if(l.type==='health')p.hp=Math.min(100,p.hp+l.val);else{p.coins+=l.val;Account.action('earn-coins',{amount:l.val})}l.age=999}
    if(l.age>45){this.eng.scene.remove(m);this.loot.splice(i,1)}}}
  damage(id,amt,owner){
   if(id==='you'){const p=this.eng.player;p.hp-=amt;if(p.hp<=0){p.hp=0;Save.max('wave',this.wave);Save.max('score',p.score);this.state='OVER';this.eng.showMenu('Game over - you reached wave '+this.wave+', score '+p.score)}return}
@@ -233,15 +304,14 @@ class Manager{
 
 // ---- Battle Royale (Socket.IO rooms and real-time game event relay) ----
 // The Node.js server manages rooms; clients simulate movement and send game events through Socket.IO.
-const BR_PHASES=[{hold:30,shrink:25,r:36},{hold:20,shrink:20,r:24},{hold:15,shrink:18,r:13},{hold:10,shrink:15,r:5},{hold:6,shrink:10,r:1.2}];
-const BR_R0=60,BR_MAX=8,BR_CODE='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const BR_MAX=8;
 const $br=id=>document.getElementById(id);
 class BattleRoyale{
- constructor(eng){this.eng=eng;this.peer=null;this.socket=null;this.ghosts=new Map();this.loot=[];this.zoneG=null;this.reset()}
+ constructor(eng){this.eng=eng;this.peer=null;this.socket=null;this.ghosts=new Map();this.loot=[];this.reset()}
  reset(){
   this.host=false;this.myId=null;this.name='Fisher';this.code='';this.roster=new Map();
-  this.started=false;this.over=false;this.alive=false;this.et=-3;this.zone=null;
-  this.kills=0;this.place=0;this.specId=null;this.sendT=0;this.clockT=0;this.invuln=0;this.zt=0;this.lastCount=99;this.netTimer=0;
+  this.started=false;this.over=false;this.alive=false;this.accountedDeath=false;this.et=-3;
+  this.kills=0;this.place=0;this.specId=null;this.sendT=0;this.invuln=0;this.lastCount=99;this.netTimer=0;
  }
  setStat(t){$br('brstat').textContent=t}
  clearNetTimer(){if(this.netTimer){clearTimeout(this.netTimer);this.netTimer=0}}
@@ -258,7 +328,6 @@ class BattleRoyale{
    if(!m||typeof m.t!=='string')return;
    if(m.t==='dead'){if(this.host)this.hostDead(m.id,m.by);return}
    if(m.t==='player-left'){if(this.host)this.hostDrop(m.id);return}
-   if(m.t==='clock'){if(Number.isFinite(m.et))this.et=m.et+.05;return}
    if(m.t==='out'){this.onOut(m);return}
    if(m.t==='over'){this.onOver(m);return}
    this.onNet(m)
@@ -311,14 +380,14 @@ class BattleRoyale{
  spawnPoint(i,n){const a=i/n*Math.PI*2,v=new V(Math.cos(a)*26,0,Math.sin(a)*26);this.eng.clamp(v);return v}
  beginMatch(m){
   const e=this.eng,p=e.player;this.clearScene();
-  this.started=true;this.over=false;this.alive=true;this.kills=0;this.place=0;this.et=-3;this.invuln=5;this.zt=0;this.lastCount=99;
+  this.started=true;this.over=false;this.alive=true;this.accountedDeath=false;this.kills=0;this.place=0;this.et=-3;this.invuln=5;this.lastCount=99;
   Config.mapIdx=m.map|0;e.mode='br';e.mgr.clear();e.buildMap(Config.maps[Config.mapIdx]);
   this.roster=new Map(m.list.map(r=>[r.id,{...r,alive:true,kills:0}]));
-  p.reset();p.armor=0;p.owned=new Set([0]);p.wi=0;
+  p.reset();p.coins=0;p.armor=0;p.owned=new Set([0]);p.lv=Config.weapons.map(()=>0);p.wi=0;
   const n=m.order.length,sp=this.spawnPoint(Math.max(0,m.order.indexOf(this.myId)),n);
   p.pos.copy(sp);p.yaw=Math.atan2(sp.x,sp.z);p.pitch=0;
   m.order.forEach((id,i)=>{if(id!==this.myId)this.addGhost(id,this.spawnPoint(i,n))});
-  this.spawnLoot(m.seed);this.mkZone();
+  this.spawnLoot(m.seed);
   e.mgr.state='PLAYING';
   ['home','menu','elim','brend','win','popup'].forEach(id=>$br(id).style.display='none');
   $br('cross').style.display='block';$br('shopbtn').style.display='none';$br('bar2').style.display='';
@@ -359,35 +428,15 @@ class BattleRoyale{
   }});
  }
  removeLoot(i){const l=this.loot[i];if(!l||l.gone)return;l.gone=true;this.eng.scene.remove(l.mesh)}
- mkZone(){
-  const g=this.zoneG=new THREE.Group();
-  const wall=new THREE.Mesh(new THREE.CylinderGeometry(1,1,70,64,1,true),new THREE.MeshBasicMaterial({color:0x3aa0ff,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false,fog:false}));wall.position.y=30;
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.012,6,96),new THREE.MeshBasicMaterial({color:0x9bdcff,fog:false}));ring.rotation.x=Math.PI/2;ring.position.y=.15;
-  g.add(wall,ring);g.scale.set(BR_R0,1,BR_R0);this.eng.scene.add(g);
- }
- zoneAt(t){
-  let prev=BR_R0;
-  for(let i=0;i<BR_PHASES.length;i++){const ph=BR_PHASES[i];
-   if(t<ph.hold)return{r:prev,shrinking:false,left:ph.hold-t,idx:i,final:false};
-   t-=ph.hold;
-   if(t<ph.shrink)return{r:prev+(ph.r-prev)*t/ph.shrink,shrinking:true,left:ph.shrink-t,idx:i,final:i===BR_PHASES.length-1};
-   t-=ph.shrink;prev=ph.r}
-  return{r:prev,shrinking:false,left:0,idx:BR_PHASES.length-1,final:true};
- }
  aliveCount(){let n=0;this.roster.forEach(r=>{if(r.alive)n++});return n}
  hud(){
-  const p=this.eng.player,z=this.zone||this.zoneAt(0);let zt;
-  if(this.et<0)zt='Starting in '+Math.ceil(-this.et);
-  else if(z.final&&!z.shrinking)zt='Final zone';
-  else zt=(z.shrinking?'Zone closing ':'Zone shrinks in ')+Math.ceil(z.left)+'s';
-  const out=this.alive&&this.et>0&&Math.hypot(p.pos.x,p.pos.z)>z.r?'  !! OUTSIDE THE ZONE !!':'';
-  return 'Alive '+this.aliveCount()+'/'+this.roster.size+' | Kills '+this.kills+' | '+p.w.n+' ('+p.dmg+' dmg) | '+zt+out;
+  const p=this.eng.player;const start=this.et<0?' | Starting in '+Math.ceil(-this.et):'';
+  return 'Alive '+this.aliveCount()+'/'+this.roster.size+' | Kills '+this.kills+' | '+p.w.n+' ('+p.dmg+' dmg)'+start;
  }
  // ---------- per frame ----------
  update(dt){
   if(!this.started)return;const e=this.eng,p=e.player;
   if(!this.over)this.et+=dt;
-  const z=this.zone=this.zoneAt(Math.max(0,this.et));this.zoneG.scale.set(z.r,1,z.r);
   // countdown banner
   if(this.et<0){const c=Math.ceil(-this.et);if(c!==this.lastCount){this.lastCount=c;e.banner(String(c))}}
   else if(this.lastCount>0){this.lastCount=0;e.banner('FISH!')}
@@ -395,12 +444,7 @@ class BattleRoyale{
   // send my state
   this.sendT+=dt;
   if(this.alive&&this.sendT>=1/15){this.sendT=0;this.toAll({t:'st',x:+p.pos.x.toFixed(2),y:+p.pos.y.toFixed(2),z:+p.pos.z.toFixed(2),yaw:+p.yaw.toFixed(3),pitch:+p.pitch.toFixed(3),hp:Math.round(p.hp)})}
-  if(this.host){this.clockT+=dt;if(this.clockT>=2){this.clockT=0;this.broadcast({t:'clock',et:this.et})}}
-  if(this.alive&&!this.over&&e.mgr.state==='PLAYING'){
-   if(this.et>0&&Math.hypot(p.pos.x,p.pos.z)>z.r){this.zt+=dt;if(this.zt>=.5){this.zt=0;this.hurt((2+z.idx*2.5)*.5,null,true)}}
-   else this.zt=0;
-   this.pickups(dt);
-  }
+  if(this.alive&&!this.over&&e.mgr.state==='PLAYING')this.pickups(dt);
   this.loot.forEach(l=>{if(l.gone)return;l.age+=dt;l.it.rotation.y=l.age*2.2;l.mesh.position.y=.9+Math.sin(l.age*3)*.12});
   // ghosts
   const cam=e.gc.cam.position,spec=this.spec(),k=1-Math.pow(.0001,dt);
@@ -464,18 +508,18 @@ class BattleRoyale{
  onOut(m){
   const e=this.eng,r=this.roster.get(m.id),k=m.by&&this.roster.get(m.by);
   if(r){r.alive=false;r.place=m.place}if(k)k.kills++;
-  this.feed(k?this.nm(m.by)+' 🐟 '+this.nm(m.id):this.nm(m.id)+(m.id===this.myId?' were':' was')+' lost to the zone');
+  this.feed(k?this.nm(m.by)+' 🐟 '+this.nm(m.id):this.nm(m.id)+(m.id===this.myId?' were':' was')+' eliminated');
   const g=this.ghosts.get(m.id);
   if(g&&!g.dead){g.dead=true;g.mesh.visible=false;e.burst(new V(g.pos.x,1,g.pos.z),0xffd23f,26,9)}
-  if(m.by===this.myId){this.kills++;e.killBanner()}
-  if(m.id===this.myId){this.place=m.place;if(!this.over){$br('elt').textContent='Eliminated - you placed #'+m.place+' ('+this.kills+' elimination'+(this.kills===1?'':'s')+')';$br('elim').style.display='block'}}
+  if(m.by===this.myId){this.kills++;Account.action('kill');e.killBanner()}
+  if(m.id===this.myId){if(!this.accountedDeath){this.accountedDeath=true;Account.action('death')}this.place=m.place;if(!this.over){$br('elt').textContent='Eliminated - you placed #'+m.place+' ('+this.kills+' elimination'+(this.kills===1?'':'s')+')';$br('elim').style.display='block'}}
   else if(this.specId===m.id&&!this.alive)this.cycleSpec();
  }
  onOver(m){
   if(this.over)return;this.over=true;const e=this.eng;
   e.mgr.state='OVER';try{document.exitPointerLock()}catch(x){}
   $br('cross').style.display='none';$br('elim').style.display='none';
-  const won=m.winner&&m.winner===this.myId;if(won)Save.inc('brwins');Save.max('brkills',this.kills);
+  const won=m.winner&&m.winner===this.myId;if(won){Save.inc('brwins');Account.action('win')}Save.max('brkills',this.kills);
   $br('bre1').textContent=won?'🏆 VICTORY ROYALE 🏆':(m.winner?'🏆 '+this.nm(m.winner)+' wins!':'No survivors');
   $br('bre2').textContent=won?'You outlasted '+(this.roster.size-1)+' players with '+this.kills+' elimination'+(this.kills===1?'':'s')+'.':'You placed #'+(this.place||this.roster.size)+' of '+this.roster.size+' with '+this.kills+' elimination'+(this.kills===1?'':'s')+'.';
   $br('brend').style.display='flex';
@@ -495,7 +539,6 @@ class BattleRoyale{
   const s=this.eng.scene;
   this.ghosts.forEach(g=>s.remove(g.mesh));this.ghosts.clear();
   this.loot.forEach(l=>s.remove(l.mesh));this.loot=[];
-  if(this.zoneG){s.remove(this.zoneG);this.zoneG=null}
   $br('feed').textContent='';
  }
  leave(msg){
@@ -566,18 +609,41 @@ class GameEngine{
   const gt=tex((x,w)=>{x.fillStyle=T.g;x.fillRect(0,0,w,w);for(let i=0;i<2500;i++){x.fillStyle='hsl('+(T.h0+rnd()*T.hr)+','+(T.gs+rnd()*15)+'%,'+(T.l0+rnd()*T.lr)+'%)';x.fillRect(rnd()*w,rnd()*w,2,3)}});gt.repeat.set(30,30);
   const g=new THREE.Mesh(new THREE.PlaneGeometry(240,240),new THREE.MeshLambertMaterial({map:gt}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;S.add(g);
   const dirt=new THREE.MeshLambertMaterial({color:T.path});
-  [[5,80],[80,5]].forEach(([w,h])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),dirt);m.rotation.x=-Math.PI/2;m.position.y=.02;m.receiveShadow=true;S.add(m)});
+  const route=(points,width,material)=>{for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),m=new THREE.Mesh(new THREE.BoxGeometry(length,.045,width),material);m.position.set((a[0]+b[0])/2,.035,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(dz,dx);m.receiveShadow=true;S.add(m)}};
+  const pathSets={
+   7:{w:4.5,lines:[[[-40,0],[-20,1],[0,0],[20,-1],[40,0]],[[-18,-40],[-11,-18],[-14,0],[-8,18],[-10,40]],[[16,-40],[12,-20],[18,0],[12,20],[17,40]]]},
+   21:{w:7,lines:[[[-40,-18],[-20,-10],[0,-13],[20,-5],[40,2]],[[-40,19],[-20,11],[0,14],[20,7],[40,-2]]]},
+   33:{w:5,lines:[[[-40,0],[-22,-5],[0,0],[22,5],[40,0]],[[-8,-40],[-3,-20],[0,0],[4,20],[8,40]]]},
+   44:{w:3.5,lines:[[[-40,-4],[-20,7],[0,0],[18,-8],[40,3]],[[-17,-40],[-6,-18],[0,0],[12,19],[28,40]]]}
+  }[T.seed];
+  pathSets.lines.forEach(line=>route(line,pathSets.w,dirt));
+  const accentMat=new THREE.MeshBasicMaterial({color:T.seed===33?0x8cddf4:T.seed===44?0x36bba4:T.seed===21?0xe5a261:0x91b85e,transparent:true,opacity:T.seed===44?.22:.18,side:THREE.DoubleSide,depthWrite:false});
+  const groundMotif=(x,z,r)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,32),accentMat);m.rotation.x=-Math.PI/2;m.position.set(x,.018,z);S.add(m)};
+  if(T.seed===7){[[-18,-24],[20,-22],[-25,17],[23,18]].forEach(([x,z])=>groundMotif(x,z,5))}
+  if(T.seed===21){[[-22,-27],[22,-24],[-25,25],[25,27]].forEach(([x,z])=>groundMotif(x,z,7))}
+  if(T.seed===33){[[-22,-23],[23,-19],[-20,22],[22,24]].forEach(([x,z])=>groundMotif(x,z,7))}
+  if(T.seed===44){[[-22,-24],[22,-22],[-24,22],[23,24]].forEach(([x,z])=>groundMotif(x,z,6))}
   Config.ponds.forEach(P=>{const pond=new THREE.Mesh(new THREE.CircleGeometry(P.r,32),new THREE.MeshLambertMaterial({color:T.water,transparent:true,opacity:.85}));pond.rotation.x=-Math.PI/2;pond.position.set(P.x,.03,P.z);S.add(pond);const bm=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,16,12,1,true),new THREE.MeshBasicMaterial({color:0x7fe0ff,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false,fog:false}));bm.position.set(P.x,8,P.z);S.add(bm)});
-  const A=Config.arena,wood=new THREE.MeshLambertMaterial({color:0x7a5a34});
-  [[0,-A,A+1,.15],[0,A,A+1,.15],[-A,0,.15,A+1],[A,0,.15,A+1]].forEach(([x,z,hw,hd])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(hw*2,1.6,hd*2),wood);m.position.set(x,.8,z);m.castShadow=true;S.add(m)});
-  const stone=new THREE.MeshLambertMaterial({color:0xb9a47a});
-  for(let i=0;i<9;i++){const a=i/9*6.28,r=10+(i%3)*8,x=Math.cos(a)*r,z=Math.sin(a)*r;const m=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.4,4,12),stone);m.position.set(x,2,z);m.castShadow=m.receiveShadow=true;S.add(m);this.pillars.push({x,z,r:1.5,h:4})}
+  const A=Config.arena;
+  const theme={7:{wall:0x756449,rock:0x897c61,top:0xa3a07a},21:{wall:0x9b6142,rock:0xb57950,top:0xe2b37a},33:{wall:0x7895a5,rock:0x9cd7e7,top:0xe0f6fa},44:{wall:0x243b39,rock:0x36504b,top:0x5b8876}}[T.seed];
+  const wood=new THREE.MeshLambertMaterial({color:theme.wall});
+  [[0,-A,A+1,.15],[0,A,A+1,.15],[-A,0,.15,A+1],[A,0,.15,A+1]].forEach(([x,z,hw,hd],i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(hw*2,1.6,hd*2),wood);m.position.set(x,.8,z);m.castShadow=true;S.add(m);if(T.seed===7&&i%2===0){for(let k=-34;k<=34;k+=4){const post=new THREE.Mesh(new THREE.BoxGeometry(.35,1.1,.35),wood);post.position.set(i===0?k:39,.95,i===0?-39:k);S.add(post)}}});
+  const stone=new THREE.MeshLambertMaterial({color:theme.rock});
+  const obstacleLayouts={7:[[-20,-9],[-12,17],[10,-20],[21,8],[-3,28],[29,-13]],21:[[-22,-24],[-10,-3],[7,20],[20,-18],[28,6],[-28,15]],33:[[-24,-5],[-15,22],[4,-22],[19,12],[28,-9],[-2,32]],44:[[-22,-18],[-18,8],[0,25],[18,-23],[23,12],[31,-5]]}[T.seed];
+  obstacleLayouts.forEach(([x,z],i)=>{const h=T.seed===7?2.8+(i%2)*.7:T.seed===21?5.5+(i%3)*1.4:T.seed===33?4.5+(i%3)*1.1:4+(i%2)*1.5;let geo;
+   if(T.seed===7)geo=new THREE.DodecahedronGeometry(1.8+(i%2)*.35,0);
+   else if(T.seed===21)geo=new THREE.CylinderGeometry(1.2+(i%2)*.3,1.9,h,6);
+   else if(T.seed===33)geo=new THREE.OctahedronGeometry(1.8+(i%2)*.3,0);
+   else geo=new THREE.BoxGeometry(2.4,h,2.4);
+   const mat=new THREE.MeshLambertMaterial({color:i%2?theme.rock:theme.top});const m=new THREE.Mesh(geo,mat);m.position.set(x,h/2,z);if(T.seed===7)m.scale.y=.7;if(T.seed===33)m.scale.set(.8,1.2,.8);if(T.seed===44)m.rotation.y=i*.4;m.castShadow=m.receiveShadow=true;S.add(m);this.pillars.push({x,z,r:T.seed===21?1.8:1.25,h})})
   const ct=tex((x,w)=>{x.fillStyle='#a8763e';x.fillRect(0,0,w,w);x.strokeStyle='#5c3b1a';x.lineWidth=14;x.strokeRect(7,7,w-14,w-14);x.lineWidth=8;x.beginPath();x.moveTo(0,0);x.lineTo(w,w);x.moveTo(w,0);x.lineTo(0,w);x.stroke()},128);
-  const cm=new THREE.MeshLambertMaterial({map:ct});
+  const crateTint={7:0xe3d0a3,21:0xd29a68,33:0x9ec9d8,44:0x607c70}[T.seed],cm=new THREE.MeshLambertMaterial({map:ct,color:crateTint});
   const crate=(x,z,s,h)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(s,h,s),cm);m.position.set(x,h/2,z);m.castShadow=m.receiveShadow=true;S.add(m);this.boxes.push({x,z,hw:s/2,hd:s/2,h})};
-  [[16,-6],[-14,-18],[24,20],[-26,8],[4,28],[-6,-30]].forEach(([x,z])=>{crate(x,z,2.4,1.2);crate(x+2.4,z,2.4,2.4);crate(x+1.2,z+2.4,2.4,1.2)});
-  const wm=new THREE.MeshLambertMaterial({color:0x9a9a94});
-  [[-8,12,5,.6],[10,-16,.6,5],[-20,-8,.6,4],[20,6,4,.6]].forEach(([x,z,hw,hd])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(hw*2,2.5,hd*2),wm);m.position.set(x,1.25,z);m.castShadow=m.receiveShadow=true;S.add(m);this.boxes.push({x,z,hw,hd,h:2.5})});
+  const crateLayouts={7:[[18,-8],[-20,-18],[25,12],[-27,7],[4,30],[-7,-31],[0,-20]],21:[[15,-27],[-16,-8],[29,17],[-30,21],[8,7],[-3,-28],[22,-5]],33:[[18,-12],[-19,17],[27,26],[-29,-20],[5,28],[-6,-31],[0,0]],44:[[15,-19],[-27,2],[27,10],[-18,26],[5,-30],[-5,18],[30,-25]]}[T.seed];
+  crateLayouts.forEach(([x,z],i)=>{crate(x,z,2.4,1.2);if(i%2===0)crate(x+2.4,z,2.4,2.4);else crate(x,z+2.4,2.4,2.4)});
+  const coverColor={7:0x526c45,21:0x9e6547,33:0x9cc7d6,44:0x304b44}[T.seed],wm=new THREE.MeshLambertMaterial({color:coverColor});
+  const coverLayouts={7:[[-8,12,4,.7],[10,-16,.7,4],[-22,-7,.7,5],[22,3,5,.7]],21:[[-8,14,5,.8],[7,-12,.8,5],[-26,-3,.8,4],[25,-12,5,.8]],33:[[-8,12,4,.8],[10,-16,.8,4],[-23,0,.8,5],[23,0,5,.8]],44:[[-8,12,4,.7],[10,-16,.7,4],[-22,-7,.7,5],[22,3,5,.7]]}[T.seed];
+  coverLayouts.forEach(([x,z,hw,hd])=>{const h=T.seed===7?2:T.seed===21?3:T.seed===33?2.8:2.4,m=new THREE.Mesh(new THREE.BoxGeometry(hw*2,h,hd*2),wm);m.position.set(x,h/2,z);m.castShadow=m.receiveShadow=true;S.add(m);this.boxes.push({x,z,hw,hd,h})});
   const free=(x,z,r)=>Math.hypot(x,z)>6&&Config.ponds.every(P=>Math.hypot(x-P.x,z-P.z)>P.r+2)&&this.pillars.every(c=>Math.hypot(x-c.x,z-c.z)>c.r+r+1)&&this.boxes.every(b=>Math.abs(x-b.x)>b.hw+r+1||Math.abs(z-b.z)>b.hd+r+1);
   const bark=new THREE.MeshLambertMaterial({color:0x6b4a2b}),leaf=T.leaf.map(c=>new THREE.MeshLambertMaterial({color:c}));
   let n=0;
@@ -585,7 +651,8 @@ class GameEngine{
    const s=.8+rnd()*.7,t=new THREE.Group(),tr=new THREE.Mesh(new THREE.CylinderGeometry(.25*s,.35*s,2.6*s,7),bark);tr.position.y=1.3*s;t.add(tr);
    if(T.tree==='cactus'){tr.visible=false;const cm2=leaf[n%3],c1=new THREE.Mesh(new THREE.CylinderGeometry(.3*s,.35*s,4*s,8),cm2);c1.position.y=2*s;t.add(c1);
     const arm=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.2*s,1.6*s,8),cm2);arm.position.set(.55*s,2.4*s,0);t.add(arm)}
-   else for(let k=0;k<3;k++){const c=new THREE.Mesh(new THREE.ConeGeometry((2.1-k*.5)*s,(2.4-k*.2)*s,8),leaf[n%3]);c.position.y=(2.6+k*1.3)*s;t.add(c)}
+   else if(T.seed===7){for(const [ox,oy,oz,r] of [[0,2.9,0,1.45],[-.72,3.45,.08,1.05],[.7,3.4,-.05,1.08]]){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(r*s,1),leaf[n%3]);crown.position.set(ox*s,oy*s,oz*s);t.add(crown)}}
+   else for(let k=0;k<3;k++){const h=(2.4-k*.2)*s,y=(2.6+k*1.3)*s,c=new THREE.Mesh(new THREE.ConeGeometry((2.1-k*.5)*s,h,8),leaf[n%3]);c.position.y=y;t.add(c);if(T.seed===33){const snow=new THREE.Mesh(new THREE.ConeGeometry((2.1-k*.5)*s*.48,h*.38,8),new THREE.MeshLambertMaterial({color:0xe7f6fa}));snow.position.y=y+h*.22;t.add(snow)}}
    t.position.set(x,0,z);t.traverse(o=>{o.castShadow=true});S.add(t);this.pillars.push({x,z,r:.6*s,h:T.tree==='cactus'?4:7})}
   n=0;
   for(let it=0;it<300&&n<T.rocks;it++){const a=rnd()*6.28,d=6+rnd()*34,x=Math.cos(a)*d,z=Math.sin(a)*d,s=.5+rnd()*1.1;if(!free(x,z,s))continue;n++;
@@ -593,6 +660,29 @@ class GameEngine{
    m.position.set(x,s*.6,z);m.scale.y=.7;m.rotation.set(rnd()*3,rnd()*3,0);m.castShadow=m.receiveShadow=true;S.add(m);this.pillars.push({x,z,r:s*.85,h:s*1.1})}
   for(let i=0;i<T.bushes;i++){const a=rnd()*6.28,d=5+rnd()*36,x=Math.cos(a)*d,z=Math.sin(a)*d;if(!free(x,z,.5))continue;
    const b=new THREE.Mesh(new THREE.SphereGeometry(.5+rnd()*.4,8,6),leaf[i%3]);b.position.set(x,.35,z);b.scale.y=.7;b.castShadow=true;S.add(b)}
+  // Give each arena a landmark and a distinct visual rhythm beyond its palette.
+  const landmark=(mesh,x,y,z)=>{mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;S.add(mesh);return mesh};
+  if(T.seed===7){
+   const woodMat=new THREE.MeshLambertMaterial({color:0x79543a}),cream=new THREE.MeshLambertMaterial({color:0xf2dfb4});
+   const tower=landmark(new THREE.Mesh(new THREE.CylinderGeometry(.65,1.5,7,8),cream),-31,3.5,-31);
+   landmark(new THREE.Mesh(new THREE.ConeGeometry(1.8,2.2,8),woodMat),-31,8.1,-31);
+   for(let k=0;k<4;k++){const blade=new THREE.Mesh(new THREE.BoxGeometry(.35,5,.18),woodMat);blade.position.set(-31,7.1,-29.9);blade.rotation.z=k*Math.PI/2+.3;landmark(blade,-31,7.1,-29.9)}
+   this.pillars.push({x:-31,z:-31,r:1.4,h:8});
+   const flowerColors=[0xffd166,0xff7f9c,0xffffff,0x9e8cff];
+   for(let i=0;i<110;i++){const x=(rnd()-.5)*72,z=(rnd()-.5)*72;if(Math.hypot(x,z)<9||Math.hypot(x+24,z+20)<8||Math.hypot(x-24,z-22)<8)continue;const petal=new THREE.Mesh(new THREE.SphereGeometry(.11,6,5),new THREE.MeshBasicMaterial({color:flowerColors[i%flowerColors.length]}));petal.position.set(x,.13,z);S.add(petal)}
+  }else if(T.seed===21){
+   const mesaMat=new THREE.MeshLambertMaterial({color:0xb9764f}),capMat=new THREE.MeshLambertMaterial({color:0xe0ad70});
+   [[-31,-29],[31,-29],[-31,29],[31,29]].forEach(([x,z],i)=>{const h=10+(i%2)*4,r=3.8+(i%2)*.8;landmark(new THREE.Mesh(new THREE.CylinderGeometry(r*.7,r,h,6),mesaMat),x,h/2,z);landmark(new THREE.Mesh(new THREE.CylinderGeometry(r*1.05,r*.7,1.4,6),capMat),x,h+.1,z);this.pillars.push({x,z,r:r*.75,h:h+1.5})});
+   for(let i=0;i<7;i++){const x=-30+i*10,z=(i%2?28:-28),arch=new THREE.Mesh(new THREE.TorusGeometry(2.4,.45,6,10,Math.PI),capMat);arch.position.set(x,3,z);arch.rotation.z=Math.PI;landmark(arch,x,3,z)}
+  }else if(T.seed===33){
+   const iceMat=new THREE.MeshStandardMaterial({color:0xa9e9f4,roughness:.26,metalness:.12,emissive:0x17425a,emissiveIntensity:.18});
+   [[-30,-8],[30,9],[-9,30],[10,-30],[-28,27],[28,-27]].forEach(([x,z],i)=>{const h=4+(i%3)*1.5,c=new THREE.Mesh(new THREE.OctahedronGeometry(1.5+(i%2)*.5,0),iceMat);c.scale.set(.75,h/2,.75);landmark(c,x,h/2,z);this.pillars.push({x,z,r:1.15,h:h})});
+   const ridgeMat=new THREE.MeshLambertMaterial({color:0xd5e9f0});[-1,1].forEach(side=>{const ridge=landmark(new THREE.Mesh(new THREE.ConeGeometry(7,5,5),ridgeMat),side*33,2.5,0);ridge.rotation.z=Math.PI/2;this.pillars.push({x:side*33,z:0,r:4,h:5})});
+  }else if(T.seed===44){
+   const ruinMat=new THREE.MeshLambertMaterial({color:0x354a46}),runeMat=new THREE.MeshStandardMaterial({color:0x6fe6cc,emissive:0x18b9a0,emissiveIntensity:1.4});
+   [[-32,-14],[32,14],[-14,32],[14,-32]].forEach(([x,z],i)=>{const h=4+(i%2)*1.5,pillar=landmark(new THREE.Mesh(new THREE.BoxGeometry(1.2,h,1.2),ruinMat),x,h/2,z);pillar.rotation.y=(i*.7);const rune=landmark(new THREE.Mesh(new THREE.BoxGeometry(.18,2,.18),runeMat),x,h*.55,z);rune.rotation.z=.2;this.pillars.push({x,z,r:1.1,h:h})});
+   [[-25,0],[25,0],[0,-32]].forEach(([x,z])=>{const glow=new THREE.PointLight(0x55e8c9,1.5,18);glow.position.set(x,3,z);S.add(glow);landmark(new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),runeMat),x,3,z)});
+  }
  }
  clamp(p){const a=Config.arena-1;p.x=Math.max(-a,Math.min(a,p.x));p.z=Math.max(-a,Math.min(a,p.z));
   for(const c of this.pillars){if(p.y>=(c.h||4)-.3)continue;const dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),m=c.r+.5;if(d<m&&d>0){p.x=c.x+dx/d*m;p.z=c.z+dz/d*m}}
@@ -714,15 +804,15 @@ class GameEngine{
 
 const game=new GameEngine();
 const $=id=>document.getElementById(id);
-function renderShop(){const p=game.player;$('coins').textContent='Coins: '+p.coins;const box=$('items');box.innerHTML='';
+function renderShop(){const p=game.player;$('coins').textContent='Coins: '+p.coins+(Account.profile?' · saved player wallet':'');const box=$('items');box.innerHTML='';
  Config.weapons.forEach((w,i)=>{const own=p.owned.has(i),lv=p.lv[i],d=document.createElement('div');d.className='item';
   d.innerHTML='<div><b>'+w.n+'</b>'+(p.wi===i?' (equipped)':'')+'<br><small>Damage '+Math.round(w.dmg*(1+.2*lv))+' | '+(w.melee?'close-range swing':'Lv '+lv+'/5 | '+(1/w.rate).toFixed(1)+' shots/s')+'</small></div>';
   const bx=document.createElement('div');bx.style.cssText='display:flex;gap:6px';const b1=document.createElement('button');
-  if(!own){b1.textContent='Buy '+w.cost;b1.disabled=p.coins<w.cost;b1.onclick=()=>{p.coins-=w.cost;p.owned.add(i);p.wi=i;renderShop()}}
-  else{b1.textContent=p.wi===i?'Equipped':'Equip';b1.disabled=p.wi===i;b1.onclick=()=>{p.wi=i;renderShop()}}
+  if(!own){b1.textContent='Buy '+w.cost;b1.disabled=p.coins<w.cost;b1.onclick=async()=>{if(Account.profile){const saved=await Account.action('buy',{index:i});if(saved)Account.applyToPlayer(p)}else{p.coins-=w.cost;p.owned.add(i);p.wi=i}renderShop()}}
+  else{b1.textContent=p.wi===i?'Equipped':'Equip';b1.disabled=p.wi===i;b1.onclick=async()=>{if(Account.profile){const saved=await Account.action('equip',{index:i});if(saved)Account.applyToPlayer(p)}else p.wi=i;renderShop()}}
   bx.appendChild(b1);
   if(own){const uc=Math.round((w.cost*.4+60)*(lv+1)),b2=document.createElement('button');
-   b2.textContent=lv>=5?'Max':'+20% dmg '+uc;b2.disabled=lv>=5||p.coins<uc;b2.onclick=()=>{p.coins-=uc;p.lv[i]++;renderShop()};bx.appendChild(b2)}
+   b2.textContent=lv>=5?'Max':'+20% dmg '+uc;b2.disabled=lv>=5||p.coins<uc;b2.onclick=async()=>{if(Account.profile){const saved=await Account.action('upgrade',{index:i});if(saved)Account.applyToPlayer(p)}else{p.coins-=uc;p.lv[i]++}renderShop()};bx.appendChild(b2)}
   d.appendChild(bx);box.appendChild(d)})}
 function lock(){try{const r=game.r.domElement.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function openShop(){if(game.mgr.state!=='PLAYING'||game.mode!=='wave')return;game.mgr.state='SHOP';renderShop();$('shop').style.display='flex';$('cross').style.display='none';try{document.exitPointerLock()}catch(e){}}
@@ -734,11 +824,21 @@ const sk=document.getElementById('skins');
 Object.entries(Config.skins).forEach(([n,c],i)=>{const b=document.createElement('button');b.textContent=n;
  b.style.background='#'+c.toString(16).padStart(6,'0');if(i===0)b.className='on';
  b.onclick=()=>{game.player.color=c;[...sk.children].forEach(x=>x.className='');b.className='on'};sk.appendChild(b)});
-const mk=(id,items,cur,cb)=>{const box=$(id);items.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.style.background='#cfe6f0';if(i===cur)b.className='on';
+const mk=(id,items,cur,cb)=>{const box=$(id);items.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;if(i===cur)b.className='on';
  b.onclick=()=>{[...box.children].forEach(x=>x.className='');b.className='on';cb(i)};box.appendChild(b)})};
-mk('maps',Config.maps.map(m=>m.n),0,i=>Config.mapIdx=i);
-mk('shq',['Off','Medium','High'],2,i=>Config.shadow=i);
-document.getElementById('go').onclick=()=>{game.mode='wave';$('shopbtn').style.display='';$('bar2').style.display='none';game.buildMap(Config.maps[Config.mapIdx]);
+const MAP_DESC=['Open grassland, broad paths, and scattered cover.','Sunlit mesas, dry washes, and rocky cover.','Bright snowfields, frozen ridges, and crisp sightlines.','Low light, dark pines, and quiet forest clearings.'];
+const MAP_ART=['meadow','canyon','snow','night'];
+function renderMapChoices(){
+ const box=$('maps');box.innerHTML='';
+ Config.maps.forEach((m,i)=>{const selected=Config.mapIdx===i,b=document.createElement('button');b.type='button';b.className='map-card'+(selected?' on':'');b.setAttribute('aria-pressed',String(selected));
+  b.innerHTML='<span class="map-art '+MAP_ART[i]+'"><span class="map-sun"></span><span class="terrain-mark"></span></span><span class="map-copy"><span class="map-eyebrow">ARENA 0'+(i+1)+'</span><strong>'+m.n+'</strong><small>'+MAP_DESC[i]+'</small></span><span class="map-check" aria-hidden="true">✓</span>';
+  b.onclick=()=>{Config.mapIdx=i;renderMapChoices()};box.appendChild(b)});
+ if($('selected-map-name'))$('selected-map-name').textContent=Config.maps[Config.mapIdx].n;
+}
+const QUALITY=[{name:'Off',desc:'No dynamic shadows · best performance'},{name:'Balanced',desc:'Soft shadows · balanced performance'},{name:'High detail',desc:'Detailed shadows · strongest visual depth'}];
+function renderGraphicsChoices(){const box=$('shq');box.innerHTML='';QUALITY.forEach((q,i)=>{const selected=Config.shadow===i,b=document.createElement('button');b.type='button';b.className='quality-card'+(selected?' on':'');b.setAttribute('aria-pressed',String(selected));b.innerHTML='<span class="quality-tag">PRESET 0'+(i+1)+'</span><strong>'+q.name+'</strong><small>'+q.desc+'</small>';b.onclick=()=>{Config.shadow=i;renderGraphicsChoices()};box.appendChild(b)});if($('selected-quality-name'))$('selected-quality-name').textContent=QUALITY[Config.shadow].name}
+renderMapChoices();renderGraphicsChoices();
+document.getElementById('go').onclick=async()=>{await Account.ready;game.mode='wave';$('shopbtn').style.display='';$('bar2').style.display='none';game.buildMap(Config.maps[Config.mapIdx]);
  document.getElementById('menu').style.display='none';document.getElementById('cross').style.display='block';
  game.mgr.start();
  try{const p=game.r.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
@@ -748,12 +848,12 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.repeat)return;
  if(e.code==='KeyR'&&game.mgr.state==='PLAYING')game.player.startReload()});
 // ---- Mode picker + Battle Royale menu ----
 const MSG_WAVE=$('msg').textContent;
-const MSG_BR='Last fish standing wins! Join the game server, host a room, and share the 4-letter code with friends. Grab weapons and healing off the map and stay inside the shrinking blue zone. WASD move, Space jump, 1-6 swap weapons, hold left click to attack (Frying Pan swings in melee), R to reload, F to fish at any pond for ammo. After you are out, click or press E to spectate.';
+const MSG_BR='Last fish standing wins! Join the game server, host a room, and share the 4-letter code with friends. Grab rare fish, health, and armor around the map and outlast the other players. WASD move, Space jump, 1-6 swap fish, hold left click to throw (Frying Pan swings in melee), R to reload, F to fish at any pond for ammo. After you are out, click or press E to spectate.';
 let modeIdx=0;
 function setMode(i){modeIdx=i;const b=i===1;$('brp').style.display=b?'flex':'none';$('go').style.display=b?'none':'';$('msg').textContent=b?MSG_BR:MSG_WAVE;
  if(b&&!game.br.peer)$('brstat').textContent='Multiplayer uses the game server. Host a room or enter a room code.'}
 function brUIReset(){$('brbtns').style.display='';$('leaveb').style.display='none';$('startb').style.display='none';$('lobby').textContent='';setMode(modeIdx)}
-mk('modes',['🌊 Waves (solo)','👑 Battle Royale (online)'],0,setMode);
+mk('modes',['Waves (solo)','Battle Royale (online)'],0,setMode);
 $('pname').value='Fisher'+Math.floor(10+Math.random()*90);
 const pn=()=>($('pname').value.trim()||'Fisher').slice(0,14);
 $('hostb').onclick=()=>game.br.hostGame(pn());
@@ -766,27 +866,21 @@ addEventListener('keydown',e=>{if(game.mode!=='br'||e.target.tagName==='INPUT')r
  if(/^Digit[1-6]$/.test(e.code)&&game.mgr.state==='PLAYING')game.br.equip(+e.code.slice(5)-1);
  if((e.code==='KeyE'||e.code==='KeyQ')&&game.mgr.state==='SPECTATE')game.br.cycleSpec()});
 
-// ---- Home page ----
-const HOME={
- how:'<h3>How to play</h3><b>🌊 Waves (solo)</b><ul><li>Bots rush you in waves. Clear a wave, grab the coins and loot they drop, and get ready for a tougher one.</li><li>Press <b>B</b> between waves to buy and upgrade fish weapons.</li><li><b>Ammo is limited.</b> Fish weapons hold a magazine (press <b>R</b> to reload); the Frying Pan swings at close range. To refill your bucket, go to any glowing pond and press <b>F</b> to cast, then <b>F</b> again when you get a bite. Each fish is worth 10 shots.</li><li>Survive all <b>50 waves</b> to win. Fishing gets easier the further you get: bites come faster and you get more time to reel them in.</li></ul><b>👑 Battle Royale (online)</b><ul><li>One player hosts a room and shares the 4-letter code. Friends join with it (2 to 8 players). Both players need internet access and the HTTPS game page for peer-to-peer connections.</li><li>Everyone starts with the Salmon Slinger. Find better weapons, health and armor around the map. The Frying Pan is a close-range weapon.</li><li>Stay inside the shrinking blue zone. Last fish standing wins.</li><li>The four ponds are the only ammo sources, but fishing leaves you exposed.</li></ul>',
- ctl:'<h3>Controls</h3><table><tr><td>W A S D</td><td>Move</td></tr><tr><td>Mouse</td><td>Aim</td></tr><tr><td>Hold left click</td><td>Fling fish (spray climbs, so tap in bursts)</td></tr><tr><td>Space</td><td>Jump</td></tr><tr><td>R</td><td>Reload</td></tr><tr><td>F</td><td>Cast / reel in at the pond (fish = 10 shots)</td></tr><tr><td>B</td><td>Shop (wave mode)</td></tr><tr><td>1 - 6</td><td>Swap weapons (battle royale)</td></tr><tr><td>E / Q or click</td><td>Spectate next player after you are out</td></tr><tr><td>Esc</td><td>Release the mouse</td></tr></table>',
- about:'<h3>About</h3><p>Fih Person Seller is a fish-throwing first person shooter made for a CS4 class project by Sriram Madamanchi and Jimmy Yeung.</p><ul><li>Online matches are peer-to-peer, so there is no server to run.</li><li>Your best wave, best score and battle royale wins are saved in this browser.</li><li>Tip: click the game once to capture the mouse, and go fullscreen for the best view.</li></ul>'
-};
-function homeWeapons(){return '<h3>Weapons</h3><table>'+Config.weapons.map(w=>'<tr><td>'+w.n+'</td><td>'+w.dmg+' damage, '+(w.melee?'close-range melee':' '+(1/w.rate).toFixed(1)+' shots/s, '+w.mag+' per mag')+(w.cost?' - '+w.cost+' coins in the shop':' - starter')+'</td></tr>').join('')+'</table><p><small>Battle royale: Trout, Tuna, Swordfish and Mega Marlin are found on the map, and the rarer ones are scarcer.</small></p>'}
-function refreshHome(){const s=[['🌊 Best wave',Math.min(Save.get('wave'),Config.winWave)+'/'+Config.winWave],['⭐ Best score',Save.get('score')],['👑 Royale wins',Save.get('brwins')],['🎯 Best royale kills',Save.get('brkills')]];
- $('hstats').innerHTML=s.map(x=>'<div>'+x[0]+' <b>'+x[1]+'</b></div>').join('')}
+// ---- Home page tabs ----
+function homeFish(){return '<table><thead><tr><th>Fish / gear</th><th>Use</th><th>Damage</th></tr></thead><tbody>'+Config.weapons.map(w=>'<tr><td>'+w.n+'</td><td>'+(w.melee?'Close-range swing':(1/w.rate).toFixed(1)+' throws/s · '+w.mag+' per bucket')+'</td><td>'+w.dmg+'</td></tr>').join('')+'</tbody></table><p class="page-lede"><small>Find rare fish around the Battle Royale map. Catch more at ponds.</small></p>'}
+function refreshHome(){const p=Account.profile,record=(local,cloud)=>Math.max(Save.get(local),Number(p&&p[cloud])||0),s=[['Best wave',Math.min(record('wave','bestWave'),Config.winWave)+'/'+Config.winWave],['Best score',record('score','bestScore')],['Royale wins',record('brwins','wins')],['Best royale kills',record('brkills','bestBrKills')]];$('hstats').innerHTML=s.map(x=>'<div>'+x[0]+' <b>'+x[1]+'</b></div>').join('');if(p){const ratio=p.deaths?(p.kills/p.deaths).toFixed(2):String(p.kills);$('hstats').insertAdjacentHTML('beforeend','<div>Account K/D <b>'+ratio+'</b></div><div>Saved coins <b>'+p.coins+'</b></div><div>Total coins earned <b>'+p.totalCoinsEarned+'</b></div>')}}
+function setHomePage(name){[...$('hnav').children].forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});['play','instructions','world','fish'].forEach(id=>$('page-'+id).classList.toggle('active',id===name));if(name==='fish')$('fish-content').innerHTML=homeFish()}
+[...$('hnav').children].forEach(b=>b.onclick=()=>setHomePage(b.dataset.page));
+[...document.querySelectorAll('[data-open-page]')].forEach(b=>b.onclick=()=>setHomePage(b.dataset.openPage));
 function selectMode(i){[...$('modes').children].forEach((b,j)=>b.className=j===i?'on':'');setMode(i)}
-function showHome(){refreshHome();$('hmodal').style.display='none';$('menu').style.display='none';$('home').style.display='flex'}
+function showHome(){refreshHome();setHomePage('play');$('menu').style.display='none';$('home').style.display='flex'}
 function hideHome(){$('home').style.display='none';$('menu').style.display='flex'}
-function closeInfo(){$('hmodal').style.display='none'}
-[...$('hnav').children].forEach(b=>{if(!b.dataset.p)return;b.onclick=()=>{$('hbody').innerHTML=b.dataset.p==='wpn'?homeWeapons():HOME[b.dataset.p];$('hmodal').style.display='flex'}});
-$('hx').onclick=closeInfo;$('hmodal').onclick=e=>{if(e.target===$('hmodal'))closeInfo()};
-$('hfs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}};
 $('mwave').onclick=()=>{selectMode(0);hideHome()};
 $('mbr').onclick=()=>{selectMode(1);hideHome()};
 $('homeb').onclick=showHome;
+$('account-logout').onclick=()=>Account.signOut();
 addEventListener('keydown',e=>{if($('home').style.display==='none'||e.target.tagName==='INPUT')return;
- if(e.code==='Escape'&&$('hmodal').style.display==='flex')closeInfo();
- else if(e.code==='Enter'&&$('hmodal').style.display!=='flex')(modeIdx?$('mbr'):$('mwave')).click()});
+ if(e.code==='Enter'&&$('page-play').classList.contains('active'))(modeIdx?$('mbr'):$('mwave')).click()});
+Account.ready=Account.init();
 showHome();
 </script></body></html>
