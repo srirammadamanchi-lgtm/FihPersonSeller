@@ -91,6 +91,7 @@ canvas{display:block}
 @keyframes ffl{0%{transform:translateY(110vh) rotate(0)}100%{transform:translateY(-20vh) rotate(360deg)}}
 #homeb{margin-top:6px}
 #ammo{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:right;font-weight:800;text-shadow:0 2px 6px #000;pointer-events:none;display:none;z-index:2}
+#underwater{position:fixed;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity .28s;background:linear-gradient(180deg,#3bb9d245 0%,#126c9563 48%,#052c5778 100%),repeating-linear-gradient(0deg,transparent 0 34px,#b7f5ff0b 35px 37px);mix-blend-mode:multiply}#underwater.submerged{opacity:1}#hud,#cross,#banner{z-index:2}
 #ammo .am{font-size:2.3rem;line-height:1}#ammo .am b{color:#ffd23f}#ammo .am small{font-size:1.1rem;opacity:.75}
 #ammo .ar2{font-size:.95rem;opacity:.92;margin-top:3px}#ammo .low b{color:#ff6b6b}
 #fprompt{position:fixed;left:50%;top:62%;transform:translateX(-50%);display:none;background:#000b;padding:7px 18px;border-radius:99px;font-weight:800;pointer-events:none;z-index:2;white-space:nowrap}
@@ -111,7 +112,8 @@ canvas{display:block}
 .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.guide-card{border:1px solid #ffffff1c;border-radius:16px;padding:18px;background:#ffffff08}.guide-card h3{font-size:1.2rem;margin:5px 0}.guide-card p,.guide-card li{color:#bacbd0;font-size:.9rem;line-height:1.52}.guide-card p{margin:0}.guide-card ul{margin:9px 0 0;padding-left:19px}.guide-card li{padding:2px 0}.guide-index{font-size:.66rem;font-weight:900;letter-spacing:.16em;color:#72d6d7}.controls-card{grid-column:1/-1}.control-grid{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:7px 12px;margin-top:12px}.control-grid span:nth-child(odd){font-weight:850;color:#f3d075}.control-grid span:nth-child(even){color:#c3d3d8}
 .world-section{margin-top:20px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.section-heading h3{margin:0;font-size:1.15rem}.section-heading p{margin:3px 0 0;color:#a9bec6;font-size:.87rem}.selection-note{flex:none;color:#7ed9d7;font-size:.61rem;font-weight:900;letter-spacing:.14em}.maps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.map-card{position:relative;display:grid;grid-template-columns:142px 1fr;min-height:112px;padding:0;overflow:hidden;border:1px solid #ffffff20;border-radius:15px;background:#ffffff08;color:#eff9fa;text-align:left;cursor:pointer;transition:.18s}.map-card:hover{transform:translateY(-2px);border-color:#ffffff60}.map-card.on{border-color:#7ae1dd;box-shadow:0 0 0 2px #63c9cf4a,0 12px 26px #0003;background:#17404b}.map-art{--sky:#92c7df;--land:#8cba70;--hill:#58885b;--tree:#386345;position:relative;overflow:hidden;min-height:112px;background:linear-gradient(180deg,var(--sky),var(--land));isolation:isolate}.map-art:before,.map-art:after{content:"";position:absolute;z-index:-1;bottom:-20px;width:140px;height:98px;border-radius:55% 55% 0 0;background:var(--hill);transform:rotate(-8deg)}.map-art:before{left:-34px}.map-art:after{right:-42px;bottom:-32px;width:168px;height:122px;opacity:.72;transform:rotate(12deg)}.map-art .map-sun{position:absolute;right:18px;top:13px;width:22px;height:22px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 22px #ffe9a366}.map-art .terrain-mark{position:absolute;left:51%;bottom:23px;width:5px;height:37px;background:#553b2c;border-radius:4px}.map-art .terrain-mark:before{content:"";position:absolute;left:-17px;top:-16px;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:29px solid var(--tree)}.map-art.canyon{--sky:#e9a768;--land:#bd8050;--hill:#8d533c}.map-art.canyon:before{border-radius:18px 18px 0 0;bottom:0;background:#9b5d3c;height:63px}.map-art.canyon:after{border-radius:16px 16px 0 0;bottom:0;background:#c17b4d;height:80px}.map-art.canyon .terrain-mark{height:0;width:0;background:none;border-left:27px solid transparent;border-right:27px solid transparent;border-bottom:50px solid #8b563a;left:50%;bottom:0;border-radius:0}.map-art.canyon .terrain-mark:before{display:none}.map-art.snow{--sky:#a8d4e7;--land:#e7f3ee;--hill:#aacbd1;--tree:#668f92}.map-art.snow:before{width:0;height:0;left:5px;bottom:0;border-radius:0;background:transparent;border-left:56px solid transparent;border-right:56px solid transparent;border-bottom:93px solid #d8ecea;transform:none}.map-art.snow:after{width:0;height:0;right:4px;bottom:0;border-radius:0;background:transparent;border-left:64px solid transparent;border-right:64px solid transparent;border-bottom:78px solid #badbdc;transform:none}.map-art.snow .terrain-mark{display:none}.map-art.night{--sky:#101d43;--land:#193b37;--hill:#102b29;--tree:#295347}.map-art.night .map-sun{background:#d8e7ff;box-shadow:0 0 20px #99baff99}.map-art.night .terrain-mark{height:39px;background:#402e25}.map-art.night .terrain-mark:before{border-bottom-color:#245044}.map-copy{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px 14px}.map-copy strong{font-size:1.05rem}.map-copy small{color:#adc0c7;line-height:1.4}.map-eyebrow{font-size:.6rem;font-weight:900;letter-spacing:.15em;color:#75d6d6}.map-check{position:absolute;right:10px;top:10px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#65d2cb;color:#082029;font-size:.7rem;font-weight:950;opacity:0}.map-card.on .map-check{opacity:1}
 .quality-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quality-card{min-height:105px;display:flex;flex-direction:column;gap:7px;padding:14px;border:1px solid #ffffff20;border-radius:14px;text-align:left;color:#eaf7fa;background:#ffffff08;cursor:pointer}.quality-card:hover{border-color:#ffffff60}.quality-card.on{border-color:#79ded9;background:#17404b;box-shadow:0 0 0 2px #63c9cf35}.quality-card strong{font-size:1rem}.quality-card small{color:#b2c7ce;line-height:1.42}.quality-tag{font-size:.6rem;font-weight:900;letter-spacing:.12em;color:#71d8d6}
-.weapon-table-wrap{max-width:700px}.weapon-table-wrap table{width:100%;border-collapse:collapse}.weapon-table-wrap th,.weapon-table-wrap td{padding:11px 10px;border-bottom:1px solid #ffffff18;text-align:left}.weapon-table-wrap th{color:#78d7d7;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase}.weapon-table-wrap td:first-child{font-weight:800;color:#f5d273}.weapon-table-wrap td:last-child{color:#bacbd0}
+.weapon-table-wrap{max-width:100%}.weapon-table-wrap table{width:100%;border-collapse:collapse}.weapon-table-wrap th,.weapon-table-wrap td{padding:11px 10px;border-bottom:1px solid #ffffff18;text-align:left}.weapon-table-wrap th{color:#78d7d7;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase}.weapon-table-wrap td:first-child{font-weight:800;color:#f5d273}.weapon-table-wrap td:last-child{color:#bacbd0}
+.loadout-wallet{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px;padding:14px 18px;border:1px solid #68d6d044;border-radius:15px;background:linear-gradient(100deg,#1e59604a,#132d3b)}.loadout-wallet span{display:block;color:#7ad8d7;font-size:.68rem;font-weight:900;letter-spacing:.16em}.loadout-wallet strong{color:#ffd766;font-size:1.35rem}.loadout-wallet small{color:#b8ccd3}.loadout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.loadout-card{position:relative;display:flex;flex-direction:column;gap:10px;min-height:190px;padding:17px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#173745,#0c202d);box-shadow:inset 0 1px #ffffff0c}.loadout-card.equipped{border-color:#60d5ce88;box-shadow:inset 0 0 0 1px #60d5ce25,0 8px 24px #24c6bd12}.loadout-card h3{margin:0;color:#f5d273;font-size:1.18rem}.loadout-card p{margin:0;color:#b9cbd1;font-size:.88rem}.loadout-card .loadout-meta{display:flex;flex-wrap:wrap;gap:8px;color:#b6c9cf;font-size:.82rem}.loadout-card .loadout-meta b{color:#eef8fa}.loadout-card .loadout-state{color:#72dcd4;font-size:.67rem;font-weight:900;letter-spacing:.12em}.loadout-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.loadout-actions button{font:inherit;font-size:.85rem;font-weight:800;border:1px solid #ffffff20;border-radius:9px;padding:8px 12px;background:#dff4f4;color:#11242c;cursor:pointer}.loadout-actions button.primary{background:#ff8958;border-color:#ffad7c}.loadout-actions button:disabled{opacity:.45;cursor:default}.loadout-message{min-height:1.4em;margin:12px 0 0!important;color:#9fc1ca!important}
 .shop-heading{margin:0 0 16px}.win-emblem{width:115px;margin-bottom:4px}
 @media(max-width:700px){#home{padding:12px;overflow:auto}.home-brand{margin:6px auto 14px}.brand-emblem{width:70px}.brand-type h1{font-size:1.7rem}.home-tabs{gap:3px;padding:4px}.home-tabs button{padding:9px 10px;font-size:.81rem}.home-page{padding:19px;border-radius:18px}.home-page .modes{display:grid}.mc{min-height:108px;padding:15px}.mc strong{font-size:1.13rem}.mc em{font-size:.82rem}.maps-grid{grid-template-columns:1fr}.map-card{grid-template-columns:110px 1fr;min-height:98px}.map-art{min-height:98px}.quality-grid{grid-template-columns:1fr}.quality-card{min-height:76px}.guide-grid{grid-template-columns:1fr}.controls-card{grid-column:auto}.control-grid{grid-template-columns:auto 1fr;gap:7px 10px}.section-heading{align-items:flex-start}.selection-note{max-width:105px;text-align:right}.setup-grid{grid-template-columns:1fr}.setup-brand{justify-content:flex-start}.setup-card{max-height:96vh}.mode-picks{justify-content:flex-start}.play-summary{font-size:.78rem}}
 @media(max-width:390px){.home-tabs button{font-size:.72rem;padding:8px 7px}.brand-type h1{font-size:1.45rem}.brand-type p{font-size:.82rem}.mode-mark{width:48px;height:48px}.mode-mark svg{width:32px;height:32px}}
@@ -160,7 +162,7 @@ canvas{display:block}
   <div class="guide-grid">
    <article class="guide-card"><span class="guide-index">01 / SOLO</span><h3>Wave survival</h3><p>Bots arrive in waves. Clear them to earn coins and collect drops, then upgrade your fish in the shop between waves.</p><ul><li>Survive all 50 waves to win.</li><li>Fish use magazines. Press R to reload.</li><li>Visit any glowing pond and press F to catch more fish. Each catch adds 10 throws.</li></ul></article>
    <article class="guide-card"><span class="guide-index">02 / ONLINE</span><h3>Battle Royale</h3><p>Connect to the game server. Host a room and share its four-letter code, or join a friend’s room.</p><ul><li>Matches support 2–8 players.</li><li>Find rare fish, health, and armor around the map.</li><li>There is no closing zone. Explore freely and be the last player standing.</li><li>Fish at ponds to refill your bucket.</li></ul></article>
-   <article class="guide-card controls-card"><span class="guide-index">03 / CONTROLS</span><h3>Controls</h3><div class="control-grid"><span>W A S D</span><span>Move</span><span>Mouse</span><span>Aim</span><span>Left click</span><span>Throw fish or swing the pan</span><span>Space</span><span>Jump</span><span>R</span><span>Reload</span><span>F</span><span>Cast / reel at a pond</span><span>B</span><span>Open the solo shop</span><span>1–6</span><span>Switch Battle Royale fish</span><span>E / Q</span><span>Change spectator target</span><span>Esc</span><span>Release the mouse</span></div></article>
+   <article class="guide-card controls-card"><span class="guide-index">03 / CONTROLS</span><h3>Controls</h3><div class="control-grid"><span>W A S D</span><span>Move</span><span>Mouse</span><span>Aim</span><span>Left click</span><span>Throw fish or swing the pan</span><span>Space</span><span>Jump / swim upward</span><span>R</span><span>Reload</span><span>F</span><span>Cast / reel at a pond</span><span>B</span><span>Open the solo shop</span><span>1–6</span><span>Switch Battle Royale fish</span><span>E / Q</span><span>Change spectator target</span><span>Esc</span><span>Release the mouse</span></div></article>
   </div>
  </section>
  <section class="home-page" id="page-world">
@@ -169,13 +171,13 @@ canvas{display:block}
   <section class="world-section graphics-section"><div class="section-heading"><div><h3>Graphics quality</h3><p>Higher settings use more graphics power.</p></div><span class="selection-note">APPLIES TO NEXT MATCH</span></div><div id="shq" class="quality-grid"></div></section>
  </section>
  <section class="home-page" id="page-fish">
-  <div class="page-kicker">FISH LINEUP</div><h2>FIH</h2><p class="page-lede">Throw different fish at your rivals. Rarer fish hit harder; the frying pan is for close quarters.</p><div id="fish-content" class="weapon-table-wrap"></div>
+  <div class="page-kicker">BATTLE ROYALE ARMORY</div><h2>FIH Loadout</h2><p class="page-lede">Spend coins saved to your Google account to unlock fish, equip your favorite, and upgrade its damage. Your loadout carries into Battle Royale.</p><div id="fish-content" class="weapon-table-wrap"></div>
  </section>
 </main>
 <div id="hstats"></div><div class="foot">Choose a mode to continue</div>
 </div>
 <div id="ammo"></div><div id="fprompt"></div>
-<div id="flash"></div><div id="feed"></div>
+<div id="flash"></div><div id="feed"></div><div id="underwater" aria-hidden="true"></div>
 <div id="elim"><div id="elt" style="font-size:1.3rem"></div><div id="els" style="opacity:.85;font-weight:600;margin:4px 0 8px"></div><button id="elb">Leave match</button></div>
 <div id="brend"><div id="bre1"></div><div id="bre2"></div><button id="bre3">Back to menu</button></div>
 <script src="lib/three.min.js"></script>
@@ -383,7 +385,7 @@ class BattleRoyale{
   this.started=true;this.over=false;this.alive=true;this.accountedDeath=false;this.kills=0;this.place=0;this.et=-3;this.invuln=5;this.lastCount=99;
   Config.mapIdx=m.map|0;e.mode='br';e.mgr.clear();e.buildMap(Config.maps[Config.mapIdx]);
   this.roster=new Map(m.list.map(r=>[r.id,{...r,alive:true,kills:0}]));
-  p.reset();p.coins=0;p.armor=0;p.owned=new Set([0]);p.lv=Config.weapons.map(()=>0);p.wi=0;
+  p.reset();p.armor=0;
   const n=m.order.length,sp=this.spawnPoint(Math.max(0,m.order.indexOf(this.myId)),n);
   p.pos.copy(sp);p.yaw=Math.atan2(sp.x,sp.z);p.pitch=0;
   m.order.forEach((id,i)=>{if(id!==this.myId)this.addGhost(id,this.spawnPoint(i,n))});
@@ -457,7 +459,9 @@ class BattleRoyale{
    g.mesh.position.copy(g.pos);g.visual.rotation.y=g.yaw+Math.PI;
    g.hud.rotation.y=Math.atan2(cam.x-g.pos.x,cam.z-g.pos.z);
    g.bar.scale.x=Math.max(.01,g.hp/100);g.bar.position.x=-(1-g.bar.scale.x)/2;
-   if(g.mixer){g.mixer.timeScale=sp>.6?Math.min(1.6,sp/4):0;g.mixer.update(dt)}
+   const idle=Math.max(0,1-Math.min(1,sp/.45)),breath=performance.now()*.002+g.name.length;
+   g.visual.position.y=Math.sin(breath)*.018*idle;g.visual.rotation.z=Math.sin(breath*.7)*.012*idle;
+   if(g.mixer){g.mixer.timeScale=sp>.45?Math.min(1.6,Math.max(.72,sp/3.6)):.18;g.mixer.update(dt)}
    g.mesh.visible=spec!==g;
   });
  }
@@ -558,7 +562,7 @@ class GameEngine{
   this.r=new THREE.WebGLRenderer({antialias:true});this.r.shadowMap.enabled=true;this.r.setSize(innerWidth,innerHeight);this.r.setPixelRatio(Math.min(devicePixelRatio,2));
   document.body.prepend(this.r.domElement);
   this.gc=new GameCamera();this.player=new Player('you',Config.skins.Salmon);
-  this.mgr=new Manager(this);this.mode='wave';this.br=new BattleRoyale(this);this.fish=[];this.parts=[];this.keys={};this.down=false;this.pillars=[];this.boxes=[];
+  this.mgr=new Manager(this);this.mode='wave';this.br=new BattleRoyale(this);this.fish=[];this.parts=[];this.waterBodies=[];this.keys={};this.down=false;this.pillars=[];this.boxes=[];
   this.buildMap(Config.maps[0]);
   this.loadBotAsset();
   this.last=performance.now();
@@ -579,16 +583,52 @@ class GameEngine{
   if(!this.botAsset)return;
   const model=THREE.SkeletonUtils.clone(this.botAsset.scene);
   model.scale.setScalar(2.1/5.84);
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  const isBot=String(bot.id).startsWith('bot'),accentHex=isBot?(bot.elite?0xf0a44b:0x3ea99a):(Number(bot.color)||0xff8758);
+  const accent=new THREE.Color(accentHex),pants=new THREE.Color(0x263847),skin=new THREE.Color(0xdca88a),boots=new THREE.Color(0x17232c),trim=new THREE.Color(0xeaf3e9);
+  model.traverse(o=>{if(!o.isMesh)return;o.geometry=o.geometry.clone();o.castShadow=true;o.receiveShadow=true;
+   const p=o.geometry.attributes.position,colors=new Float32Array(p.count*3);
+   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);let c;
+    if(y<.62)c=boots.clone();
+    else if(y<2.55){c=pants.clone();if(Math.abs(x)>.34)c.lerp(trim,.12)}
+    else if(y<4.22&&Math.abs(x)>.48)c=skin.clone();
+    else if(y<4.22){c=accent.clone();if(Math.abs(x)<.12)c.lerp(trim,.18)}
+    else c=skin.clone();
+    const shade=.88+Math.min(.16,Math.abs(x)*.08);c.multiplyScalar(shade);colors[i*3]=c.r;colors[i*3+1]=c.g;colors[i*3+2]=c.b;
+   }
+   o.geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+   o.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:.02});
+  });
+  const chest=model.getObjectByName('chest');
+  if(chest){
+   const kit=new THREE.Group(),vestMat=new THREE.MeshStandardMaterial({color:accentHex,roughness:.72}),darkMat=new THREE.MeshStandardMaterial({color:0x18323a,roughness:.88}),glintMat=new THREE.MeshStandardMaterial({color:0xf4d47a,roughness:.55,metalness:.12});
+   const vest=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8),vestMat);vest.scale.set(.78,.78,.52);vest.position.set(0,-.16,.025);kit.add(vest);
+   const strapGeo=new THREE.BoxGeometry(.12,.8,.58);
+   [-.31,.31].forEach(x=>{const strap=new THREE.Mesh(strapGeo,darkMat);strap.position.set(x,-.1,.12);strap.rotation.z=x<0?-.12:.12;kit.add(strap)});
+   const badge=new THREE.Mesh(new THREE.BoxGeometry(.24,.2,.045),glintMat);badge.position.set(0,-.16,.31);kit.add(badge);
+   kit.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});chest.add(kit);
+   const pack=new THREE.Mesh(new THREE.BoxGeometry(.55,.72,.26),darkMat);pack.position.set(0,-.08,-.34);pack.castShadow=true;chest.add(pack);
+  }
+  const head=model.getObjectByName('head');
+  if(head){
+   const cap=new THREE.Group(),capMat=new THREE.MeshStandardMaterial({color:isBot?0x263847:0x153846,roughness:.78}),billMat=new THREE.MeshStandardMaterial({color:accentHex,roughness:.7});
+   const crown=new THREE.Mesh(new THREE.SphereGeometry(.47,10,7),capMat);crown.scale.set(.76,.4,.72);crown.position.y=.31;cap.add(crown);
+   const bill=new THREE.Mesh(new THREE.BoxGeometry(.68,.075,.48),billMat);bill.position.set(0,.18,.19);cap.add(bill);
+   const band=new THREE.Mesh(new THREE.TorusGeometry(.31,.045,5,12),billMat);band.position.y=.2;cap.add(band);
+   cap.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});head.add(cap);
+   const face=new THREE.Group(),eyeWhite=new THREE.MeshStandardMaterial({color:0xf6f2df,roughness:.48}),pupilMat=new THREE.MeshStandardMaterial({color:0x14252d,roughness:.38}),noseMat=new THREE.MeshStandardMaterial({color:0xc88970,roughness:.82});
+   [-.16,.16].forEach(x=>{const eye=new THREE.Mesh(new THREE.SphereGeometry(.075,8,6),eyeWhite);eye.position.set(x,.04,.395);eye.scale.set(1,.82,.48);face.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.033,7,5),pupilMat);pupil.position.set(x,.035,.43);face.add(pupil)});
+   const nose=new THREE.Mesh(new THREE.SphereGeometry(.065,7,5),noseMat);nose.position.set(0,-.09,.42);nose.scale.set(.72,.62,.6);face.add(nose);
+   face.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});head.add(face);
+  }
   while(bot.visual.children.length)bot.visual.remove(bot.visual.children[0]);
   bot.visual.add(model);
   bot.mixer=new THREE.AnimationMixer(model);
   const clip=this.botAsset.animations.find(a=>a.name.includes('Run_Cycle'))||this.botAsset.animations[0];
-  if(clip)bot.mixer.clipAction(clip).play();
+  if(clip){const action=bot.mixer.clipAction(clip);action.play();action.timeScale=.9}
  }
  buildMap(T){
   if(this.mapGroup){this.mapGroup.traverse(o=>{if(o.isLight&&o.shadow&&o.shadow.map)o.shadow.map.dispose()});this.scene.remove(this.mapGroup)}
-  this.pillars.length=0;this.boxes.length=0;const S=this.mapGroup=new THREE.Group();this.scene.add(S);
+  this.pillars.length=0;this.boxes.length=0;this.waterBodies=[];const S=this.mapGroup=new THREE.Group();this.scene.add(S);
   this.scene.background=new THREE.Color(T.hor);this.scene.fog=new THREE.Fog(T.hor,T.fn,T.ff);
   const SQ=Config.shadow;this.r.shadowMap.enabled=SQ>0;this.r.shadowMap.type=THREE.PCFSoftShadowMap;let sd=T.seed;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const tex=(fn,w=256)=>{const c=document.createElement('canvas');c.width=c.height=w;fn(c.getContext('2d'),w);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
@@ -623,7 +663,7 @@ class GameEngine{
   if(T.seed===21){[[-22,-27],[22,-24],[-25,25],[25,27]].forEach(([x,z])=>groundMotif(x,z,7))}
   if(T.seed===33){[[-22,-23],[23,-19],[-20,22],[22,24]].forEach(([x,z])=>groundMotif(x,z,7))}
   if(T.seed===44){[[-22,-24],[22,-22],[-24,22],[23,24]].forEach(([x,z])=>groundMotif(x,z,6))}
-  Config.ponds.forEach(P=>{const pond=new THREE.Mesh(new THREE.CircleGeometry(P.r,32),new THREE.MeshLambertMaterial({color:T.water,transparent:true,opacity:.85}));pond.rotation.x=-Math.PI/2;pond.position.set(P.x,.03,P.z);S.add(pond);const bm=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,16,12,1,true),new THREE.MeshBasicMaterial({color:0x7fe0ff,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false,fog:false}));bm.position.set(P.x,8,P.z);S.add(bm)});
+  Config.ponds.forEach(P=>this.buildLake(P,T,S));
   const A=Config.arena;
   const theme={7:{wall:0x756449,rock:0x897c61,top:0xa3a07a},21:{wall:0x9b6142,rock:0xb57950,top:0xe2b37a},33:{wall:0x7895a5,rock:0x9cd7e7,top:0xe0f6fa},44:{wall:0x243b39,rock:0x36504b,top:0x5b8876}}[T.seed];
   const wood=new THREE.MeshLambertMaterial({color:theme.wall});
@@ -684,6 +724,23 @@ class GameEngine{
    [[-25,0],[25,0],[0,-32]].forEach(([x,z])=>{const glow=new THREE.PointLight(0x55e8c9,1.5,18);glow.position.set(x,3,z);S.add(glow);landmark(new THREE.Mesh(new THREE.SphereGeometry(.42,10,8),runeMat),x,3,z)});
   }
  }
+ buildLake(P,T,S){
+  const deep=new THREE.Color(0x07384c),mid=new THREE.Color(T.water),shore=new THREE.Color(0x91d3bd),sand=new THREE.Color(0x766c4e);
+  const makeRadial=(radius,rings,segments,isSurface)=>{const pos=[0,isSurface ? .12 : -2.4,0],col=[],uv=[.5,.5],idx=[];col.push(deep.r,deep.g,deep.b);
+   for(let j=1;j<=rings;j++){const f=j/rings,r=radius*f;for(let i=0;i<segments;i++){const a=i/segments*Math.PI*2,x=Math.cos(a)*r,z=Math.sin(a)*r;pos.push(x,isSurface ? .12 : .045-2.48*Math.pow(1-f,1.8),z);uv.push(.5+x/(radius*2),.5+z/(radius*2));let c;
+    if(isSurface){const d=Math.min(1,r/P.r);c=deep.clone().lerp(mid,Math.pow(d,.72)).lerp(shore,Math.pow(d,7)*.42)}else if(f<P.r/radius){const d=f/(P.r/radius);c=deep.clone().lerp(mid,Math.pow(d,.72)).lerp(shore,Math.pow(d,7)*.4)}else c=shore.clone().lerp(sand,(f-P.r/radius)/(1-P.r/radius));col.push(c.r,c.g,c.b)}}
+   for(let i=0;i<segments;i++)idx.push(0,1+(i+1)%segments,1+i);for(let j=1;j<rings;j++)for(let i=0;i<segments;i++){const a=1+(j-1)*segments+i,b=1+(j-1)*segments+(i+1)%segments,c=1+j*segments+i,d=1+j*segments+(i+1)%segments;idx.push(a,b,c,b,d,c)}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g};
+  const bank=new THREE.Mesh(new THREE.RingGeometry(P.r-.12,P.r+.3,64),new THREE.MeshBasicMaterial({color:0x71806a,side:THREE.DoubleSide}));bank.rotation.x=-Math.PI/2;bank.position.set(P.x,.025,P.z);bank.renderOrder=2;S.add(bank);
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='rgba(190,239,245,.72)';x.fillRect(0,0,256,256);x.lineWidth=2;
+  for(let row=0;row<12;row++){x.beginPath();x.strokeStyle=`rgba(241,255,255,${.18+(row%3)*.08})`;for(let px=0;px<=256;px+=4){const py=row*23+Math.sin(px*.045+row*1.7)*5+Math.sin(px*.018-row)*3;px?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+  const texture=new THREE.CanvasTexture(c);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(2,2);const geo=makeRadial(P.r,14,64,true),base=geo.attributes.position.array.slice();
+  const water=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({color:0xffffff,map:texture,vertexColors:true,transparent:true,opacity:.76,side:THREE.DoubleSide,depthWrite:false,specular:0xd5f7ff,shininess:100}));water.position.set(P.x,0,P.z);water.renderOrder=3;S.add(water);
+  const ripples=[];for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.5,.014,4,40),new THREE.MeshBasicMaterial({color:0xd9fbff,transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=Math.PI/2;ring.position.set(P.x,.14+i*.006,P.z);ring.renderOrder=4;S.add(ring);ripples.push({mesh:ring,phase:i/3})}
+  this.waterBodies.push({geo,base,texture,ripples,r:P.r});
+ }
+ updateWater(time){for(const lake of this.waterBodies){const a=lake.geo.attributes.position,p=a.array,b=lake.base;for(let i=0;i<p.length;i+=3){const x=b[i],z=b[i+2],edge=.55+.45*Math.min(1,Math.hypot(x,z)/lake.r);p[i+1]=b[i+1]+edge*(Math.sin(x*.82+time*1.25)*.035+Math.sin(z*.94-time*.92)*.027+Math.sin((x-z)*.55+time*.68)*.018)}a.needsUpdate=true;lake.geo.computeVertexNormals();lake.texture.offset.x=(time*.012)%1;lake.texture.offset.y=(time*.008)%1;lake.ripples.forEach((r,i)=>{const phase=(time*.12+r.phase)%1,scale=.3+phase*2.7;r.mesh.scale.set(scale,scale,scale);r.mesh.material.opacity=(1-phase)*.18;r.mesh.position.y=.145+i*.004+Math.sin(time*1.2+i)*.012})}}
+ lakeAt(x,z,time=0){for(const P of Config.ponds){const dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz);if(d>=P.r)continue;const surface=.12+Math.sin(dx*.82+time*1.25)*.035+Math.sin(dz*.94-time*.92)*.027+Math.sin((dx-dz)*.55+time*.68)*.018;return{surface,bottom:.045-2.48*Math.pow(1-d/P.r,1.8)}}return null}
  clamp(p){const a=Config.arena-1;p.x=Math.max(-a,Math.min(a,p.x));p.z=Math.max(-a,Math.min(a,p.z));
   for(const c of this.pillars){if(p.y>=(c.h||4)-.3)continue;const dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),m=c.r+.5;if(d<m&&d>0){p.x=c.x+dx/d*m;p.z=c.z+dz/d*m}}
   for(const b of this.boxes){if(p.y>=b.h-.6)continue;const dx=p.x-b.x,dz=p.z-b.z,ox=b.hw+.5-Math.abs(dx),oz=b.hd+.5-Math.abs(dz);
@@ -785,10 +842,13 @@ class GameEngine{
    const act=!(this.mode==='br'&&this.br.et<0),k=this.keys,f=(k.KeyW?1:0)-(k.KeyS?1:0),s=(k.KeyD?1:0)-(k.KeyA?1:0);
    const fw=new V(-Math.sin(p.yaw),0,-Math.cos(p.yaw)),rt=new V(Math.cos(p.yaw),0,-Math.sin(p.yaw));
    const mv=fw.multiplyScalar(f).add(rt.multiplyScalar(s));if(mv.lengthSq()>0)mv.normalize();
-   p.pos.addScaledVector(mv,act?Config.speed*dt:0);
-   if(k.Space&&p.ground&&act){p.vy=8.2;p.ground=false}
-   p.vy-=22*dt;p.pos.y+=p.vy*dt;
-   const gh=this.groundAt(p.pos.x,p.pos.z,p.pos.y);if(p.pos.y<=gh){p.pos.y=gh;p.vy=0;p.ground=true}else p.ground=false;
+   p.pos.addScaledVector(mv,act?Config.speed*dt*(p.inWater ? .55 : 1):0);
+   const lake=this.lakeAt(p.pos.x,p.pos.z,now);p.inWater=!!lake;
+   if(k.Space&&p.ground&&act){p.vy=lake?2.8:8.2;p.ground=false}
+   if(lake){if(k.Space&&act)p.vy=Math.min(3.2,p.vy+10*dt);else p.vy-=4*dt;p.vy*=Math.exp(-2.2*dt)}else p.vy-=22*dt;
+   p.pos.y+=p.vy*dt;
+   if(lake&&p.pos.y>lake.surface-.08&&p.vy>0){p.pos.y=lake.surface-.08;p.vy=0}
+   const gh=lake?lake.bottom:this.groundAt(p.pos.x,p.pos.z,p.pos.y);if(p.pos.y<=gh){p.pos.y=gh;p.vy=0;p.ground=true}else p.ground=false;
    this.clamp(p.pos);
    p.cool-=dt;p.tickReload(dt);this.updateFishing(dt);if(this.down&&act)p.fire(now,this);
    p.kick*=Math.pow(.001,dt);
@@ -797,7 +857,7 @@ class GameEngine{
    document.getElementById('hp').style.width=p.hp+'%';document.getElementById('ar').style.width=(this.mode==='br'?p.armor:0)+'%';
    const c=document.getElementById('cross'),sz=12+(now-p.lastShot<.35?p.shot*4:0);c.style.width=c.style.height=sz+'px';
   }
-  this.hudVis();if(this.mode==='br')this.br.update(dt);this.updateFish(dt);this.updateParts(dt);this.gc.follow((this.mode==='br'&&this.br.spec())||p);if(this.mgr.state==='MENU'){const a=now*.1,c=this.gc.cam;c.position.set(Math.cos(a)*34,10+Math.sin(a*.7)*2,Math.sin(a)*34);c.lookAt(0,2,0)}this.r.render(this.scene,this.gc.cam);
+  this.hudVis();if(this.mode==='br')this.br.update(dt);this.updateFish(dt);this.updateParts(dt);this.updateWater(now);const view=(this.mode==='br'&&this.br.spec())||p;this.gc.follow(view);const viewLake=this.lakeAt(view.pos.x,view.pos.z,now);document.getElementById('underwater').classList.toggle('submerged',!!viewLake&&view.pos.y+1.62<viewLake.surface);if(this.mgr.state==='MENU'){const a=now*.1,c=this.gc.cam;c.position.set(Math.cos(a)*34,10+Math.sin(a*.7)*2,Math.sin(a)*34);c.lookAt(0,2,0)}this.r.render(this.scene,this.gc.cam);
   requestAnimationFrame(t2=>this.loop(t2));
  }
 }
@@ -867,9 +927,15 @@ addEventListener('keydown',e=>{if(game.mode!=='br'||e.target.tagName==='INPUT')r
  if((e.code==='KeyE'||e.code==='KeyQ')&&game.mgr.state==='SPECTATE')game.br.cycleSpec()});
 
 // ---- Home page tabs ----
-function homeFish(){return '<table><thead><tr><th>Fish / gear</th><th>Use</th><th>Damage</th></tr></thead><tbody>'+Config.weapons.map(w=>'<tr><td>'+w.n+'</td><td>'+(w.melee?'Close-range swing':(1/w.rate).toFixed(1)+' throws/s · '+w.mag+' per bucket')+'</td><td>'+w.dmg+'</td></tr>').join('')+'</tbody></table><p class="page-lede"><small>Find rare fish around the Battle Royale map. Catch more at ponds.</small></p>'}
-function refreshHome(){const p=Account.profile,record=(local,cloud)=>Math.max(Save.get(local),Number(p&&p[cloud])||0),s=[['Best wave',Math.min(record('wave','bestWave'),Config.winWave)+'/'+Config.winWave],['Best score',record('score','bestScore')],['Royale wins',record('brwins','wins')],['Best royale kills',record('brkills','bestBrKills')]];$('hstats').innerHTML=s.map(x=>'<div>'+x[0]+' <b>'+x[1]+'</b></div>').join('');if(p){const ratio=p.deaths?(p.kills/p.deaths).toFixed(2):String(p.kills);$('hstats').insertAdjacentHTML('beforeend','<div>Account K/D <b>'+ratio+'</b></div><div>Saved coins <b>'+p.coins+'</b></div><div>Total coins earned <b>'+p.totalCoinsEarned+'</b></div>')}}
-function setHomePage(name){[...$('hnav').children].forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});['play','instructions','world','fish'].forEach(id=>$('page-'+id).classList.toggle('active',id===name));if(name==='fish')$('fish-content').innerHTML=homeFish()}
+function homeFish(message=''){
+ const box=$('fish-content'),p=Account.profile;
+ if(!p){box.innerHTML='<div class="loadout-wallet"><div><span>GOOGLE-SYNCED WALLET</span><strong>Sign in required</strong></div><small>Use the Google sign-in button above to load your saved coins and enable purchases.</small></div><div class="loadout-grid">'+Config.weapons.map(w=>'<article class="loadout-card"><span class="loadout-state">LOCKED UNTIL SIGN-IN</span><h3>'+w.n+'</h3><p>'+(w.melee?'Close-range frying pan':(1/w.rate).toFixed(1)+' throws per second · '+w.mag+' per bucket')+'</p><div class="loadout-meta"><span>Damage <b>'+w.dmg+'</b></span><span>Unlock <b>'+w.cost+' coins</b></span></div></article>').join('')+'</div><p class="loadout-message">Sign in with Google to buy, equip, and upgrade Battle Royale gear.</p>';return}
+ const owned=new Set(p.owned||[0]),levels=p.levels||[],equipped=owned.has(p.equipped)?p.equipped:0;
+ box.innerHTML='<div class="loadout-wallet"><div><span>GOOGLE-SYNCED WALLET</span><strong>'+Number(p.coins||0).toLocaleString()+' coins</strong></div><small>Purchases and upgrades save to this Google account.</small></div><div class="loadout-grid">'+Config.weapons.map((w,i)=>{const own=owned.has(i),lv=Number(levels[i]||0),damage=Math.round(w.dmg*(1+.2*lv)),upgrade=Math.round((w.cost*.4+60)*(lv+1)),isEquipped=equipped===i;return '<article class="loadout-card'+(isEquipped?' equipped':'')+'"><span class="loadout-state">'+(isEquipped?'CURRENTLY EQUIPPED':own?'UNLOCKED':'AVAILABLE TO BUY')+'</span><h3>'+w.n+'</h3><p>'+(w.melee?'Close-range frying pan swing':(1/w.rate).toFixed(1)+' throws per second · '+w.mag+' per bucket')+'</p><div class="loadout-meta"><span>Damage <b>'+damage+'</b></span><span>'+(own?'Upgrade <b>'+lv+'/5</b>':'Unlock <b>'+w.cost+' coins</b>')+'</span></div><div class="loadout-actions">'+(own?'<button type="button" data-loadout-action="equip" data-index="'+i+'" '+(isEquipped?'disabled':'')+'>'+(isEquipped?'Equipped':'Equip')+'</button><button class="primary" type="button" data-loadout-action="upgrade" data-index="'+i+'" '+(lv>=5||p.coins<upgrade?'disabled':'')+'>'+(lv>=5?'Max level':'Upgrade · '+upgrade+' coins')+'</button>':'<button class="primary" type="button" data-loadout-action="buy" data-index="'+i+'" '+(p.coins<w.cost?'disabled':'')+'>Buy · '+w.cost+' coins</button>')+'</div></article>'}).join('')+'</div><p class="loadout-message" id="loadout-message" role="status">'+(message||'In a match, press 1–6 to switch among your loadout and any fish you pick up.')+'</p>';
+ box.querySelectorAll('[data-loadout-action]').forEach(button=>button.addEventListener('click',async()=>{const type=button.dataset.loadoutAction,index=Number(button.dataset.index);button.disabled=true;button.textContent='Saving…';const saved=await Account.action(type,{index});if(saved){Account.applyToPlayer(game.player);homeFish('Saved to your Google account.')}else{homeFish($('account-detail').textContent||'Could not save that change. Check your connection and try again.')}}));
+}
+function refreshHome(){const p=Account.profile,record=(local,cloud)=>Math.max(Save.get(local),Number(p&&p[cloud])||0),s=[['Best wave',Math.min(record('wave','bestWave'),Config.winWave)+'/'+Config.winWave],['Best score',record('score','bestScore')],['Royale wins',record('brwins','wins')],['Best royale kills',record('brkills','bestBrKills')]];$('hstats').innerHTML=s.map(x=>'<div>'+x[0]+' <b>'+x[1]+'</b></div>').join('');if(p){const ratio=p.deaths?(p.kills/p.deaths).toFixed(2):String(p.kills);$('hstats').insertAdjacentHTML('beforeend','<div>Account K/D <b>'+ratio+'</b></div><div>Saved coins <b>'+p.coins+'</b></div><div>Total coins earned <b>'+p.totalCoinsEarned+'</b></div>')}if($('page-fish').classList.contains('active'))homeFish()}
+function setHomePage(name){[...$('hnav').children].forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});['play','instructions','world','fish'].forEach(id=>$('page-'+id).classList.toggle('active',id===name));if(name==='fish')homeFish()}
 [...$('hnav').children].forEach(b=>b.onclick=()=>setHomePage(b.dataset.page));
 [...document.querySelectorAll('[data-open-page]')].forEach(b=>b.onclick=()=>setHomePage(b.dataset.openPage));
 function selectMode(i){[...$('modes').children].forEach((b,j)=>b.className=j===i?'on':'');setMode(i)}
