@@ -31,6 +31,8 @@ const sessionSecret = getSessionSecret();
 const sessionCookie = process.env.NODE_ENV === 'production' ? '__Host-fps_session' : 'fps_session';
 const googleClientId = String(process.env.GOOGLE_CLIENT_ID || '').trim();
 const weaponCosts = [0, 120, 400, 1200, 3500, 650];
+const teamTargets = [10, 50, 100];
+const roomOptions = data => ({ mode: data && data.mode === 'team-deathmatch' ? 'team-deathmatch' : 'battle-royale', target: teamTargets.includes(Number(data && data.target)) ? Number(data.target) : 10 });
 const emptyProfile = sub => ({ sub, coins: 0, totalCoinsEarned: 0, kills: 0, deaths: 0, wins: 0, bestWave: 0, bestScore: 0, bestBrKills: 0, owned: [0], levels: [0, 0, 0, 0, 0, 0], equipped: 0, updatedAt: Date.now() });
 function saveProfiles() {
   const tmp = PROFILE_FILE + '.tmp';
@@ -230,11 +232,11 @@ io.on('connection', socket => {
     if (socket.data.room) return ack({ ok: false, message: 'You are already in a room.' });
     const code = newCode();
     if (!code) return ack({ ok: false, message: 'All room codes are in use. Try again shortly.' });
-    const room = { code, hostId: socket.id, started: false, players: new Map() };
+    const room = { code, hostId: socket.id, started: false, options: roomOptions(data), players: new Map() };
     room.players.set(socket.id, { name: nameOf(data && data.name), color: colorOf(data && data.color), alive: true, kills: 0 });
     rooms.set(code, room); socket.data.room = code; socket.join(code);
-    ack({ ok: true, code, list: listOf(room) });
-    io.to(code).emit('lobby', { code, list: listOf(room) });
+    ack({ ok: true, code, list: listOf(room), options: room.options });
+    io.to(code).emit('lobby', { code, list: listOf(room), options: room.options });
     console.log(`Room ${code} created (${socket.id})`);
   });
 
@@ -246,9 +248,16 @@ io.on('connection', socket => {
     if (room.players.size >= MAX_PLAYERS) return ack({ ok: false, message: 'That room is full.' });
     room.players.set(socket.id, { name: nameOf(data && data.name), color: colorOf(data && data.color), alive: true, kills: 0 });
     socket.data.room = code; socket.join(code);
-    ack({ ok: true, code, list: listOf(room) });
-    io.to(code).emit('lobby', { code, list: listOf(room) });
+    ack({ ok: true, code, list: listOf(room), options: room.options });
+    io.to(code).emit('lobby', { code, list: listOf(room), options: room.options });
     console.log(`${socket.id} joined room ${code}`);
+  });
+
+  socket.on('room-options', data => {
+    const room = getRoom(socket);
+    if (!room || room.started || socket.id !== room.hostId) return;
+    room.options = roomOptions({ ...room.options, ...data });
+    io.to(room.code).emit('lobby', { code: room.code, list: listOf(room), options: room.options });
   });
 
   socket.on('start-match', (data, ack = () => {}) => {
@@ -258,8 +267,8 @@ io.on('connection', socket => {
     if (room.players.size < 2) return ack({ ok: false, message: 'At least two players are needed.' });
     const map = Number.isInteger(data && data.map) ? Math.max(0, Math.min(3, data.map)) : 0;
     const seed = Number.isSafeInteger(data && data.seed) ? data.seed : Math.floor(Math.random() * 2_000_000_000) + 1;
-    const list = listOf(room).map(({ id, name, color }) => ({ id, name, color }));
-    const match = { seed, map, list, order: list.map(p => p.id) };
+    const list = listOf(room).map(({ id, name, color }, i) => ({ id, name, color, ...(room.options.mode === 'team-deathmatch' ? { team: i % 2 } : {}) }));
+    const match = { seed, map, list, order: list.map(p => p.id), mode: room.options.mode, target: room.options.target };
     room.started = true;
     ack({ ok: true });
     io.to(room.code).emit('match-start', match);
@@ -269,6 +278,10 @@ io.on('connection', socket => {
     const room = getRoom(socket);
     if (!room || !room.started || !validPayload(payload)) return;
     const message = { ...payload, id: socket.id };
+    if (payload.t === 'team-hit') {
+      if (socket.id !== room.hostId) io.to(room.hostId).emit('room-event', message);
+      return;
+    }
     if (payload.t === 'dead') {
       if (socket.id !== room.hostId) io.to(room.hostId).emit('room-event', message);
       return;
@@ -280,7 +293,7 @@ io.on('connection', socket => {
   socket.on('host-broadcast', payload => {
     const room = getRoom(socket);
     if (!room || !room.started || socket.id !== room.hostId || !validPayload(payload)) return;
-    if (!['out', 'over'].includes(payload.t)) return;
+    if (!['out', 'over', 'team-state', 'team-respawn', 'team-over'].includes(payload.t)) return;
     io.to(room.code).except(socket.id).emit('room-event', payload);
   });
 

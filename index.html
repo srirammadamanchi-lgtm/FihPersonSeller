@@ -4,6 +4,7 @@
 <title>FPS – Fih Person Seller</title>
 <style>
 *,:before,:after{box-sizing:border-box}
+
 :root{--bg:#0b1d2a;--fg:#e8f4f8;--ac:#ff7a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1d2a;--fg:#e8f4f8}}
 :root[data-theme="dark"]{--bg:#0b1d2a;--fg:#e8f4f8}
@@ -71,7 +72,7 @@ canvas{display:block}
 .logo i{font-style:normal;display:inline-block;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-8px) rotate(8deg)}}
 .sub{font-size:clamp(1rem,2vw,1.2rem);opacity:.9;max-width:540px;margin:0;line-height:1.45}
-.modes{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%;max-width:720px}
+.modes{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%;max-width:1100px}
 .mc{flex:1 1 290px;font:inherit;text-align:left;border:2px solid #ffffff2a;border-radius:18px;padding:18px 22px;cursor:pointer;color:#fff;background:linear-gradient(145deg,#ffffff22,#ffffff0a);backdrop-filter:blur(6px);transition:transform .15s,border-color .15s,box-shadow .15s}
 .mc:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 12px 30px #ff7a4545}
 .mc .ic{font-size:2rem}.mc h2{margin:4px 0 2px;font-size:1.45rem}.mc p{margin:0;opacity:.82;font-size:.95rem}
@@ -102,7 +103,8 @@ canvas{display:block}
 #menu{z-index:8;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#1b4352f2,#08151ff5 74%);padding:clamp(12px,3vh,28px);}
 .setup-card{width:min(900px,calc(100vw - 48px));max-width:100%;box-sizing:border-box;max-height:94vh;overflow:auto;border:1px solid #ffffff25;border-radius:26px;padding:clamp(18px,4vw,38px);background:linear-gradient(145deg,#102a37f5,#091923f5);box-shadow:0 28px 90px #0009;text-align:left;}
 .setup-brand{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left}.setup-brand span{color:#74d7d7;font-size:.72rem;font-weight:900;letter-spacing:.2em}.setup-brand h1{font-size:clamp(1.8rem,4vw,2.5rem)!important;margin:2px 0!important}.brand-emblem{width:clamp(74px,10vw,118px);height:auto;flex:none;filter:drop-shadow(0 8px 18px #0008)}.brand-emblem.small{width:70px}
-.setup-summary{max-width:680px!important;text-align:center;margin:12px auto 20px!important;color:#c6d7dd}.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setup-section{border:1px solid #ffffff1c;border-radius:18px;padding:16px;background:#ffffff08}.setup-section h2{margin:0;font-size:1.05rem}.setup-section .section-note{margin:3px 0;color:#a6bdc6;font-size:.86rem}.mode-picks{margin:10px 0 0;gap:7px}.setup-section .skins:not(.mode-picks){gap:6px}.setup-section .skins:not(.mode-picks) button{padding:8px 10px;font-size:.92rem}.mode-picks button{background:#cfe6f0;color:#13232b;border:1px solid #9dbac5}.mode-picks button:hover{background:#e6f5fa}.mode-picks button.on{background:#ffffff;color:#101a20;border-color:#35aeb4;box-shadow:0 0 0 2px #63c9cf55}.setup-actions{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px}.quiet-button{font:inherit;border:1px solid #ffffff35;border-radius:12px;padding:11px 18px;background:#ffffff0d;color:#e8f4f8;cursor:pointer}.setup-foot{text-align:center!important;font-size:.76rem;opacity:.58;margin:14px 0 0!important}.setup-card #brp{margin:18px auto 0;max-width:540px}.setup-card #brstat{color:#d8edf1}.setup-card #lobby{max-height:160px;overflow:auto}.setup-card #go{margin-top:0;border:0;border-radius:12px;box-shadow:0 8px 22px #ff7a4533}
+.team-options{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px auto;padding:10px 14px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff08;color:#d8edf1}.team-options label{font-weight:800}.team-options select{font:inherit;font-weight:800;padding:7px 10px;border-radius:8px;color:#10242c;background:#dff4f4;border:1px solid #63c9cf}.team-options small{color:#a9c2ca}.team-score{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:2;display:none;padding:8px 15px;border-radius:99px;background:#071a25dd;color:#e9f8fa;font-weight:900;box-shadow:0 4px 16px #0005;pointer-events:none}.team-score b{color:#ffd45b}.team-blue{color:#79cfff!important}.team-orange{color:#ff9a69!important}
+#leaderboard{position:fixed;z-index:12;left:50%;top:clamp(16px,6vh,58px);transform:translateX(-50%);display:none;width:min(900px,calc(100vw - 24px));max-height:82vh;overflow:auto;padding:18px;border:1px solid #79ded966;border-radius:18px;background:linear-gradient(145deg,#0b2433f5,#06131df5);box-shadow:0 22px 70px #000b;pointer-events:none;text-shadow:none}#leaderboard h2{margin:0;color:#effbff;font-size:1.35rem}#leaderboard .lb-help{margin:4px 0 12px;color:#a9c3cc;font-size:.82rem}#leaderboard table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#leaderboard th,#leaderboard td{padding:9px 10px;text-align:right;border-bottom:1px solid #ffffff18;white-space:nowrap}#leaderboard th{font-size:.68rem;letter-spacing:.1em;color:#71d8d6;text-transform:uppercase}#leaderboard th:nth-child(2),#leaderboard td:nth-child(2){text-align:left}#leaderboard td{color:#e4f2f6}#leaderboard tr.lb-blue td:first-child,#leaderboard tr.lb-blue td:nth-child(2){color:#79cfff}#leaderboard tr.lb-orange td:first-child,#leaderboard tr.lb-orange td:nth-child(2){color:#ffad7c}#leaderboard .lb-score{font-weight:950;color:#ffd45b;font-size:1.05rem}#leaderboard .lb-mvf{display:inline-block;margin-left:7px;padding:2px 6px;border-radius:99px;background:#ffd45b;color:#1b2730;font-size:.62rem;font-weight:950;letter-spacing:.04em}@media(max-width:540px){#leaderboard{padding:12px 8px}#leaderboard th,#leaderboard td{padding:8px 4px;font-size:.75rem}#leaderboard th{font-size:.58rem}}
 #home{justify-content:flex-start;gap:0;padding:clamp(14px,3vh,30px);background:radial-gradient(ellipse at 50% 0%,#23536465,#08141feF 68%,#050b11 100%)}
 .home-brand{display:flex;align-items:center;gap:18px;margin:0 auto 18px;width:min(1040px,100%);text-align:left}.brand-type small{font-size:.72rem;letter-spacing:.32em;font-weight:900;color:#70d4d6}.brand-type h1{font-size:clamp(1.8rem,4vw,3rem);margin:1px 0;letter-spacing:-.04em}.brand-type p{margin:0;color:#b1c5cc;font-size:.95rem}
 .home-tabs{display:flex;gap:8px;justify-content:center;align-self:center;max-width:1040px;width:100%;padding:6px;margin:0 auto 14px;border:1px solid #ffffff1b;border-radius:16px;background:#07131da8;position:relative;z-index:2}.home-tabs button{font:inherit;font-weight:800;border:1px solid transparent;border-radius:11px;padding:10px 18px;background:transparent;color:#a9c0c9;cursor:pointer;transition:.18s}.home-tabs button:hover{color:#fff;background:#ffffff0c}.home-tabs button.active{background:#1d4652;color:#f4ffff;border-color:#5cc2c6;box-shadow:inset 0 0 0 1px #5cc2c633}
@@ -122,7 +124,8 @@ canvas{display:block}
 
 </style></head><body>
 <div id="hud"><div id="stat"></div><div id="bar"><div id="hp"></div></div><div id="bar2"><div id="ar" style="height:100%;width:0;background:#4db8ff"></div></div><button id="shopbtn">Shop (B)</button></div>
-<div id="cross"></div><div id="banner"></div>
+<div id="cross"></div><div id="banner"></div><div id="team-score" class="team-score" aria-live="polite"></div>
+<section id="leaderboard" aria-label="Live match leaderboard" aria-live="polite"><h2>Match leaderboard</h2><p class="lb-help">Hold Tab to view · Score = kills × 100 + assists × 50 − deaths × 30, capped at 1,000.</p><table><thead><tr><th>Place</th><th>Fisher</th><th>Team</th><th>Kills</th><th>Assists</th><th>Deaths</th><th>Score / 1000</th></tr></thead><tbody id="leaderboard-rows"></tbody></table></section>
 <div id="kill-banner" aria-hidden="true"><span class="kill-ring"></span><span class="kill-ring"></span><span class="kill-ring"></span><img src="assets/fish_killbanner.png" alt=""></div>
 <div id="menu">
 <div class="setup-card">
@@ -133,6 +136,7 @@ canvas{display:block}
   <section class="setup-section"><h2>Fish style</h2><p class="section-note">Pick the color you’ll play with.</p><div class="skins" id="skins"></div></section>
  </div>
  <div id="brp"><input id="pname" maxlength="14" placeholder="Your name" aria-label="Your name">
+  <div id="team-options" class="team-options" style="display:none"><label for="team-target">Team FihMatch: first team to</label><select id="team-target"><option value="10">10 kills</option><option value="50">50 kills</option><option value="100">100 kills</option></select><small>Host chooses the shared win target.</small></div>
   <div class="row" id="brbtns"><button id="hostb">Host a room</button><span>or</span><input id="jcode" maxlength="4" placeholder="CODE" style="width:90px;text-transform:uppercase" aria-label="Room code"><button id="joinb">Join</button></div>
   <div id="brstat"></div><div id="lobby"></div><button id="startb" style="display:none">Start match</button><button id="leaveb" style="display:none">Leave lobby</button>
  </div>
@@ -150,10 +154,11 @@ canvas{display:block}
 <main class="home-content">
  <section class="home-page active" id="page-play">
   <div class="page-kicker">CHOOSE YOUR MATCH</div><h2>How do you want to play?</h2>
-  <p class="page-lede">Take on the waves alone or challenge friends in Battle Royale.</p>
+  <p class="page-lede">Take on solo waves, battle for survival, or team up for Team FihMatch.</p>
   <div class="modes">
    <button class="mc pri" id="mwave"><span class="mode-mark wave-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 19c7-8 13 8 20 0s13 8 18 0M5 29c7-8 13 8 20 0s13 8 18 0M5 39c7-8 13 8 20 0s13 8 18 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span><small>SOLO · 50 WAVES</small><strong>Solo waves</strong><em>Survive, earn coins, and upgrade your fish.</em></span><b class="mode-arrow">→</b></button>
-   <button class="mc" id="mbr"><span class="mode-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41 11v13c0 10-7 17-17 21C14 41 7 34 7 24V11L24 4Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 24c5-6 11-6 16 0s8 4 10 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="19" r="2" fill="currentColor"/></svg></span><span><small>ONLINE · 2–8 PLAYERS</small><strong>Battle Royale</strong><em>Find loot and be the last fish standing.</em></span><b class="mode-arrow">→</b></button>
+   <button class="mc" id="mbr"><span class="mode-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41 11v13c0 10-7 17-17 21C14 41 7 34 7 24V11L24 4Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 24c5-6 11-6 16 0s8 4 10 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="19" r="2" fill="currentColor"/></svg></span><span><small>ONLINE · 2–8 PLAYERS</small><strong>Battle Royale</strong><em>Be the last player standing.</em></span><b class="mode-arrow">→</b></button>
+   <button class="mc team-mode-card" id="mteam"><span class="mode-mark team-mode-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41 11v13c0 10-7 17-17 21C14 41 7 34 7 24V11L24 4Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M13 18h8l3 4-3 4h-8zM27 22h8l3 4-3 4h-8z" fill="currentColor"/><path d="m20 20 5 4m3 0-5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><small>ONLINE · 2–8 PLAYERS · TEAMS</small><strong>Team FihMatch</strong><em>Pick a 10, 50, or 100 kill target. First team there wins.</em></span><b class="mode-arrow">→</b></button>
   </div>
   <div class="play-summary"><span class="summary-dot"></span><span>Selected arena: <b id="selected-map-name">Meadow</b></span><span class="summary-sep">·</span><span>Graphics: <b id="selected-quality-name">High detail</b></span><button type="button" class="inline-link" data-open-page="world">Change</button></div>
  </section>
@@ -162,7 +167,7 @@ canvas{display:block}
   <div class="guide-grid">
    <article class="guide-card"><span class="guide-index">01 / SOLO</span><h3>Wave survival</h3><p>Bots arrive in waves. Clear them to earn coins and collect drops, then upgrade your fish in the shop between waves.</p><ul><li>Survive all 50 waves to win.</li><li>Fish use magazines. Press R to reload.</li><li>Visit any glowing pond and press F to catch more fish. Each catch adds 10 throws.</li></ul></article>
    <article class="guide-card"><span class="guide-index">02 / ONLINE</span><h3>Battle Royale</h3><p>Connect to the game server. Host a room and share its four-letter code, or join a friend’s room.</p><ul><li>Matches support 2–8 players.</li><li>Find rare fish, health, and armor around the map.</li><li>There is no closing zone. Explore freely and be the last player standing.</li><li>Fish at ponds to refill your bucket.</li></ul></article>
-   <article class="guide-card controls-card"><span class="guide-index">03 / CONTROLS</span><h3>Controls</h3><div class="control-grid"><span>W A S D</span><span>Move</span><span>Mouse</span><span>Aim</span><span>Left click</span><span>Throw fish or swing the pan</span><span>Space</span><span>Jump / swim upward</span><span>R</span><span>Reload</span><span>F</span><span>Cast / reel at a pond</span><span>B</span><span>Open the solo shop</span><span>1–6</span><span>Switch Battle Royale fish</span><span>E / Q</span><span>Change spectator target</span><span>Esc</span><span>Release the mouse</span></div></article>
+   <article class="guide-card controls-card"><span class="guide-index">03 / CONTROLS</span><h3>Controls</h3><div class="control-grid"><span>W A S D</span><span>Move</span><span>Mouse</span><span>Aim</span><span>Left click</span><span>Throw fish or swing the pan</span><span>Space</span><span>Jump / swim upward</span><span>R</span><span>Reload</span><span>F</span><span>Cast / reel at a pond</span><span>B</span><span>Open the solo shop</span><span>1–6</span><span>Switch Battle Royale fish</span><span>Tab</span><span>Hold to view live leaderboard</span><span>E / Q</span><span>Change spectator target</span><span>Esc</span><span>Release the mouse</span></div></article>
   </div>
  </section>
  <section class="home-page" id="page-world">
@@ -314,6 +319,10 @@ class BattleRoyale{
   this.host=false;this.myId=null;this.name='Fisher';this.code='';this.roster=new Map();
   this.started=false;this.over=false;this.alive=false;this.accountedDeath=false;this.et=-3;
   this.kills=0;this.place=0;this.specId=null;this.sendT=0;this.invuln=0;this.lastCount=99;this.netTimer=0;
+  if(this.teamTimers)this.teamTimers.forEach(clearTimeout);this.teamTimers=[];
+  this.teamMode=false;this.killTarget=10;this.myTeam=0;this.teamScores=[0,0];this.teamHP=new Map();this.teamHits=new Set();this.teamDamage=new Map();this.damageBy=new Map();this.leaderboardOpen=false;this.mvfId=null;
+  if($br('team-score'))$br('team-score').style.display='none';
+  if($br('leaderboard'))$br('leaderboard').style.display='none';
  }
  setStat(t){$br('brstat').textContent=t}
  clearNetTimer(){if(this.netTimer){clearTimeout(this.netTimer);this.netTimer=0}}
@@ -324,14 +333,15 @@ class BattleRoyale{
   const socket=io({timeout:12000,reconnection:false});this.socket=socket;this.peer=socket;
   socket.on('connect_error',e=>{this.clearNetTimer();this.setStat(this.networkError(e));this.closeSocket()});
   socket.on('disconnect',reason=>{this.clearNetTimer();if(this.peer&&!this.over)this.setStat('Disconnected from the game server ('+reason+'). Rejoin the room.')});
-  socket.on('lobby',m=>{if(!this.peer)return;this.code=m.code;this.roster=new Map(m.list.map(r=>[r.id,{...r,alive:r.alive!==false,kills:r.kills||0}]));this.lobbyUI()});
+  socket.on('lobby',m=>{if(!this.peer)return;this.code=m.code;this.roster=new Map(m.list.map(r=>[r.id,{...r,alive:r.alive!==false,kills:r.kills||0}]));if(m.options)this.applyRoomOptions(m.options);this.lobbyUI()});
   socket.on('match-start',m=>{if(!this.started)this.beginMatch(m)});
   socket.on('room-event',m=>{
    if(!m||typeof m.t!=='string')return;
-   if(m.t==='dead'){if(this.host)this.hostDead(m.id,m.by);return}
+   if(m.t==='dead'){if(this.host)this.hostDead(m.id,m.by,m.assists);return}
    if(m.t==='player-left'){if(this.host)this.hostDrop(m.id);return}
    if(m.t==='out'){this.onOut(m);return}
    if(m.t==='over'){this.onOver(m);return}
+   if(m.t==='team-over'){this.finishTeamMatch(m);return}
    this.onNet(m)
   });
   socket.on('room-closed',m=>{if(this.peer)this.leave(m&&m.message||'The host closed the room.')});
@@ -344,9 +354,9 @@ class BattleRoyale{
  hostGame(name){
   this.name=name;if(this.peer)return;this.setStat('Connecting to the game server...');this.netTimeout(15000,'Game server connection timed out. Start the multiplayer server and open its game URL.');
   const socket=this.connectSocket();if(!socket)return;
-  socket.once('connect',()=>{this.clearNetTimer();this.setStat('Creating room...');socket.emit('create-room',{name:this.name,color:this.eng.player.color},res=>{
+  socket.once('connect',()=>{this.clearNetTimer();this.setStat('Creating room...');socket.emit('create-room',{name:this.name,color:this.eng.player.color,mode:modeIdx===2?'team-deathmatch':'battle-royale',target:+$br('team-target').value},res=>{
    if(!res||!res.ok){this.setStat(res&&res.message||'Could not create a room.');this.closeSocket();return}
-   this.host=true;this.myId=socket.id;this.code=res.code;this.roster=new Map(res.list.map(r=>[r.id,{...r,alive:true,kills:0}]));this.lobbyUI()
+   this.host=true;this.myId=socket.id;this.code=res.code;this.roster=new Map(res.list.map(r=>[r.id,{...r,alive:true,kills:0}]));if(res.options)this.applyRoomOptions(res.options);this.lobbyUI()
   })});
  }
  joinGame(name,code){
@@ -355,12 +365,14 @@ class BattleRoyale{
   const socket=this.connectSocket();if(!socket)return;
   socket.once('connect',()=>{this.clearNetTimer();this.setStat('Joining room '+code+'...');socket.emit('join-room',{code,name:this.name,color:this.eng.player.color},res=>{
    if(!res||!res.ok){this.setStat(res&&res.message||'Could not join that room.');this.closeSocket();return}
-   this.host=false;this.myId=socket.id;this.code=res.code;this.roster=new Map(res.list.map(r=>[r.id,{...r,alive:true,kills:0}]));this.lobbyUI()
+   this.host=false;this.myId=socket.id;this.code=res.code;this.roster=new Map(res.list.map(r=>[r.id,{...r,alive:true,kills:0}]));if(res.options)this.applyRoomOptions(res.options);this.lobbyUI()
   })});
  }
  closeSocket(){this.clearNetTimer();const socket=this.socket;this.socket=null;this.peer=null;if(socket){socket.removeAllListeners();socket.disconnect()}}
  hostDrop(id){const r=this.roster.get(id);if(!r||!r.alive)return;if(this.started)this.hostDead(id,null);else{this.roster.delete(id);this.lobbyUI()}}
  hostLost(){if(this.over||!this.peer)return;this.leave('The host left the game.')}
+ applyRoomOptions(options){this.teamMode=options.mode==='team-deathmatch';this.killTarget=[10,50,100].includes(+options.target)?+options.target:10;modeIdx=this.teamMode?2:1;[...$br('modes').children].forEach((b,i)=>b.classList.toggle('on',i===modeIdx));$br('team-target').value=String(this.killTarget);$br('team-options').style.display=this.teamMode?'flex':'none';$br('team-target').disabled=!this.host}
+ updateRoomOptions(){if(!this.host||this.started||!this.socket)return;this.killTarget=[10,50,100].includes(+$br('team-target').value)?+$br('team-target').value:10;this.socket.emit('room-options',{target:this.killTarget})}
  // ---------- lobby ----------
  lobbyUI(){
   const box=$br('lobby');box.textContent='';
@@ -371,8 +383,9 @@ class BattleRoyale{
   $br('brbtns').style.display='none';$br('leaveb').style.display='';
   const sb=$br('startb');sb.style.display=this.host?'':'none';sb.disabled=this.roster.size<2;
   sb.textContent=this.roster.size<2?'Waiting for players (need 2+)':'Start match ('+this.roster.size+' players)';
-  if(this.host)this.setStat('Room code: '+this.code+'  -  share it with friends ('+this.roster.size+'/'+BR_MAX+')');
-  else this.setStat('Connected to room '+this.code+'. Waiting for the host to start...');
+  $br('team-options').style.display=this.teamMode?'flex':'none';$br('team-target').disabled=!this.host;
+  if(this.host)this.setStat((this.teamMode?'Team FihMatch to '+this.killTarget+' kills · ':'')+'Room code: '+this.code+'  -  share it with friends ('+this.roster.size+'/'+BR_MAX+')');
+  else this.setStat((this.teamMode?'Team FihMatch to '+this.killTarget+' kills · ':'')+'Connected to room '+this.code+'. Waiting for the host to start...');
  }
  startMatch(){
   if(!this.host||this.started||this.roster.size<2||!this.socket)return;
@@ -380,15 +393,19 @@ class BattleRoyale{
  }
  // ---------- match ----------
  spawnPoint(i,n){const a=i/n*Math.PI*2,v=new V(Math.cos(a)*26,0,Math.sin(a)*26);this.eng.clamp(v);return v}
+ teamSpawnPoint(team,slot=0){const v=new V(team===0?-27:27,0,-9+(slot%4)*6);this.eng.clamp(v);return v}
  beginMatch(m){
   const e=this.eng,p=e.player;this.clearScene();
   this.started=true;this.over=false;this.alive=true;this.accountedDeath=false;this.kills=0;this.place=0;this.et=-3;this.invuln=5;this.lastCount=99;
   Config.mapIdx=m.map|0;e.mode='br';e.mgr.clear();e.buildMap(Config.maps[Config.mapIdx]);
-  this.roster=new Map(m.list.map(r=>[r.id,{...r,alive:true,kills:0}]));
+  this.teamMode=m.mode==='team-deathmatch';this.killTarget=[10,50,100].includes(+m.target)?+m.target:10;this.teamScores=[0,0];this.teamHits.clear();this.teamHP=new Map();this.teamDamage=new Map();this.damageBy=new Map();this.mvfId=null;
+  this.roster=new Map(m.list.map((r,i)=>[r.id,{...r,team:this.teamMode?(Number.isInteger(r.team)?r.team:i%2):null,alive:true,kills:0,assists:0,deaths:0}]));
+  this.roster.forEach((r,id)=>this.teamHP.set(id,100));this.myTeam=(this.roster.get(this.myId)||{}).team||0;
+  $br('team-score').style.display=this.teamMode?'block':'none';this.updateTeamUI();
   p.reset();p.armor=0;
-  const n=m.order.length,sp=this.spawnPoint(Math.max(0,m.order.indexOf(this.myId)),n);
+  const n=m.order.length,orderIndex=Math.max(0,m.order.indexOf(this.myId)),own=this.roster.get(this.myId),ownSlot=[...this.roster.values()].filter(r=>r.team===this.myTeam).findIndex(r=>r.id===this.myId),sp=this.teamMode?this.teamSpawnPoint(this.myTeam,ownSlot):this.spawnPoint(orderIndex,n);
   p.pos.copy(sp);p.yaw=Math.atan2(sp.x,sp.z);p.pitch=0;
-  m.order.forEach((id,i)=>{if(id!==this.myId)this.addGhost(id,this.spawnPoint(i,n))});
+  m.order.forEach((id,i)=>{if(id!==this.myId){const r=this.roster.get(id),slot=[...this.roster.values()].filter(q=>q.team===r.team).findIndex(q=>q.id===id);this.addGhost(id,this.teamMode?this.teamSpawnPoint(r.team,slot):this.spawnPoint(i,n))}});
   this.spawnLoot(m.seed);
   e.mgr.state='PLAYING';
   ['home','menu','elim','brend','win','popup'].forEach(id=>$br(id).style.display='none');
@@ -432,16 +449,51 @@ class BattleRoyale{
  removeLoot(i){const l=this.loot[i];if(!l||l.gone)return;l.gone=true;this.eng.scene.remove(l.mesh)}
  aliveCount(){let n=0;this.roster.forEach(r=>{if(r.alive)n++});return n}
  hud(){
-  const p=this.eng.player;const start=this.et<0?' | Starting in '+Math.ceil(-this.et):'';
+  const p=this.eng.player;if(this.teamMode)return 'Team FihMatch | '+(this.myTeam===0?'Blue':'Orange')+' team | '+this.teamScores[0]+' - '+this.teamScores[1]+' / '+this.killTarget+' | Personal kills '+this.kills;
+  const start=this.et<0?' | Starting in '+Math.ceil(-this.et):'';
   return 'Alive '+this.aliveCount()+'/'+this.roster.size+' | Kills '+this.kills+' | '+p.w.n+' ('+p.dmg+' dmg)'+start;
  }
+ scoreFor(r){return Math.max(0,Math.min(1000,(r.kills||0)*100+(r.assists||0)*50-(r.deaths||0)*30))}
+ leaderboardRows(){return [...this.roster.values()].sort((a,b)=>this.scoreFor(b)-this.scoreFor(a)||(b.kills||0)-(a.kills||0)||(b.assists||0)-(a.assists||0)||(a.deaths||0)-(b.deaths||0)||a.name.localeCompare(b.name))}
+ refreshLeaderboard(){if(!this.started)return;const body=$br('leaderboard-rows');if(!body)return;body.textContent='';this.leaderboardRows().forEach((r,i)=>{const row=document.createElement('tr');if(this.teamMode)row.className=r.team===0?'lb-blue':'lb-orange';const cells=[String(i+1),r.name+(r.id===this.myId?' (you)':''),this.teamMode?(r.team===0?'Blue':'Orange'):'—',String(r.kills||0),String(r.assists||0),String(r.deaths||0)];cells.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value;if(index===1&&r.id===this.mvfId){const badge=document.createElement('span');badge.className='lb-mvf';badge.textContent='MVF';td.appendChild(badge)}row.appendChild(td)});const score=document.createElement('td');score.className='lb-score';score.textContent=this.scoreFor(r)+' / 1000';row.appendChild(score);body.appendChild(row)})}
+ showLeaderboard(show){if(!this.started||this.over&&show)return;this.leaderboardOpen=!!show;$br('leaderboard').style.display=show?'block':'none';if(show)this.refreshLeaderboard()}
+ getTeamMvf(team){return this.leaderboardRows().filter(r=>r.team===team).sort((a,b)=>this.scoreFor(b)-this.scoreFor(a)||(b.kills||0)-(a.kills||0)||(b.assists||0)-(a.assists||0)||(a.deaths||0)-(b.deaths||0))[0]||null}
+ updateTeamUI(){const el=$br('team-score');if(!el)return;if(!this.teamMode){el.style.display='none';return}el.style.display='block';el.innerHTML='<span class="team-blue">BLUE '+this.teamScores[0]+'</span> <b>— '+this.killTarget+' —</b> <span class="team-orange">ORANGE '+this.teamScores[1]+'</span>'}
+ reportTeamHit(targetId,damage,shot){if(!this.teamMode||!this.alive||!this.roster.has(targetId)||this.roster.get(targetId).team===this.myTeam)return;const event={target:targetId,damage:Math.max(1,Math.min(250,Math.round(damage))),shot:String(shot).slice(0,80)};if(this.host)this.hostTeamHit(this.myId,event.target,event.damage,event.shot);else this.sendRoomEvent({t:'team-hit',...event})}
+ hostTeamHit(attackerId,targetId,damage,shot){
+  if(!this.host||!this.teamMode||this.over||typeof shot!=='string'||!shot||shot.length>80)return;
+  const attacker=this.roster.get(attackerId),target=this.roster.get(targetId),dmg=Math.round(Number(damage));if(!attacker||!target||!attacker.alive||!target.alive||attacker.team===target.team||!Number.isFinite(dmg)||dmg<1||dmg>250)return;
+  const key=attackerId+':'+shot+':'+targetId;if(this.teamHits.has(key))return;this.teamHits.add(key);if(this.teamHits.size>1200)this.teamHits.delete(this.teamHits.values().next().value);
+  let contributions=this.teamDamage.get(targetId);if(!contributions){contributions=new Map();this.teamDamage.set(targetId,contributions)}contributions.set(attackerId,(contributions.get(attackerId)||0)+dmg);
+  const hp=Math.max(0,(this.teamHP.get(targetId)||100)-dmg),killed=hp===0;this.teamHP.set(targetId,hp);
+  const assists=killed?[...contributions.entries()].filter(([id,total])=>id!==attackerId&&total>=20&&this.roster.has(id)).map(([id])=>id):[];
+  if(killed)this.teamScores[attacker.team]++;
+  const state={t:'team-state',attacker:attackerId,target:targetId,hp,killed,assists,scores:this.teamScores.slice()};this.broadcast(state);this.applyTeamState(state);
+  if(killed){if(this.teamScores[attacker.team]>=this.killTarget){const mvf=this.getTeamMvf(attacker.team),result={t:'team-over',winner:attacker.team,scores:this.teamScores.slice(),mvf:mvf?{id:mvf.id,name:mvf.name,score:this.scoreFor(mvf)}:null};this.broadcast(result);this.finishTeamMatch(result);return}
+   const timer=setTimeout(()=>{if(this.over||!this.teamMode)return;const pos=this.teamSpawnPoint(target.team,Math.floor(Math.random()*4)),event={t:'team-respawn',id:targetId,x:pos.x,z:pos.z};this.broadcast(event);this.applyTeamRespawn(event)},1200);this.teamTimers.push(timer)}
+ }
+ applyTeamState(m){
+  if(!this.teamMode||!Array.isArray(m.scores)||m.scores.length!==2)return;this.teamScores=m.scores.map(v=>Math.max(0,Number(v)||0));this.updateTeamUI();
+  const target=this.roster.get(m.target),attacker=this.roster.get(m.attacker);if(target){target.hp=Math.max(0,Math.min(100,Number(m.hp)||0));if(m.killed){target.alive=false;target.deaths=(target.deaths||0)+1}}
+  if(m.killed&&attacker)attacker.kills=(attacker.kills||0)+1;
+  if(Array.isArray(m.assists))m.assists.forEach(id=>{const r=this.roster.get(id);if(r)r.assists=(r.assists||0)+1});
+  if(m.attacker===this.myId&&m.killed){this.kills++;Account.action('kill');this.eng.killBanner()}
+  if(m.target===this.myId){this.eng.player.hp=Math.max(0,Number(m.hp)||0);if(m.killed){this.alive=false;this.eng.hurtFlash();this.eng.banner('Tagged out! Respawning...');Account.action('death')}else this.eng.hurtFlash()}
+  else{const g=this.ghosts.get(m.target);if(g){g.hp=Math.max(0,Number(m.hp)||0);g.bar.scale.x=Math.max(.01,g.hp/100);g.bar.position.x=-(1-g.bar.scale.x)/2;if(m.killed){g.dead=true;g.mesh.visible=false;this.eng.burst(new V(g.pos.x,1,g.pos.z),0xffd23f,18,8)}}}
+  if(m.killed)this.feed((attacker?attacker.name:'A player')+' tagged '+(target?target.name:'a player')+' · '+(this.teamScores[attacker?attacker.team:0])+' team points');if(this.leaderboardOpen)this.refreshLeaderboard();
+ }
+ applyTeamRespawn(m){if(!this.teamMode||this.over||!this.roster.has(m.id)||!Number.isFinite(m.x)||!Number.isFinite(m.z))return;const r=this.roster.get(m.id);r.alive=true;r.hp=100;this.teamHP.set(m.id,100);this.teamDamage.set(m.id,new Map());
+  if(m.id===this.myId){const p=this.eng.player;p.pos.set(m.x,0,m.z);p.hp=100;p.armor=0;p.vy=0;p.ground=true;this.alive=true;this.invuln=1.4;this.eng.banner('Back in!')}
+  else{const g=this.ghosts.get(m.id);if(g){g.dead=false;g.hp=100;g.pos.set(m.x,0,m.z);g.tp={x:m.x,y:0,z:m.z};g.mesh.position.copy(g.pos);g.mesh.visible=true;g.bar.scale.x=1;g.bar.position.x=0}}
+ }
+ finishTeamMatch(m){if(!this.teamMode||this.over)return;this.over=true;const e=this.eng,winner=Number(m.winner),won=winner===this.myTeam,scores=Array.isArray(m.scores)?m.scores:this.teamScores,mvf=m.mvf||(()=>{const r=this.getTeamMvf(winner);return r?{id:r.id,name:r.name,score:this.scoreFor(r)}:null})();this.mvfId=mvf&&mvf.id||null;this.teamScores=scores.slice(0,2);this.updateTeamUI();this.refreshLeaderboard();e.mgr.state='OVER';this.alive=false;try{document.exitPointerLock()}catch(x){}$br('cross').style.display='none';$br('elim').style.display='none';if(won){Save.inc('brwins');Account.action('win')}Save.max('brkills',this.kills);$br('bre1').textContent=(winner===0?'BLUE':'ORANGE')+' TEAM WINS!';$br('bre2').textContent='Final score: Blue '+this.teamScores[0]+' — Orange '+this.teamScores[1]+'. '+(mvf?'MVF: '+mvf.name+' · '+mvf.score+'/1000. ':'')+'You scored '+this.kills+' kill'+(this.kills===1?'':'s')+'.';$br('brend').style.display='flex'}
  // ---------- per frame ----------
  update(dt){
   if(!this.started)return;const e=this.eng,p=e.player;
   if(!this.over)this.et+=dt;
   // countdown banner
   if(this.et<0){const c=Math.ceil(-this.et);if(c!==this.lastCount){this.lastCount=c;e.banner(String(c))}}
-  else if(this.lastCount>0){this.lastCount=0;e.banner('FISH!')}
+  else if(this.lastCount>0){this.lastCount=0;e.banner(this.teamMode?'TEAM FIHMATCH!':'FISH!')}
   if(this.et>0&&this.invuln>0)this.invuln-=dt;
   // send my state
   this.sendT+=dt;
@@ -480,17 +532,21 @@ class BattleRoyale{
  sendFish(o,d,col,dmg,sz){this.toAll({t:'fish',o:[+o.x.toFixed(2),+o.y.toFixed(2),+o.z.toFixed(2)],d:[+d.x.toFixed(4),+d.y.toFixed(4),+d.z.toFixed(4)],col,dmg,sz})}
  onNet(m){
   const g=this.ghosts.get(m.id),fin=(...a)=>a.every(Number.isFinite);
-  if(m.t==='st'){if(!g||g.dead||!fin(m.x,m.y,m.z,m.yaw,m.pitch))return;
+  if(m.t==='team-hit'){if(this.host)this.hostTeamHit(m.id,m.target,m.damage,m.shot)}
+  else if(m.t==='team-state')this.applyTeamState(m);
+  else if(m.t==='team-respawn')this.applyTeamRespawn(m);
+  else if(m.t==='st'){if(!g||g.dead||!fin(m.x,m.y,m.z,m.yaw,m.pitch))return;
    g.tp={x:Math.max(-60,Math.min(60,m.x)),y:Math.max(0,Math.min(12,m.y)),z:Math.max(-60,Math.min(60,m.z))};g.tyaw=m.yaw;g.tpitch=m.pitch;if(Number.isFinite(m.hp))g.hp=Math.max(0,Math.min(100,m.hp))}
   else if(m.t==='fish'){const r=this.roster.get(m.id);if(!g||!r||!r.alive||!Array.isArray(m.o)||!Array.isArray(m.d)||!fin(...m.o,...m.d,m.dmg,m.sz,m.col))return;
    const d=new V(...m.d);if(d.lengthSq()<.01)return;
    this.eng.spawnFish(new V(...m.o),d.normalize(),m.id,m.col&0xffffff,Math.max(1,Math.min(190,m.dmg)),Math.max(.5,Math.min(2.2,m.sz)))}
   else if(m.t==='pick'&&fin(m.i))this.removeLoot(m.i|0);
-  else if(m.t==='melee'&&typeof m.target==='string'&&Number.isFinite(m.dmg)&&m.dmg>=1&&m.dmg<=250){if(m.target===this.myId&&this.alive)this.hurt(m.dmg,m.id);else{const v=this.ghosts.get(m.target);if(v&&!v.dead){v.hp=Math.max(0,v.hp-m.dmg);if(v.hp===0){v.dead=true;v.mesh.visible=false}}}}
+  else if(m.t==='melee'&&typeof m.target==='string'&&Number.isFinite(m.dmg)&&m.dmg>=1&&m.dmg<=250){if(this.teamMode){if(this.host)this.hostTeamHit(m.id,m.target,m.dmg,'pan:'+String(m.shot||m.id))}else if(m.target===this.myId&&this.alive)this.hurt(m.dmg,m.id);else{const v=this.ghosts.get(m.target);if(v&&!v.dead){v.hp=Math.max(0,v.hp-m.dmg);if(v.hp===0){v.dead=true;v.mesh.visible=false}}}}
  }
  // ---------- damage, elimination, results ----------
  hurt(amt,by,pure){
   if(!this.alive||this.over||this.invuln>0||this.et<0)return;
+  if(!this.teamMode&&by&&by!==this.myId&&this.roster.has(by))this.damageBy.set(by,(this.damageBy.get(by)||0)+Math.max(0,Number(amt)||0));
   const p=this.eng.player,a=pure?0:Math.min(p.armor,amt*.6);p.armor-=a;p.hp-=amt-a;this.eng.hurtFlash();
   if(p.hp<=0){p.hp=0;this.die(by)}
  }
@@ -499,11 +555,13 @@ class BattleRoyale{
   try{document.exitPointerLock()}catch(x){}
   $br('cross').style.display='none';
   this.specId=by&&this.ghosts.has(by)&&!this.ghosts.get(by).dead?by:null;if(!this.specId)this.cycleSpec();
-  if(this.host)this.hostDead(this.myId,by);else this.sendRoomEvent({t:'dead',by});
+  const assists=[...this.damageBy.entries()].filter(([id,damage])=>id!==by&&id!==this.myId&&damage>=20&&this.roster.has(id)).map(([id])=>id);
+  if(this.host)this.hostDead(this.myId,by,assists);else this.sendRoomEvent({t:'dead',by,assists});
  }
- hostDead(id,by){
+ hostDead(id,by,assistIds=[]){
   const r=this.roster.get(id);if(!r||!r.alive||this.over)return;
-  const place=this.aliveCount(),msg={t:'out',id,by:by&&by!==id&&this.roster.has(by)?by:null,place};
+  const killer=by&&by!==id&&this.roster.has(by)?by:null,assists=[...new Set(Array.isArray(assistIds)?assistIds:[])].filter(a=>a!==killer&&a!==id&&this.roster.has(a));
+  const place=this.aliveCount(),msg={t:'out',id,by:killer,assists,place};
   this.broadcast(msg);this.onOut(msg);
   const left=[...this.roster.values()].filter(x=>x.alive);
   if(left.length<=1){const o={t:'over',winner:left[0]?left[0].id:null};this.broadcast(o);this.onOver(o)}
@@ -511,7 +569,8 @@ class BattleRoyale{
  nm(id){return id===this.myId?'You':(this.roster.get(id)||{}).name||'?'}
  onOut(m){
   const e=this.eng,r=this.roster.get(m.id),k=m.by&&this.roster.get(m.by);
-  if(r){r.alive=false;r.place=m.place}if(k)k.kills++;
+  if(r){r.alive=false;r.place=m.place;r.deaths=(r.deaths||0)+1}if(k)k.kills++;
+  if(Array.isArray(m.assists))m.assists.forEach(id=>{const a=this.roster.get(id);if(a)a.assists=(a.assists||0)+1});if(this.leaderboardOpen)this.refreshLeaderboard();
   this.feed(k?this.nm(m.by)+' 🐟 '+this.nm(m.id):this.nm(m.id)+(m.id===this.myId?' were':' was')+' eliminated');
   const g=this.ghosts.get(m.id);
   if(g&&!g.dead){g.dead=true;g.mesh.visible=false;e.burst(new V(g.pos.x,1,g.pos.z),0xffd23f,26,9)}
@@ -752,7 +811,7 @@ class GameEngine{
  swingPan(){
   const p=this.player,forward=dirOf(p.yaw,0),hitBot=Array.from(this.mgr.entities.values()).find(b=>{const dx=b.pos.x-p.pos.x,dz=b.pos.z-p.pos.z,d=Math.hypot(dx,dz);return d<2.6&&(dx*forward.x+dz*forward.z)/Math.max(d,.001)>.15});
   if(hitBot){this.mgr.damage(hitBot.id,p.dmg,'you');this.burst(new V(hitBot.pos.x,1,hitBot.pos.z),0xf97316,10,7);this.hitmark();this.banner('CLANG! Frying pan hit');return}
-  if(this.mode==='br'&&this.br.alive){let target=null,best=2.6;this.br.ghosts.forEach(g=>{if(g.dead)return;const dx=g.pos.x-p.pos.x,dz=g.pos.z-p.pos.z,d=Math.hypot(dx,dz),dot=(dx*forward.x+dz*forward.z)/Math.max(d,.001);if(d<best&&dot>.15){best=d;target=g}});if(target){this.br.toAll({t:'melee',target:target.id,dmg:p.dmg});this.burst(new V(target.pos.x,1,target.pos.z),0xf97316,10,7);this.hitmark();this.banner('CLANG! Frying pan hit');return}}
+  if(this.mode==='br'&&this.br.alive){let target=null,best=2.6;this.br.ghosts.forEach(g=>{if(g.dead)return;const dx=g.pos.x-p.pos.x,dz=g.pos.z-p.pos.z,d=Math.hypot(dx,dz),dot=(dx*forward.x+dz*forward.z)/Math.max(d,.001);if(d<best&&dot>.15){best=d;target=g}});if(target){if(this.br.teamMode)this.br.reportTeamHit(target.id,p.dmg,'pan:'+Date.now()+':'+Math.random());else this.br.toAll({t:'melee',target:target.id,dmg:p.dmg});this.burst(new V(target.pos.x,1,target.pos.z),0xf97316,10,7);this.hitmark();this.banner('CLANG! Frying pan hit');return}}
   this.burst(new V(p.pos.x+forward.x,p.pos.y+1.3,p.pos.z+forward.z),0xf97316,4,2);
  }
  spawnFish(o,dir,owner,color,dmg,size=1){
@@ -762,7 +821,7 @@ class GameEngine{
   const eye=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),new THREE.MeshBasicMaterial({color:0x111111}));eye.position.set(.1,.08,.3);
   const eye2=eye.clone();eye2.position.x=-.1;
   f.add(body,tail,eye,eye2);f.position.copy(o);f.scale.setScalar(size);f.traverse(o=>o.castShadow=Config.shadow>0);this.scene.add(f);
-  this.fish.push({mesh:f,vel:dir.clone().multiplyScalar(Config.fishSpeed),owner,dmg,life:3,col:color});
+  this.nextFishId=(this.nextFishId||0)+1;this.fish.push({id:this.nextFishId,mesh:f,vel:dir.clone().multiplyScalar(Config.fishSpeed),owner,dmg,life:3,col:color});
  }
  burst(pos,col,n,sp){this.pg=this.pg||new THREE.BoxGeometry(.13,.13,.13);
   for(let i=0;i<n;i++){const m=new THREE.Mesh(this.pg,new THREE.MeshBasicMaterial({color:col,transparent:true}));m.position.set(pos.x,Math.max(pos.y,.1),pos.z);
@@ -778,9 +837,9 @@ class GameEngine{
    if(!dead){for(const c of this.pillars)if(p.y<(c.h||4)&&Math.hypot(p.x-c.x,p.z-c.z)<c.r*.85){dead=true;break}
     if(!dead)for(const b of this.boxes)if(p.y<b.h&&Math.abs(p.x-b.x)<b.hw&&Math.abs(p.z-b.z)<b.hd){dead=true;break}}
    if(!dead&&this.mgr.state==='PLAYING'){
-    if(f.owner!=='you'){const q=this.player.pos;if(Math.hypot(p.x-q.x,p.z-q.z)<.7&&p.y>q.y&&p.y<q.y+2.1){this.burst(p,0xff4d4d,18,7);hit=true;this.hitPlayer(f);dead=true}}
+    if(f.owner!=='you'){if(!(this.mode==='br'&&this.br.teamMode)){const q=this.player.pos;if(Math.hypot(p.x-q.x,p.z-q.z)<.7&&p.y>q.y&&p.y<q.y+2.1){this.burst(p,0xff4d4d,18,7);hit=true;this.hitPlayer(f);dead=true}}}
     else for(const[id,b]of this.mgr.entities){if(Math.hypot(p.x-b.pos.x,p.z-b.pos.z)<.8&&p.y<2.2){this.burst(p,f.col,12,8);this.burst(p,0xffd23f,8,11);hit=true;this.mgr.damage(id,f.dmg,f.owner);dead=true;break}}
-    if(!dead&&f.owner==='you'&&this.mode==='br'){const gh=this.hitGhost(p);if(gh){this.burst(p,f.col,12,8);this.hitmark();hit=true;dead=true}}}
+    if(!dead&&f.owner==='you'&&this.mode==='br'){const gh=this.hitGhost(p);if(gh){if(this.br.teamMode)this.br.reportTeamHit(gh.id,f.dmg,'fish:'+f.id);this.burst(p,f.col,12,8);this.hitmark();hit=true;dead=true}}}
    if(dead){if(!hit&&f.life>0)this.burst(p,f.col,5,4);this.scene.remove(f.mesh);this.fish.splice(i,1)}}
  }
  noAmmo(){const p=this.player;if(p.res>0)p.startReload();else if(performance.now()-(this.nat||0)>1800){this.nat=performance.now();this.banner('Out of fish! Find a pond and press F')}}
@@ -839,7 +898,7 @@ class GameEngine{
  loop(t){
   const dt=Math.min(.05,(t-this.last)/1000);this.last=t;const p=this.player,now=t/1000;
   if(this.mgr.state==='PLAYING'){
-   const act=!(this.mode==='br'&&this.br.et<0),k=this.keys,f=(k.KeyW?1:0)-(k.KeyS?1:0),s=(k.KeyD?1:0)-(k.KeyA?1:0);
+   const act=!(this.mode==='br'&&(!this.br.alive||this.br.et<0)),k=this.keys,f=(k.KeyW?1:0)-(k.KeyS?1:0),s=(k.KeyD?1:0)-(k.KeyA?1:0);
    const fw=new V(-Math.sin(p.yaw),0,-Math.cos(p.yaw)),rt=new V(Math.cos(p.yaw),0,-Math.sin(p.yaw));
    const mv=fw.multiplyScalar(f).add(rt.multiplyScalar(s));if(mv.lengthSq()>0)mv.normalize();
    p.pos.addScaledVector(mv,act?Config.speed*dt*(p.inWater ? .55 : 1):0);
@@ -909,22 +968,27 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.repeat)return;
 // ---- Mode picker + Battle Royale menu ----
 const MSG_WAVE=$('msg').textContent;
 const MSG_BR='Last fish standing wins! Join the game server, host a room, and share the 4-letter code with friends. Grab rare fish, health, and armor around the map and outlast the other players. WASD move, Space jump, 1-6 swap fish, hold left click to throw (Frying Pan swings in melee), R to reload, F to fish at any pond for ammo. After you are out, click or press E to spectate.';
+const MSG_TDM='Team FihMatch: two teams compete. Choose a 10, 50, or 100 kill target; the first team to reach it wins. You respawn after being tagged out. Use 1–6 to switch weapons.';
 let modeIdx=0;
-function setMode(i){modeIdx=i;const b=i===1;$('brp').style.display=b?'flex':'none';$('go').style.display=b?'none':'';$('msg').textContent=b?MSG_BR:MSG_WAVE;
- if(b&&!game.br.peer)$('brstat').textContent='Multiplayer uses the game server. Host a room or enter a room code.'}
+function setMode(i){modeIdx=i;const online=i>0,team=i===2;$('brp').style.display=online?'flex':'none';$('go').style.display=online?'none':'';$('team-options').style.display=team?'flex':'none';$('team-target').disabled=!!(game.br.peer&&!game.br.host);$('msg').textContent=team?MSG_TDM:online?MSG_BR:MSG_WAVE;
+ if(online&&!game.br.peer)$('brstat').textContent='Multiplayer uses the game server. Host a room or enter a room code.'}
 function brUIReset(){$('brbtns').style.display='';$('leaveb').style.display='none';$('startb').style.display='none';$('lobby').textContent='';setMode(modeIdx)}
-mk('modes',['Waves (solo)','Battle Royale (online)'],0,setMode);
+mk('modes',['Waves (solo)','Battle Royale','Team FihMatch'],0,setMode);
 $('pname').value='Fisher'+Math.floor(10+Math.random()*90);
 const pn=()=>($('pname').value.trim()||'Fisher').slice(0,14);
 $('hostb').onclick=()=>game.br.hostGame(pn());
 $('joinb').onclick=()=>game.br.joinGame(pn(),$('jcode').value);
+$('team-target').onchange=()=>game.br.updateRoomOptions();
 $('startb').onclick=()=>game.br.startMatch();
 $('leaveb').onclick=()=>game.br.leave('You left the lobby.');
 $('elb').onclick=()=>game.br.leave('You left the match.');
 $('bre3').onclick=()=>game.br.leave('Match finished - host or join another room to play again.');
 addEventListener('keydown',e=>{if(game.mode!=='br'||e.target.tagName==='INPUT')return;
+ if(e.code==='Tab'&&game.br.started&&!game.br.over){e.preventDefault();if(!e.repeat)game.br.showLeaderboard(true);return}
  if(/^Digit[1-6]$/.test(e.code)&&game.mgr.state==='PLAYING')game.br.equip(+e.code.slice(5)-1);
  if((e.code==='KeyE'||e.code==='KeyQ')&&game.mgr.state==='SPECTATE')game.br.cycleSpec()});
+addEventListener('keyup',e=>{if(e.code==='Tab')game.br.showLeaderboard(false)});
+addEventListener('blur',()=>game.br.showLeaderboard(false));
 
 // ---- Home page tabs ----
 function homeFish(message=''){
@@ -943,10 +1007,11 @@ function showHome(){refreshHome();setHomePage('play');$('menu').style.display='n
 function hideHome(){$('home').style.display='none';$('menu').style.display='flex'}
 $('mwave').onclick=()=>{selectMode(0);hideHome()};
 $('mbr').onclick=()=>{selectMode(1);hideHome()};
+$('mteam').onclick=()=>{selectMode(2);hideHome()};
 $('homeb').onclick=showHome;
 $('account-logout').onclick=()=>Account.signOut();
 addEventListener('keydown',e=>{if($('home').style.display==='none'||e.target.tagName==='INPUT')return;
- if(e.code==='Enter'&&$('page-play').classList.contains('active'))(modeIdx?$('mbr'):$('mwave')).click()});
+ if(e.code==='Enter'&&$('page-play').classList.contains('active'))(modeIdx===2?$('mteam'):modeIdx===1?$('mbr'):$('mwave')).click()});
 Account.ready=Account.init();
 showHome();
 </script></body></html>
