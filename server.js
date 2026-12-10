@@ -228,6 +228,8 @@ function validPayload(payload) {
 }
 
 io.on('connection', socket => {
+  socket.on('latency-ping', ack => { if (typeof ack === 'function') ack(); });
+
   socket.on('create-room', (data, ack = () => {}) => {
     if (socket.data.room) return ack({ ok: false, message: 'You are already in a room.' });
     const code = newCode();
