@@ -642,56 +642,22 @@ class GameEngine{
   requestAnimationFrame(t=>this.loop(t));
  }
  loadBotAsset(){
-  new THREE.GLTFLoader().load('assets/man_run_cycle.glb',gltf=>{
+  new THREE.GLTFLoader().load('assets/man.glb',gltf=>{
+   const bounds=new THREE.Box3().setFromObject(gltf.scene);
+   this.botModelHeight=bounds.getSize(new V()).y;
    this.botAsset=gltf;
    this.mgr.entities.forEach(bot=>this.attachBotModel(bot));this.br.ghosts.forEach(g=>this.attachBotModel(g));
-  },undefined,error=>console.error('Failed to load assets/man_run_cycle.glb',error));
+  },undefined,error=>console.error('Failed to load assets/man.glb',error));
  }
  attachBotModel(bot){
   if(!this.botAsset)return;
   const model=THREE.SkeletonUtils.clone(this.botAsset.scene);
-  model.scale.setScalar(2.1/5.84);
-  const isBot=String(bot.id).startsWith('bot'),accentHex=isBot?(bot.elite?0xf0a44b:0x3ea99a):(Number(bot.color)||0xff8758);
-  const accent=new THREE.Color(accentHex),pants=new THREE.Color(0x263847),skin=new THREE.Color(0xdca88a),boots=new THREE.Color(0x17232c),trim=new THREE.Color(0xeaf3e9);
-  model.traverse(o=>{if(!o.isMesh)return;o.geometry=o.geometry.clone();o.castShadow=true;o.receiveShadow=true;
-   const p=o.geometry.attributes.position,colors=new Float32Array(p.count*3);
-   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);let c;
-    if(y<.62)c=boots.clone();
-    else if(y<2.55){c=pants.clone();if(Math.abs(x)>.34)c.lerp(trim,.12)}
-    else if(y<4.22&&Math.abs(x)>.48)c=skin.clone();
-    else if(y<4.22){c=accent.clone();if(Math.abs(x)<.12)c.lerp(trim,.18)}
-    else c=skin.clone();
-    const shade=.88+Math.min(.16,Math.abs(x)*.08);c.multiplyScalar(shade);colors[i*3]=c.r;colors[i*3+1]=c.g;colors[i*3+2]=c.b;
-   }
-   o.geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-   o.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:.02});
-  });
-  const chest=model.getObjectByName('chest');
-  if(chest){
-   const kit=new THREE.Group(),vestMat=new THREE.MeshStandardMaterial({color:accentHex,roughness:.72}),darkMat=new THREE.MeshStandardMaterial({color:0x18323a,roughness:.88}),glintMat=new THREE.MeshStandardMaterial({color:0xf4d47a,roughness:.55,metalness:.12});
-   const vest=new THREE.Mesh(new THREE.SphereGeometry(.62,10,8),vestMat);vest.scale.set(.78,.78,.52);vest.position.set(0,-.16,.025);kit.add(vest);
-   const strapGeo=new THREE.BoxGeometry(.12,.8,.58);
-   [-.31,.31].forEach(x=>{const strap=new THREE.Mesh(strapGeo,darkMat);strap.position.set(x,-.1,.12);strap.rotation.z=x<0?-.12:.12;kit.add(strap)});
-   const badge=new THREE.Mesh(new THREE.BoxGeometry(.24,.2,.045),glintMat);badge.position.set(0,-.16,.31);kit.add(badge);
-   kit.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});chest.add(kit);
-   const pack=new THREE.Mesh(new THREE.BoxGeometry(.55,.72,.26),darkMat);pack.position.set(0,-.08,-.34);pack.castShadow=true;chest.add(pack);
-  }
-  const head=model.getObjectByName('head');
-  if(head){
-   const cap=new THREE.Group(),capMat=new THREE.MeshStandardMaterial({color:isBot?0x263847:0x153846,roughness:.78}),billMat=new THREE.MeshStandardMaterial({color:accentHex,roughness:.7});
-   const crown=new THREE.Mesh(new THREE.SphereGeometry(.47,10,7),capMat);crown.scale.set(.76,.4,.72);crown.position.y=.31;cap.add(crown);
-   const bill=new THREE.Mesh(new THREE.BoxGeometry(.68,.075,.48),billMat);bill.position.set(0,.18,.19);cap.add(bill);
-   const band=new THREE.Mesh(new THREE.TorusGeometry(.31,.045,5,12),billMat);band.position.y=.2;cap.add(band);
-   cap.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});head.add(cap);
-   const face=new THREE.Group(),eyeWhite=new THREE.MeshStandardMaterial({color:0xf6f2df,roughness:.48}),pupilMat=new THREE.MeshStandardMaterial({color:0x14252d,roughness:.38}),noseMat=new THREE.MeshStandardMaterial({color:0xc88970,roughness:.82});
-   [-.16,.16].forEach(x=>{const eye=new THREE.Mesh(new THREE.SphereGeometry(.075,8,6),eyeWhite);eye.position.set(x,.04,.395);eye.scale.set(1,.82,.48);face.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.033,7,5),pupilMat);pupil.position.set(x,.035,.43);face.add(pupil)});
-   const nose=new THREE.Mesh(new THREE.SphereGeometry(.065,7,5),noseMat);nose.position.set(0,-.09,.42);nose.scale.set(.72,.62,.6);face.add(nose);
-   face.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});head.add(face);
-  }
+  model.scale.setScalar(2.1/this.botModelHeight);
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
   while(bot.visual.children.length)bot.visual.remove(bot.visual.children[0]);
   bot.visual.add(model);
   bot.mixer=new THREE.AnimationMixer(model);
-  const clip=this.botAsset.animations.find(a=>a.name.includes('Run_Cycle'))||this.botAsset.animations[0];
+  const clip=this.botAsset.animations.find(a=>a.name==='Run')||this.botAsset.animations[0];
   if(clip){const action=bot.mixer.clipAction(clip);action.play();action.timeScale=.9}
  }
  buildMap(T){
