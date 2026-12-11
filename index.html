@@ -127,6 +127,112 @@ canvas{display:block}
 .home-brand{flex-wrap:wrap}.account-panel{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px;max-width:520px;padding:10px 12px;border:1px solid #ffffff20;border-radius:14px;background:#07131da8}.account-copy{display:grid;gap:3px;text-align:right}.account-copy strong{font-size:.84rem;color:#f2fbff}.account-copy small{font-size:.72rem;line-height:1.3;color:#a9c0c9}.account-widget{min-width:150px;min-height:38px;display:flex;justify-content:center;align-items:center}.account-widget .g_id_signin{max-width:210px}.account-logout{display:none;font:inherit;font-size:.76rem;font-weight:800;padding:8px 11px;border:1px solid #ffffff35;border-radius:9px;background:#ffffff12;color:#e8f4f8;cursor:pointer}.account-stats{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:11px;color:#afc5ce;font-size:.83rem}.account-stats b{color:#ffd37a}.account-note{margin:8px 0 0;color:#92abb5;font-size:.75rem}
 @media(max-width:700px){.home-brand{justify-content:flex-start}.account-panel{width:100%;max-width:none;margin:0 0 12px;justify-content:space-between}.account-copy{text-align:left}.account-widget{min-width:130px}.home-tabs{margin-top:0}}
 
+/* Flat tackle shop visual system */
+:root{--bg:#10242a;--fg:#f2ead6;--ac:#e46a43}
+body{background:#10242a;color:#f2ead6;font-family:Arial,Helvetica,sans-serif;letter-spacing:.005em}
+#home{background:#10242a;justify-content:flex-start;gap:0;padding:22px clamp(16px,4vw,48px);}
+#home:before{content:"";position:fixed;inset:0 0 auto;height:6px;background:#e46a43}
+.home-brand{width:min(1120px,100%);margin:0 auto 12px;padding:12px 0 16px;border-bottom:1px solid #385057;gap:14px}
+.brand-emblem{filter:none}
+.brand-type small{color:#65c7b9;letter-spacing:.22em}
+.brand-type h1{font-size:clamp(1.8rem,3.5vw,2.55rem);letter-spacing:-.045em;color:#f2ead6}
+.brand-type p{color:#aebbb5}
+.account-panel{max-width:460px;border:1px solid #3b555a;border-radius:3px;background:#1a3238;padding:8px 10px;box-shadow:none}
+.account-copy strong{color:#f2ead6}.account-copy small{color:#aebbb5}.account-logout{border-radius:3px;background:#29434a;border-color:#53696a;color:#f2ead6}
+.home-tabs{max-width:1120px;margin:0 auto 10px;padding:0;gap:4px;border:0;border-bottom:1px solid #385057;border-radius:0;background:transparent;backdrop-filter:none}
+.home-tabs button{border:0;border-radius:0;padding:12px 18px;color:#9eaeaa}
+.home-tabs button:hover{background:#1c353a;color:#f2ead6}
+.home-tabs button.active{background:transparent;color:#f2ead6;border:0;border-bottom:3px solid #e46a43;box-shadow:none}
+.home-content{width:min(1120px,100%);margin:0 auto 6px}
+.home-page{padding:clamp(14px,2.2vw,26px) 0;border:0;border-bottom:3px solid #65c7b9;border-radius:0;background:transparent;box-shadow:none;animation:none}
+.home-page h2{color:#f2ead6;font-size:clamp(1.7rem,3vw,2.15rem);letter-spacing:-.035em}
+.page-kicker{color:#65c7b9;letter-spacing:.16em}
+.page-lede{color:#aebbb5;margin-bottom:18px}
+.home-page .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mc{min-width:0;min-height:156px;align-items:flex-start;border:1px solid #425b5e;border-radius:4px;padding:17px;background:#1b3439;color:#f2ead6;box-shadow:none;backdrop-filter:none;transition:border-color .15s,background-color .15s}
+.mc:hover{transform:none;border-color:#65c7b9;background:#234147;box-shadow:none}
+.mc.pri{background:#bf5738;border-color:#e98960;color:#fff3de}
+.mc.pri:hover{background:#d16340;border-color:#ffab78}
+.mode-mark,.mc.pri .mode-mark{width:44px;height:44px;border-radius:3px;background:#173b40;color:#8bd7c6}
+.mc.pri .mode-mark{background:#a9442c;color:#ffe2bd}
+.mode-mark svg{width:30px;height:30px}
+.mc span:nth-child(2){gap:7px}
+.mc span small{font-size:.62rem;letter-spacing:.11em;color:inherit;opacity:.72}
+.mc strong{font-size:1.15rem;letter-spacing:-.02em}
+.mc em{font-size:.82rem;color:inherit;opacity:.82}
+.mode-arrow{font-size:1.15rem;opacity:.7}
+.play-summary{margin-top:14px;padding:10px 0;border:0;border-top:1px solid #385057;border-bottom:1px solid #385057;border-radius:0;background:transparent;color:#aebbb5}
+.play-summary b{color:#f2ead6}.summary-dot{border-radius:0;background:#65c7b9;box-shadow:none}.inline-link{color:#65c7b9}
+#hstats{padding:9px 0;border-top:0;color:#9baaa5}#hstats b{color:#e9b95c}.foot{color:#728783}
+.guide-grid{gap:1px;background:#385057;border:1px solid #385057}
+.guide-card{border:0;border-radius:0;padding:16px;background:#1b3439}
+.guide-card h3{color:#f2ead6}.guide-card p,.guide-card li{color:#b5c3bc}
+.guide-index{color:#65c7b9}
+.control-grid span:nth-child(odd){color:#e9b95c}.control-grid span:nth-child(even){color:#b5c3bc}
+.world-section{margin-top:18px;padding-top:14px;border-top:1px solid #385057}
+.section-heading h3{color:#f2ead6}.section-heading p{color:#aebbb5}.selection-note{color:#65c7b9}
+.maps-grid{gap:8px}.map-card{border:1px solid #425b5e;border-radius:3px;background:#1b3439;color:#f2ead6;transition:border-color .12s}.map-card:hover{transform:none;border-color:#65c7b9}.map-card.on{border:2px solid #65c7b9;box-shadow:none;background:#234147}
+.map-art{filter:saturate(.8)}.map-art .map-sun{box-shadow:none}.map-check{border-radius:2px;background:#65c7b9;color:#10242a}
+.quality-grid{gap:1px;background:#385057;border:1px solid #385057}.quality-card{min-height:92px;border:0;border-radius:0;background:#1b3439;color:#f2ead6}.quality-card:hover{border:0;background:#29454a}.quality-card.on{border:0;border-bottom:3px solid #e46a43;background:#25434a;box-shadow:none}
+.quality-tag{color:#65c7b9}.quality-card small{color:#aebbb5}
+.perf-option{max-width:520px;border:1px solid #425b5e;border-radius:3px;background:#1b3439;color:#f2ead6}.perf-option small{color:#aebbb5}
+.weapon-table-wrap th,.weapon-table-wrap td{border-bottom:1px solid #385057}.weapon-table-wrap th{color:#65c7b9}.weapon-table-wrap td:first-child{color:#e9b95c}.weapon-table-wrap td:last-child{color:#b5c3bc}
+.loadout-wallet{border:1px solid #425b5e;border-left:4px solid #e9b95c;border-radius:3px;background:#1b3439}.loadout-wallet span{color:#65c7b9}.loadout-wallet strong{color:#e9b95c}.loadout-wallet small{color:#aebbb5}
+.loadout-grid{gap:1px;background:#385057;border:1px solid #385057}.loadout-card{min-height:170px;border:0;border-radius:0;background:#1b3439;box-shadow:none}.loadout-card.equipped{border:0;border-top:3px solid #65c7b9;box-shadow:none;background:#234147}.loadout-card h3{color:#e9b95c}.loadout-card p,.loadout-card .loadout-meta{color:#aebbb5}.loadout-card .loadout-state{color:#65c7b9}
+.loadout-actions button{border:1px solid #657874;border-radius:3px;background:#29434a;color:#f2ead6}.loadout-actions button.primary{background:#e46a43;border-color:#e46a43;color:#fff3de}.loadout-actions button:disabled{opacity:.55}
+#menu{background:#10242a;padding:18px}
+.setup-card{width:min(860px,calc(100vw - 32px));border:0;border-top:5px solid #e46a43;border-radius:4px;padding:clamp(18px,3vw,30px);background:#183238;box-shadow:none}
+.setup-brand{justify-content:flex-start}.setup-brand span{color:#65c7b9;letter-spacing:.16em}.setup-brand h1{color:#f2ead6}
+.brand-emblem.small{filter:none}
+.setup-summary{color:#aebbb5}.setup-section{border:1px solid #3d575a;border-radius:3px;padding:13px;background:#203a3f}
+.setup-section h2{color:#f2ead6}.setup-section .section-note{color:#aebbb5}
+.mode-picks button,.skins button{border-radius:3px}.mode-picks button{background:#d7d1c1;color:#17282a;border:1px solid #a9a592}.mode-picks button.on{background:#65c7b9;border-color:#65c7b9;color:#10242a;box-shadow:none}
+.team-options{border:1px solid #425b5e;border-radius:3px;background:#203a3f;color:#f2ead6}.team-options small{color:#aebbb5}.team-options select{border:1px solid #82958a;border-radius:3px;background:#e7dfca;color:#17282a}
+.setup-card #brstat{color:#b8c6be}.setup-card #brp input{border:1px solid #536c6c;border-radius:3px;background:#11272d;color:#f2ead6}.setup-card #brp button,.setup-card #startb{border-radius:3px;background:#e46a43;color:#fff3de}.setup-actions{gap:10px}.quiet-button{border-radius:3px;background:#29434a;color:#f2ead6}.setup-foot{color:#9eaeaa}
+#go,#shopbtn,#back,#popup button,#brp button,#elim button,#brend button{border-radius:3px;background:#e46a43;color:#fff3de;box-shadow:none}
+#shop,#win{background:#10242a;padding:20px}
+#shop .box{max-width:620px;padding:24px;border:1px solid #425b5e;border-top:5px solid #e9b95c;border-radius:4px;background:#183238;box-shadow:none}
+.item{border:1px solid #3d575a;border-left:3px solid #65c7b9;border-radius:3px;background:#203a3f;color:#f2ead6}.item button{border-radius:3px;background:#e46a43;color:#fff3de}
+#win{background:#10242a;color:#f2ead6}
+#popup{border-radius:4px;background:#e7dfca;color:#17282a;box-shadow:none}
+#brend{background:#10242a;color:#f2ead6}
+#bre2{color:#b8c6be}
+#feed div{background:#183238;border-left:3px solid #65c7b9;border-radius:2px;text-shadow:none}
+#elim{position:fixed;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);display:none;width:min(500px,calc(100vw - 28px));box-sizing:border-box;grid-template-columns:1fr;gap:12px;padding:22px;border:1px solid #53666a;border-top:6px solid #e46a43;border-radius:4px;background:#10242a;color:#f2ead6;text-align:left;box-shadow:0 16px 55px #0009}
+.elim-topline{display:flex;justify-content:space-between;align-items:center;color:#e46a43;font-size:.78rem;font-weight:900;letter-spacing:.16em}
+.elim-topline strong{padding:5px 8px;background:#283b3d;color:#f2ead6;letter-spacing:.04em}
+#elt{margin:0;color:#f2ead6;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.05;text-transform:uppercase}
+#elim-killer{margin:0;color:#b8c6be;font-weight:700}
+.elim-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#53666a;border:1px solid #53666a}
+.elim-stat{display:grid;gap:4px;padding:10px;background:#183238}
+.elim-stat span{color:#aebbb5;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.elim-stat strong{color:#f4c85a;font-size:1.35rem}
+.elim-hint{margin:0;color:#b8c6be;font-size:.9rem;line-height:1.4}
+.elim-actions{display:flex;justify-content:flex-end;gap:8px}
+.elim-actions #elwatch{background:#65c7b9;color:#10242a}
+.elim-actions #elb{background:#29434a;color:#f2ead6}
+@media(max-width:420px){.elim-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.elim-actions{display:grid;grid-template-columns:1fr 1fr}}
+#hud{text-shadow:none;background:#10242a;border-left:4px solid #e46a43;padding:8px 10px}
+#bar,#bar2{border-radius:2px;background:#344b4b}#hp{background:#65c79b}
+#shopbtn{margin-top:7px}#ammo{text-shadow:none}#fprompt{border-radius:3px;background:#10242a;color:#f2ead6;border-left:3px solid #65c7b9}
+#banner{font-family:Arial,Helvetica,sans-serif;text-shadow:none}#kill-banner .kill-ring{display:none}#kill-banner img{filter:none}
+#feed{text-shadow:none}
+#team-score{border:1px solid #425b5e;border-radius:3px;background:#10242a;box-shadow:none}#team-score b{color:#e9b95c}
+#leaderboard{border:1px solid #425b5e;border-top:4px solid #e46a43;border-radius:3px;background:#10242a;box-shadow:none}
+#leaderboard th,#leaderboard td{border-bottom:1px solid #344b4b}#leaderboard th{color:#65c7b9}#leaderboard .lb-mvf{border-radius:2px;background:#e9b95c}
+#hotbar{border:1px solid #526765;border-radius:3px;background:#10242a;box-shadow:none;backdrop-filter:none}
+#hotbar .inv-slot{border-radius:2px;border-color:#536965;background:#1c353a;color:#f2ead6}.inv-slot.selected{border-color:#e9b95c!important;background:#4b442e!important;box-shadow:none!important}
+.inv-toggle-hint{border-radius:2px;background:#10242a;color:#c2ccc1}
+#inventory-panel{border:1px solid #526765;border-top:4px solid #65c7b9;border-radius:3px;background:#10242a;box-shadow:none}
+#inventory-panel h2{color:#f2ead6}#inventory-panel h2 small{color:#9eaeaa;font-size:.7rem;font-weight:500}
+.inventory-item{border:1px solid #425b5e;border-radius:2px;background:#1b3439;color:#f2ead6}.inventory-item.selected{border-color:#e9b95c;background:#3c3a2d}.inventory-item .item-info small{color:#aebbb5}
+#performance{border:1px solid #526765;border-radius:2px;background:#10242a;color:#f2ead6;text-shadow:none}
+#hmodal{background:#10242a;padding:16px}
+#hcard{border:1px solid #425b5e;border-top:4px solid #e46a43;border-radius:3px;background:#183238;color:#f2ead6;box-shadow:none}
+#hcard td{border-color:#344b4b}#hcard td:first-child{color:#e9b95c}
+#hx{border-radius:2px;background:#29434a;color:#f2ead6}
+@media(max-width:700px){#home{padding:12px 15px}.home-page .modes{grid-template-columns:1fr}.mc{min-height:104px}.home-tabs{overflow-x:auto;justify-content:flex-start}.home-tabs button{padding:11px 12px}.setup-card{border-radius:3px}.setup-grid{grid-template-columns:1fr}.account-panel{border-radius:3px}}
+
 </style></head><body>
 <div id="hud"><div id="stat"></div><div id="bar"><div id="hp"></div></div><div id="bar2"><div id="ar" style="height:100%;width:0;background:#4db8ff"></div></div><button id="shopbtn">Shop (B)</button></div>
 <div id="cross"></div><div id="banner"></div><div id="team-score" class="team-score" aria-live="polite"></div>
@@ -154,7 +260,7 @@ canvas{display:block}
 <div id="home">
 <header class="home-brand"><svg class="brand-emblem" viewBox="0 0 128 128" role="img" aria-label="Fih Person Seller emblem"><path d="M64 5 111 23v35c0 29-18 50-47 65C35 108 17 87 17 58V23L64 5Z" fill="#102f3b" stroke="#f4c85a" stroke-width="5"/><path d="M28 55c12-8 23-8 35 0s23 8 36 0M27 69c13-8 24-8 37 0s23 8 36 0" fill="none" stroke="#63c9cf" stroke-width="5" stroke-linecap="round"/><path d="M38 43c10-12 28-13 40-2 5 4 8 9 10 14-5 10-15 17-27 17-10 0-18-4-24-12l-12 9 4-15-4-15 13 4Z" fill="#ff8758"/><circle cx="75" cy="48" r="3" fill="#102f3b"/></svg><div class="brand-type"><small>F · P · S</small><h1>Fih Person Seller</h1><p>Cast fast. Fight smart. Stay in the game.</p></div><section class="account-panel" aria-label="Player account"><div class="account-copy"><strong id="account-status">Guest player</strong><small id="account-detail">Sign in to sync your solo coins and Battle Royale record.</small></div><div id="google-signin" class="account-widget"></div><button id="account-logout" class="account-logout" type="button">Sign out</button></section></header>
 <nav class="home-tabs" id="hnav" aria-label="Game menu">
- <button class="active" data-page="play">Play</button><button data-page="instructions">Instructions</button><button data-page="world">Map &amp; Graphics</button><button data-page="fish">FIH</button>
+ <button class="active" data-page="play">Play</button><button data-page="world">Map &amp; Graphics</button><button data-page="fish">FIH</button>
 </nav>
 <main class="home-content">
  <section class="home-page active" id="page-play">
@@ -166,14 +272,6 @@ canvas{display:block}
    <button class="mc team-mode-card" id="mteam"><span class="mode-mark team-mode-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 41 11v13c0 10-7 17-17 21C14 41 7 34 7 24V11L24 4Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M13 18h8l3 4-3 4h-8zM27 22h8l3 4-3 4h-8z" fill="currentColor"/><path d="m20 20 5 4m3 0-5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><small>ONLINE · 2–8 PLAYERS · TEAMS</small><strong>Team FihMatch</strong><em>Pick a 10, 50, or 100 kill target. First team there wins.</em></span><b class="mode-arrow">→</b></button>
   </div>
   <div class="play-summary"><span class="summary-dot"></span><span>Selected arena: <b id="selected-map-name">Meadow</b></span><span class="summary-sep">·</span><span>Graphics: <b id="selected-quality-name">High detail</b></span><button type="button" class="inline-link" data-open-page="world">Change</button></div>
- </section>
- <section class="home-page" id="page-instructions">
-  <div class="page-kicker">FIELD GUIDE</div><h2>Instructions</h2><p class="page-lede">Everything you need to fish, fight, and make it through.</p>
-  <div class="guide-grid">
-   <article class="guide-card"><span class="guide-index">01 / SOLO</span><h3>Wave survival</h3><p>Bots arrive in waves. Clear them to earn coins and collect drops, then upgrade your fish in the shop between waves.</p><ul><li>Survive all 50 waves to win.</li><li>Fish use magazines. Press R to reload.</li><li>Visit any glowing pond and press F to catch more fish. Each catch adds 10 throws.</li></ul></article>
-   <article class="guide-card"><span class="guide-index">02 / ONLINE</span><h3>Battle Royale</h3><p>Connect to the game server. Host a room and share its four-letter code, or join a friend’s room.</p><ul><li>Matches support 2–8 players.</li><li>Find rare fish, health, and armor around the map.</li><li>There is no closing zone. Explore freely and be the last player standing.</li><li>Fish at ponds to refill your bucket.</li></ul></article>
-   <article class="guide-card controls-card"><span class="guide-index">03 / CONTROLS</span><h3>Controls</h3><div class="control-grid"><span>W A S D</span><span>Move</span><span>Mouse</span><span>Aim</span><span>Left click</span><span>Throw fish or swing the pan</span><span>Space</span><span>Jump / swim upward</span><span>R</span><span>Reload</span><span>F</span><span>Cast / reel at a pond</span><span>B</span><span>Open the solo shop</span><span>1–6</span><span>Switch to an inventory slot</span><span>I</span><span>Open or close inventory</span><span>Tab</span><span>Hold to view live leaderboard</span><span>E / Q</span><span>Change spectator target</span><span>Esc</span><span>Release the mouse</span></div></article>
-  </div>
  </section>
  <section class="home-page" id="page-world">
   <div class="page-kicker">TUNE YOUR ARENA</div><h2>Map &amp; Graphics</h2><p class="page-lede">Choose the landscape and visual quality for your next match.</p>
@@ -189,7 +287,14 @@ canvas{display:block}
 </div>
 <div id="ammo"></div><div id="fprompt"></div><div id="hotbar" aria-label="Inventory hotbar"></div><section id="inventory-panel" aria-label="Inventory"><h2>Inventory <small>Press I to close · choose a slot to equip</small></h2><div id="inventory-grid"></div></section><div id="performance" role="status" aria-live="off"></div>
 <div id="flash"></div><div id="feed"></div><div id="underwater" aria-hidden="true"></div>
-<div id="elim"><div id="elt" style="font-size:1.3rem"></div><div id="els" style="opacity:.85;font-weight:600;margin:4px 0 8px"></div><button id="elb">Leave match</button></div>
+<section id="elim" aria-live="assertive" aria-labelledby="elt">
+ <div class="elim-topline"><span>ELIMINATED</span><strong id="elim-place">#— PLACE</strong></div>
+ <h2 id="elt">Fisher down</h2>
+ <p id="elim-killer"></p>
+ <div id="els" class="elim-stats"></div>
+ <p class="elim-hint">The match is still going. Watch the remaining fish or leave the room.</p>
+ <div class="elim-actions"><button id="elwatch" type="button">Watch match</button><button id="elb" type="button">Leave match</button></div>
+</section>
 <div id="brend"><div id="bre1"></div><div id="bre2"></div><button id="bre3">Back to menu</button></div>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
@@ -584,7 +689,7 @@ class BattleRoyale{
   const g=this.ghosts.get(m.id);
   if(g&&!g.dead){g.dead=true;g.mesh.visible=false;e.burst(new V(g.pos.x,1,g.pos.z),0xffd23f,26,9)}
   if(m.by===this.myId){this.kills++;Account.action('kill');e.killBanner()}
-  if(m.id===this.myId){if(!this.accountedDeath){this.accountedDeath=true;Account.action('death')}this.place=m.place;if(!this.over){$br('elt').textContent='Eliminated - you placed #'+m.place+' ('+this.kills+' elimination'+(this.kills===1?'':'s')+')';$br('elim').style.display='block'}}
+  if(m.id===this.myId){if(!this.accountedDeath){this.accountedDeath=true;Account.action('death')}this.place=m.place;if(!this.over){$br('elim-place').textContent='#'+m.place+' PLACE';$br('elt').textContent='Fisher down';$br('elim-killer').textContent=m.by?'Tagged by '+this.nm(m.by):'You were eliminated';const stats=[['Kills',this.kills],['Assists',(r&&r.assists)||0],['Deaths',(r&&r.deaths)||1],['Score',this.scoreFor(r||{})]];$br('els').replaceChildren(...stats.map(([label,value])=>{const cell=document.createElement('div'),name=document.createElement('span'),number=document.createElement('strong');cell.className='elim-stat';name.textContent=label;number.textContent=String(value);cell.append(name,number);return cell}));$br('elim').style.display='grid'}}
   else if(this.specId===m.id&&!this.alive)this.cycleSpec();
  }
  onOver(m){
@@ -718,7 +823,15 @@ class GameEngine{
   const coverColor={7:0x526c45,21:0x9e6547,33:0x9cc7d6,44:0x304b44}[T.seed],wm=new THREE.MeshLambertMaterial({color:coverColor});
   const coverLayouts={7:[[-8,12,4,.7],[10,-16,.7,4],[-22,-7,.7,5],[22,3,5,.7]],21:[[-8,14,5,.8],[7,-12,.8,5],[-26,-3,.8,4],[25,-12,5,.8]],33:[[-8,12,4,.8],[10,-16,.8,4],[-23,0,.8,5],[23,0,5,.8]],44:[[-8,12,4,.7],[10,-16,.7,4],[-22,-7,.7,5],[22,3,5,.7]]}[T.seed];
   coverLayouts.forEach(([x,z,hw,hd])=>{const h=T.seed===7?2:T.seed===21?3:T.seed===33?2.8:2.4,m=new THREE.Mesh(new THREE.BoxGeometry(hw*2,h,hd*2),wm);m.position.set(x,h/2,z);m.castShadow=m.receiveShadow=true;S.add(m);this.boxes.push({x,z,hw,hd,h})});
-  const free=(x,z,r)=>Math.hypot(x,z)>6&&Config.ponds.every(P=>Math.hypot(x-P.x,z-P.z)>P.r+2)&&this.pillars.every(c=>Math.hypot(x-c.x,z-c.z)>c.r+r+1)&&this.boxes.every(b=>Math.abs(x-b.x)>b.hw+r+1||Math.abs(z-b.z)>b.hd+r+1);
+  // Keep procedural props inside the arena and reserve clear space for each map's landmark.
+  // Without these checks, edge props clip through the boundary walls and landmarks get buried in foliage.
+  const landmarkKeepouts={
+   7:[[-31,-31,4.5]],
+   21:[[-31,-29,5],[31,-29,5],[-31,29,5],[31,29,5],[-30,-28,3],[-20,-28,3],[-10,-28,3],[0,-28,3],[10,-28,3],[20,-28,3],[30,-28,3],[-30,28,3],[-20,28,3],[-10,28,3],[0,28,3],[10,28,3],[20,28,3],[30,28,3]],
+   33:[[-30,-8,3],[30,9,3],[-9,30,3],[10,-30,3],[-28,27,3],[28,-27,3],[-33,0,5],[33,0,5]],
+   44:[[-32,-14,3],[32,14,3],[-14,32,3],[14,-32,3],[-25,0,2],[25,0,2],[0,-32,2]]
+  }[T.seed]||[];
+  const free=(x,z,r)=>Math.abs(x)+r+4<Config.arena&&Math.abs(z)+r+4<Config.arena&&Math.hypot(x,z)>6&&landmarkKeepouts.every(([lx,lz,lr])=>Math.hypot(x-lx,z-lz)>lr+r)&&Config.ponds.every(P=>Math.hypot(x-P.x,z-P.z)>P.r+2)&&this.pillars.every(c=>Math.hypot(x-c.x,z-c.z)>c.r+r+1)&&this.boxes.every(b=>Math.abs(x-b.x)>b.hw+r+1||Math.abs(z-b.z)>b.hd+r+1);
   const bark=new THREE.MeshLambertMaterial({color:0x6b4a2b}),leaf=T.leaf.map(c=>new THREE.MeshLambertMaterial({color:c}));
   let n=0;
   for(let it=0;it<600&&n<T.trees;it++){const a=rnd()*6.28,d=8+rnd()*30,x=Math.cos(a)*d,z=Math.sin(a)*d;if(!free(x,z,.8))continue;n++;
@@ -970,6 +1083,7 @@ $('team-target').onchange=()=>game.br.updateRoomOptions();
 $('startb').onclick=()=>game.br.startMatch();
 $('leaveb').onclick=()=>game.br.leave('You left the lobby.');
 $('elb').onclick=()=>game.br.leave('You left the match.');
+$('elwatch').onclick=()=>{$br('elim').style.display='none'};
 $('bre3').onclick=()=>game.br.leave('Match finished - host or join another room to play again.');
 addEventListener('keydown',e=>{if(game.mode!=='br'||e.target.tagName==='INPUT')return;
  if(e.code==='Tab'&&game.br.started&&!game.br.over){e.preventDefault();if(!e.repeat)game.br.showLeaderboard(true);return}
@@ -986,7 +1100,7 @@ function homeFish(message=''){
  box.querySelectorAll('[data-loadout-action]').forEach(button=>button.addEventListener('click',async()=>{const type=button.dataset.loadoutAction,index=Number(button.dataset.index);button.disabled=true;button.textContent='Saving…';const saved=await Account.action(type,{index});if(saved){Account.applyToPlayer(game.player);homeFish('Saved to your Google account.')}else{homeFish($('account-detail').textContent||'Could not save that change. Check your connection and try again.')}}));
 }
 function refreshHome(){const p=Account.profile,record=(local,cloud)=>Math.max(Save.get(local),Number(p&&p[cloud])||0),s=[['Best wave',Math.min(record('wave','bestWave'),Config.winWave)+'/'+Config.winWave],['Best score',record('score','bestScore')],['Royale wins',record('brwins','wins')],['Best royale kills',record('brkills','bestBrKills')]];$('hstats').innerHTML=s.map(x=>'<div>'+x[0]+' <b>'+x[1]+'</b></div>').join('');if(p){const ratio=p.deaths?(p.kills/p.deaths).toFixed(2):String(p.kills);$('hstats').insertAdjacentHTML('beforeend','<div>Account K/D <b>'+ratio+'</b></div><div>Saved coins <b>'+p.coins+'</b></div><div>Total coins earned <b>'+p.totalCoinsEarned+'</b></div>')}if($('page-fish').classList.contains('active'))homeFish()}
-function setHomePage(name){[...$('hnav').children].forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});['play','instructions','world','fish'].forEach(id=>$('page-'+id).classList.toggle('active',id===name));if(name==='fish')homeFish()}
+function setHomePage(name){if(!['play','world','fish'].includes(name))name='play';[...$('hnav').children].forEach(b=>{const active=b.dataset.page===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});['play','world','fish'].forEach(id=>$('page-'+id).classList.toggle('active',id===name));if(name==='fish')homeFish()}
 [...$('hnav').children].forEach(b=>b.onclick=()=>setHomePage(b.dataset.page));
 [...document.querySelectorAll('[data-open-page]')].forEach(b=>b.onclick=()=>setHomePage(b.dataset.openPage));
 function selectMode(i){[...$('modes').children].forEach((b,j)=>b.className=j===i?'on':'');setMode(i)}
