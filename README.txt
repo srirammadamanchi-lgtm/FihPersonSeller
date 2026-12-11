@@ -18,3 +18,9 @@ Node hosting services.
 ROOM FLOW
 One player selects Battle Royale and hosts a room. Other players enter the four-character room code.
 The server keeps the room roster and relays match events to connected players.
+
+CREDITS:
+Heart by Poly by Google [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/8RA5hHU5gHK)
+shield by abdallah hegazy [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/0ssZecQb8IU)
+Gold Bag by Quaternius (https://poly.pizza/m/vFFblhnHtb)
+Coin by Quaternius (https://poly.pizza/m/7IrL01B97W)
