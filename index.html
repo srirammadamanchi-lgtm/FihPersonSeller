@@ -285,16 +285,18 @@ class Manager{
  spawn(){const a=Math.random()*6.28,r=18+Math.random()*10,id='bot'+(this.n++);
   const b=new Bot(id,Math.cos(a)*r,Math.sin(a)*r,this.wave,this.eng);this.entities.set(id,b);b.mesh.traverse(o=>o.castShadow=true);this.eng.scene.add(b.mesh)}
  drop(b){const w=this.wave,val=(8+2*w)*(b.elite?2:1),r=Math.random();
-  const mk=(type,v,col,geo,ox)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:col}));
-   m.position.set(b.pos.x+ox,.6,b.pos.z);this.eng.scene.add(m);this.loot.push({mesh:m,type,val:v,age:0})};
-  mk('coin',val,0xffd23f,new THREE.CylinderGeometry(.3,.3,.06,14),0);
-  if(r<.22)mk('health',30,0xff4d6d,new THREE.BoxGeometry(.5,.5,.5),.8);
-  else if(r<.4)mk('bonus',val*4,0xd946ef,new THREE.BoxGeometry(.5,.5,.5),.8)}
+  const mk=(type,v,ox)=>{const m=type==='health'?this.eng.createHeartPickup():this.eng.createWaveDropPickup(type);
+   m.position.set(b.pos.x+ox,.6,b.pos.z);this.eng.scene.add(m);this.loot.push({mesh:m,type,val:v,age:0,sparkleTimer:type==='bonus'?Math.random()*.16:0,glintTimer:Math.random()*.4})};
+  mk('coin',val,0);
+  if(r<.22)mk('health',30,.8);
+  else if(r<.4)mk('bonus',val*4,.8)}
  updateLoot(dt){const p=this.eng.player;
   for(let i=this.loot.length-1;i>=0;i--){const l=this.loot[i],m=l.mesh;l.age+=dt;
    const dx=p.pos.x-m.position.x,dz=p.pos.z-m.position.z,d=Math.hypot(dx,dz);
    if(d<5&&this.state==='PLAYING'){m.position.x+=dx/d*9*dt;m.position.z+=dz/d*9*dt}
    m.position.y=.6+Math.sin(l.age*4)*.15;m.rotation.set(0,l.age*3,l.type==='coin'?Math.PI/2:0);
+   l.glintTimer-=dt;if(l.glintTimer<=0){l.glintTimer=.42;this.eng.pickupGlint(m.position)}
+   if(l.type==='bonus'){l.sparkleTimer-=dt;if(l.sparkleTimer<=0){l.sparkleTimer=.16;this.eng.goldSparkle(m.position)}}
    if(d<1.2){if(l.type==='health')p.hp=Math.min(100,p.hp+l.val);else{p.coins+=l.val;Account.action('earn-coins',{amount:l.val})}l.age=999}
    if(l.age>45){this.eng.scene.remove(m);this.loot.splice(i,1)}}}
  damage(id,amt,owner){
@@ -448,11 +450,13 @@ class BattleRoyale{
    if(type==='w'&&k===5){it=new THREE.Group();const handle=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,.7,10),mat);handle.rotation.z=Math.PI/2;const pan=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.14,16),mat);pan.position.x=.4;it.add(handle,pan);it.scale.setScalar(1.25)}
    else if(type==='w'){it=new THREE.Group();const b=new THREE.Mesh(new THREE.SphereGeometry(.25,10,8),mat);b.scale.set(.6,.8,1.9);
     const t=new THREE.Mesh(new THREE.ConeGeometry(.22,.4,3),mat);t.rotation.x=-Math.PI/2;t.position.z=-.55;it.add(b,t);it.scale.setScalar(1.5+k*.25)}
-   else if(type==='hp'){it=new THREE.Mesh(new THREE.BoxGeometry(.6,.6,.6),mat)}
+   else if(type==='hp'){it=e.createHeartPickup()}
+   else if(type==='ar'){it=e.createShieldPickup()}
    else{it=new THREE.Mesh(new THREE.OctahedronGeometry(.45),mat)}
+   if(type==='w')e.addPickupOutline(it);
    const beam=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,6,10,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));beam.position.y=3;
    g.add(it,beam);g.position.set(x,.9,z);e.scene.add(g);
-   this.loot.push({i:this.loot.length,type,k,mesh:g,it,gone:false,age:rnd()*6});
+   this.loot.push({i:this.loot.length,type,k,mesh:g,it,gone:false,age:rnd()*6,glintTimer:rnd()*.4});
   }});
  }
  removeLoot(i){const l=this.loot[i];if(!l||l.gone)return;l.gone=true;this.eng.scene.remove(l.mesh)}
@@ -508,7 +512,8 @@ class BattleRoyale{
   this.sendT+=dt;
   if(this.alive&&this.sendT>=1/15){this.sendT=0;this.toAll({t:'st',x:+p.pos.x.toFixed(2),y:+p.pos.y.toFixed(2),z:+p.pos.z.toFixed(2),yaw:+p.yaw.toFixed(3),pitch:+p.pitch.toFixed(3),hp:Math.round(p.hp)})}
   if(this.alive&&!this.over&&e.mgr.state==='PLAYING')this.pickups(dt);
-  this.loot.forEach(l=>{if(l.gone)return;l.age+=dt;l.it.rotation.y=l.age*2.2;l.mesh.position.y=.9+Math.sin(l.age*3)*.12});
+  this.loot.forEach(l=>{if(l.gone)return;l.age+=dt;l.it.rotation.y=l.age*2.2;l.mesh.position.y=.9+Math.sin(l.age*3)*.12;
+   l.glintTimer-=dt;if(l.glintTimer<=0){l.glintTimer=.42;e.pickupGlint(l.mesh.position)}});
   // ghosts
   const cam=e.gc.cam.position,spec=this.spec(),k=1-Math.pow(.0001,dt);
   this.ghosts.forEach(g=>{
@@ -633,6 +638,11 @@ class GameEngine{
   this.mgr=new Manager(this);this.mode='wave';this.br=new BattleRoyale(this);this.fish=[];this.parts=[];this.waterBodies=[];this.keys={};this.down=false;this.pillars=[];this.boxes=[];this.inventoryOpen=false;this.inventorySignature='';this.fpsFrames=0;this.fpsMark=performance.now();this.fpsValue=0;
   this.buildMap(Config.maps[0]);
   this.loadBotAsset();
+  this.loadHeartAsset();
+  this.loadShieldAsset();
+  this.waveDropAssets={};
+  this.loadWaveDropAsset('coin','assets/Coin%20by%20Quaternius%20-%207IrL01B97W.glb',.62,0x8c6810);
+  this.loadWaveDropAsset('bonus','assets/Gold%20Bag%20by%20Quaternius%20-%20vFFblhnHtb.glb',.68,0xb27912);
   this.last=performance.now();
   addEventListener('keydown',e=>{this.keys[e.code]=true;if(e.code==='Space'&&e.target.tagName!=='INPUT')e.preventDefault()});addEventListener('keyup',e=>this.keys[e.code]=false);
   addEventListener('mousedown',e=>{if(e.button===0){this.down=true;if(this.mode==='br'&&e.target===this.r.domElement){if(this.mgr.state==='SPECTATE')this.br.cycleSpec();else if(this.mgr.state==='PLAYING'&&!document.pointerLockElement)lock()}}});addEventListener('mouseup',()=>this.down=false);
@@ -669,6 +679,80 @@ class GameEngine{
   action.reset().setEffectiveWeight(1).setEffectiveTimeScale(1).play();
   if(bot.animationAction)bot.animationAction.crossFadeTo(action,.12,false);
   bot.animationAction=action;bot.animationName=name;
+ }
+ loadHeartAsset(){
+  new THREE.GLTFLoader().load('assets/Heart%20by%20Poly%20by%20Google%20-%208RA5hHU5gHK.glb',gltf=>{
+   const bounds=new THREE.Box3().setFromObject(gltf.scene);
+   this.heartScale=.65/bounds.getSize(new V()).y;
+   this.heartOffset=-(bounds.min.y+bounds.max.y)*.5*this.heartScale;
+   this.heartAsset=gltf.scene;
+   this.mgr.loot.forEach(l=>{if(l.type==='health'&&l.mesh.parent)this.attachHeartModel(l.mesh)});
+   this.br.loot.forEach(l=>{if(l.type==='hp'&&!l.gone&&l.mesh.parent)this.attachHeartModel(l.it)});
+  },undefined,error=>console.error('Failed to load heart asset',error));
+ }
+ createHeartPickup(){
+  const pickup=new THREE.Group();
+  if(this.heartAsset)this.attachHeartModel(pickup);
+  return pickup;
+ }
+ attachHeartModel(pickup){
+  if(!this.heartAsset||pickup.children.length)return;
+  const heart=THREE.SkeletonUtils.clone(this.heartAsset);
+  heart.scale.setScalar(this.heartScale);heart.position.y=this.heartOffset;
+  heart.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=o.material.clone();o.material.emissive.set(0x7d1024);o.material.emissiveIntensity=.22;o.material.roughness=.18;o.material.metalness=.08}});
+  this.addPickupOutline(heart);
+  pickup.add(heart);
+ }
+ loadShieldAsset(){
+  new THREE.GLTFLoader().load('assets/shield%20by%20abdallah%20hegazy%20-%200ssZecQb8IU.glb',gltf=>{
+   const bounds=new THREE.Box3().setFromObject(gltf.scene);
+   this.shieldScale=.72/bounds.getSize(new V()).y;
+   this.shieldOffset=bounds.getCenter(new V()).multiplyScalar(-this.shieldScale);
+   this.shieldAsset=gltf.scene;
+   this.br.loot.forEach(l=>{if(l.type==='ar'&&!l.gone&&l.mesh.parent)this.attachShieldModel(l.it)});
+  },undefined,error=>console.error('Failed to load shield asset',error));
+ }
+ createShieldPickup(){
+  const pickup=new THREE.Group();
+  if(this.shieldAsset)this.attachShieldModel(pickup);
+  return pickup;
+ }
+ attachShieldModel(pickup){
+  if(!this.shieldAsset||pickup.children.length)return;
+  const shield=THREE.SkeletonUtils.clone(this.shieldAsset);
+  shield.scale.setScalar(this.shieldScale);shield.position.copy(this.shieldOffset);
+  shield.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=o.material.clone();o.material.emissive.set(0x164da6);o.material.emissiveIntensity=.22;o.material.roughness=.18;o.material.metalness=.08}});
+  this.addPickupOutline(shield);
+  pickup.add(shield);
+ }
+ loadWaveDropAsset(type,url,size,glow){
+  new THREE.GLTFLoader().load(url,gltf=>{
+   const bounds=new THREE.Box3().setFromObject(gltf.scene),dimensions=bounds.getSize(new V());
+   const scale=size/Math.max(dimensions.x,dimensions.y,dimensions.z);
+   const asset={scene:gltf.scene,scale,offset:bounds.getCenter(new V()).multiplyScalar(-scale),glow};
+   this.waveDropAssets[type]=asset;
+   this.mgr.loot.forEach(l=>{if(l.type===type&&l.mesh.parent)this.attachWaveDropModel(l.mesh,asset)});
+  },undefined,error=>console.error('Failed to load '+type+' pickup asset',error));
+ }
+ createWaveDropPickup(type){
+  const pickup=new THREE.Group(),asset=this.waveDropAssets[type];
+  if(asset)this.attachWaveDropModel(pickup,asset);
+  return pickup;
+ }
+ attachWaveDropModel(pickup,asset){
+  if(!asset||pickup.children.length)return;
+  const model=THREE.SkeletonUtils.clone(asset.scene);
+  model.scale.setScalar(asset.scale);model.position.copy(asset.offset);
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=o.material.clone();o.material.emissive.set(asset.glow);o.material.emissiveIntensity=.24;o.material.roughness=.18;o.material.metalness=.28}});
+  this.addPickupOutline(model);
+  pickup.add(model);
+ }
+ addPickupOutline(model){
+  if(model.userData.whiteOutline)return;
+  const outline=model.clone(true);
+  outline.position.set(0,0,0);outline.quaternion.identity();outline.scale.set(1,1,1);
+  outline.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.BackSide,depthWrite:false,toneMapped:false});o.scale.multiplyScalar(1.045);o.castShadow=false;o.receiveShadow=false;o.renderOrder=1}});
+  model.userData.whiteOutline=true;model.add(outline);
  }
  buildMap(T){
   if(this.mapGroup){this.mapGroup.traverse(o=>{if(o.isLight&&o.shadow&&o.shadow.map)o.shadow.map.dispose()});this.scene.remove(this.mapGroup)}
@@ -812,8 +896,38 @@ class GameEngine{
   for(let i=0;i<n;i++){const m=new THREE.Mesh(this.pg,new THREE.MeshBasicMaterial({color:col,transparent:true}));m.position.set(pos.x,Math.max(pos.y,.1),pos.z);
    const v=new V(Math.random()-.5,Math.random()*.9+.2,Math.random()-.5).normalize().multiplyScalar(sp*(.4+Math.random()*.6));
    this.scene.add(m);this.parts.push({m,v,life:.6+Math.random()*.3})}}
- updateParts(dt){for(let i=this.parts.length-1;i>=0;i--){const q=this.parts[i];q.life-=dt;q.v.y-=18*dt;q.m.position.addScaledVector(q.v,dt);
-   q.m.rotation.x+=dt*8;q.m.material.opacity=Math.max(0,q.life/.9);q.m.scale.setScalar(Math.max(.2,q.life/.9));
+ goldSparkle(pos){
+  const geometry=this.goldSparkleGeometry||(this.goldSparkleGeometry=new THREE.OctahedronGeometry(.045,0));
+  const m=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color:0xffe58a,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));
+  m.position.set(pos.x+(Math.random()-.5)*.7,pos.y+.12+Math.random()*.45,pos.z+(Math.random()-.5)*.7);
+  m.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);
+  const v=new V((Math.random()-.5)*.5,.25+Math.random()*.6,(Math.random()-.5)*.5),life=.45+Math.random()*.25;
+  this.scene.add(m);this.parts.push({m,v,life,maxLife:life,gravity:2});
+ }
+ pickupGlint(pos){
+  if(!this.pickupGlintTexture){
+   const canvas=document.createElement('canvas');canvas.width=canvas.height=64;
+   const ctx=canvas.getContext('2d');
+   const glow=ctx.createRadialGradient(32,32,0,32,32,30);
+   glow.addColorStop(0,'rgba(255,255,255,1)');glow.addColorStop(.15,'rgba(255,255,255,.85)');glow.addColorStop(1,'rgba(255,255,255,0)');
+   ctx.fillStyle=glow;ctx.fillRect(0,0,64,64);
+   const ray=ctx.createLinearGradient(0,0,0,64);
+   ray.addColorStop(0,'rgba(255,255,255,0)');ray.addColorStop(.46,'rgba(255,255,255,.4)');ray.addColorStop(.5,'rgba(255,255,255,1)');ray.addColorStop(.54,'rgba(255,255,255,.4)');ray.addColorStop(1,'rgba(255,255,255,0)');
+   ctx.fillStyle=ray;ctx.fillRect(30,0,4,64);
+   const rayHorizontal=ctx.createLinearGradient(0,0,64,0);
+   rayHorizontal.addColorStop(0,'rgba(255,255,255,0)');rayHorizontal.addColorStop(.46,'rgba(255,255,255,.4)');rayHorizontal.addColorStop(.5,'rgba(255,255,255,1)');rayHorizontal.addColorStop(.54,'rgba(255,255,255,.4)');rayHorizontal.addColorStop(1,'rgba(255,255,255,0)');
+   ctx.fillStyle=rayHorizontal;ctx.fillRect(0,30,64,4);
+   this.pickupGlintTexture=new THREE.CanvasTexture(canvas);
+  }
+  const size=.11+Math.random()*.1,life=.35+Math.random()*.2;
+  const m=new THREE.Sprite(new THREE.SpriteMaterial({map:this.pickupGlintTexture,color:0xffffff,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+  m.position.set(pos.x+(Math.random()-.5)*.7,pos.y+.18+Math.random()*.5,pos.z+(Math.random()-.5)*.7);
+  m.scale.set(size,size,1);
+  const v=new V((Math.random()-.5)*.6,.15+Math.random()*.55,(Math.random()-.5)*.6);
+  this.scene.add(m);this.parts.push({m,v,life,maxLife:life,gravity:1,baseScale:size,glint:true});
+ }
+ updateParts(dt){for(let i=this.parts.length-1;i>=0;i--){const q=this.parts[i];q.life-=dt;q.v.y-=(q.gravity===undefined?18:q.gravity)*dt;q.m.position.addScaledVector(q.v,dt);
+   const fade=Math.max(0,q.life/(q.maxLife||.9));if(q.glint)q.m.rotation.z+=dt*7;else q.m.rotation.x+=dt*8;q.m.material.opacity=fade;q.m.scale.setScalar((q.baseScale||1)*Math.max(.2,fade));
    if(q.life<=0){this.scene.remove(q.m);q.m.material.dispose();this.parts.splice(i,1)}}}
  updateFish(dt){
   for(let i=this.fish.length-1;i>=0;i--){const f=this.fish[i];f.life-=dt;f.vel.y-=Config.gravity*dt*.35;
